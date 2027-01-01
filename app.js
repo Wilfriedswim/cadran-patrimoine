@@ -19,7 +19,7 @@
   }
 
   const state = {
-    tab: 'nouveautes',
+    tab: 'accueil',
     category: 'Tous',
     search: '',
     brands: readJson(STORAGE_BRANDS, []),
@@ -413,6 +413,88 @@
     feed.querySelectorAll('.open-learn').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
   }
 
+  function renderHome() {
+    const home = document.getElementById('viewAccueil');
+    const today = new Date();
+    const star = dailyPick(state.brands.filter((b) => b.history), today);
+    if (!star) {
+      home.innerHTML = '<div class="rounded-2xl bg-paper border border-line p-6 text-center text-xs text-muted">Chargement des fiches…</div>';
+      return;
+    }
+    const fallback = NO_PHOTO.replace(/'/g, '%27');
+    const unread = getNewBrands().length;
+    const own = (star.watches || []).flatMap((w) => calibresFor(w.calibre, state.calibres))[0];
+    const calibre = own || dailyPick(state.calibres, today);
+    const term = dailyPick(state.terms, today);
+    const radar = state.brands.filter((b) => state.radar.includes(b.id));
+    const universes = [...new Set(state.brands.map((b) => b.category))];
+    const title = (text) => `<h2 class="text-xs font-semibold uppercase tracking-wider text-brassDark mb-2">${text}</h2>`;
+
+    home.innerHTML = `
+      <div>
+        <p class="text-xs text-muted first-letter:uppercase">${today.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <h1 class="font-serif text-2xl font-bold text-ink leading-tight">La maison du jour</h1>
+      </div>
+      <button data-open="${star.id}" class="home-open relative block w-full h-80 rounded-3xl overflow-hidden bg-shell text-left shadow-lg active:scale-[0.99] transition">
+        <img src="${star.photo}" alt="${star.name}" onerror="this.onerror=null;this.src='${fallback}'" class="absolute inset-0 w-full h-full object-cover" />
+        <span class="absolute inset-0 bg-gradient-to-t from-shell via-shell/55 to-transparent"></span>
+        <span class="absolute inset-x-0 bottom-0 block p-4 text-paper">
+          <span class="block text-[10px] font-mono uppercase tracking-wider text-white/75">${star.category} · ${star.decade || 'Vintage'}</span>
+          <span class="block font-serif text-4xl font-bold leading-none mt-1">${star.name}</span>
+          <span class="block text-xs text-white/85 leading-relaxed mt-2 line-clamp-2">${star.summary}</span>
+          <span class="inline-block mt-3 px-3.5 py-2 rounded-xl bg-brass text-xs font-semibold">Lire son histoire →</span>
+        </span>
+      </button>
+      ${star.photoCredit ? `<p class="text-[10px] text-muted">${star.photoCredit}</p>` : ''}
+      ${unread ? `
+        <button data-go="nouveautes" class="home-go w-full flex items-center justify-between p-4 rounded-2xl bg-ink text-paper text-left">
+          <span><strong class="block text-sm">${nText(unread)}</strong><span class="text-xs text-white/65">À classer : Radar ou archives</span></span>
+          <span class="text-brass text-xl">→</span>
+        </button>` : ''}
+      <div>
+        ${title('Mon Radar')}
+        ${radar.length ? `
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4">
+            ${radar.map((b) => `
+              <button data-open="${b.id}" class="home-open w-32 shrink-0 rounded-2xl bg-paper border border-line overflow-hidden text-left">
+                <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-24 object-cover bg-shell" />
+                <span class="block px-2.5 py-2 font-serif text-base font-bold text-ink truncate">${b.name}</span>
+              </button>`).join('')}
+          </div>` : '<p class="text-xs text-muted">Touchez ★ sur une maison pour la suivre ici.</p>'}
+      </div>
+      ${calibre ? `
+        <div class="rounded-2xl bg-paper border border-line p-4">
+          ${title(own ? 'Son mouvement' : 'Le calibre du jour')}
+          <div class="font-serif text-xl font-bold text-ink">${calibre.name}</div>
+          <p class="text-xs text-brassDark font-semibold">${calibre.type}</p>
+          <p class="text-xs text-muted leading-relaxed mt-1.5">${calibre.text}</p>
+          ${sourceList(calibre.sources)}
+        </div>` : ''}
+      ${term ? `<div>${title('Le mot du jour')}${termItem(term)}</div>` : ''}
+      <div>
+        ${title('Explorer par univers')}
+        <div class="grid grid-cols-2 gap-2">
+          ${universes.map((c) => `
+            <button data-universe="${c}" class="home-universe p-3 rounded-2xl bg-paper border border-line text-left">
+              <strong class="block font-serif text-lg text-ink leading-tight">${c}</strong>
+              <span class="text-xs text-muted">${state.brands.filter((b) => b.category === c).length} maisons →</span>
+            </button>`).join('')}
+        </div>
+      </div>
+    `;
+
+    home.querySelectorAll('.home-open').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
+    home.querySelectorAll('.home-go').forEach((el) => el.addEventListener('click', () => switchTab(el.dataset.go)));
+    home.querySelectorAll('.home-universe').forEach((el) => el.addEventListener('click', () => {
+      state.category = el.dataset.universe;
+      state.search = '';
+      document.getElementById('archiveSearch').value = '';
+      renderChips();
+      renderArchives();
+      switchTab('archives');
+    }));
+  }
+
   async function loadKnowledge() {
     try {
       const [{ calibres }, { terms }] = await Promise.all(['data/calibres.json', 'data/glossaire.json'].map(async (url) => {
@@ -423,6 +505,7 @@
       state.calibres = calibres;
       state.terms = terms;
       renderLearn();
+      renderHome();
     } catch {}
   }
 
@@ -448,6 +531,9 @@
 
   function switchTab(tab) {
     state.tab = tab;
+    window.scrollTo(0, 0);
+    document.getElementById('appViewport').scrollTop = 0;
+    document.getElementById('viewAccueil').classList.toggle('hidden', tab !== 'accueil');
     document.getElementById('viewNouveautes').classList.toggle('hidden', tab !== 'nouveautes');
     document.getElementById('viewArchives').classList.toggle('hidden', tab !== 'archives');
     document.getElementById('viewRadar').classList.toggle('hidden', tab !== 'radar');
@@ -460,6 +546,7 @@
 
   function renderAll() {
     updateBadges();
+    renderHome();
     renderDeck();
     renderChips();
     renderArchives();
@@ -485,6 +572,10 @@
   }
 
   // Events
+  // L'iPhone garde l'application en mémoire : on rafraîchit la maison du jour au retour.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) renderHome();
+  });
   document.querySelectorAll('.app-nav').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('archiveSearch').addEventListener('input', (e) => {
     state.search = e.target.value;

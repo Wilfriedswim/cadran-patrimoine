@@ -13,7 +13,13 @@
     }));
   }
 
-  const api = { calibresFor, termsIn };
+  // Même choix toute la journée, sur tous les téléphones, quel que soit l'ordre local des fiches.
+  function dailyPick(items, date) {
+    const day = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
+    return [...items].sort((a, b) => a.id.localeCompare(b.id))[day % items.length];
+  }
+
+  const api = { calibresFor, termsIn, dailyPick };
   if (typeof module !== 'undefined') module.exports = api;
   else Object.assign(root, api);
 })(this);

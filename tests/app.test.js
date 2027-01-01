@@ -4,7 +4,7 @@ const assert = require('node:assert');
 const { mergeBrands } = require('../sync.js');
 const brands = require('../data/brands.json');
 const { searchLinks } = require('../links.js');
-const { termsIn } = require('../savoir.js');
+const { termsIn, dailyPick } = require('../savoir.js');
 const savoir = { ...require('../data/calibres.json'), ...require('../data/glossaire.json') };
 
 test('liens de recherche : requête encodée, marque non répétée', () => {
@@ -31,6 +31,14 @@ test('base de savoir : termes en mots entiers, calibres et termes sourcés et re
   for (const entry of [...savoir.calibres, ...savoir.terms]) {
     assert.ok(entry.sources.length && entry.sources.every((s) => s.title && s.url.startsWith('https://')), entry.id);
   }
+});
+
+test('choix du jour : stable dans la journée, indépendant de l’ordre, change le lendemain', () => {
+  const items = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
+  const pick = (list, day, hour = 12) => dailyPick(list, new Date(2027, 0, day, hour)).id;
+  assert.strictEqual(pick(items, 1, 0), pick([...items].reverse(), 1, 23));
+  assert.strictEqual(new Set([1, 2, 3].map((day) => pick(items, day))).size, 3);
+  assert.strictEqual(dailyPick([], new Date()), undefined);
 });
 
 test('les nouveautés passent en tête sans écraser ordre ni ajouts manuels', () => {

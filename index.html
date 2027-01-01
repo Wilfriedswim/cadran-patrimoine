@@ -77,12 +77,15 @@
   <!-- Mobile App Top Bar -->
   <header class="sticky top-0 z-40 bg-shell text-paper app-safe-top px-4 pb-3 border-b border-white/10">
     <div class="flex items-center justify-between gap-2">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="font-serif text-xl font-bold tracking-tight">Cadran <span class="italic text-brass">&amp;</span> Patrimoine</span>
-          <span id="unreadBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-brass text-paper font-semibold">0</span>
+      <div class="flex items-center gap-2.5">
+        <img src="icons/icon-192.png" alt="" class="w-10 h-10 rounded-xl border border-white/15" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-serif text-xl font-bold tracking-tight">Cadran <span class="italic text-brass">&amp;</span> Patrimoine</span>
+            <span id="unreadBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-brass text-paper font-semibold">0</span>
+          </div>
+          <p class="text-[11px] text-white/65">Culture horlogère · Poignet 17,5 cm</p>
         </div>
-        <p class="text-[11px] text-white/65">App Collection · Poignet 17,5 cm</p>
       </div>
       <div class="flex items-center gap-1.5">
         <button id="installGuideBtn" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] font-medium text-paper transition">
@@ -94,8 +97,11 @@
 
   <!-- Main Scrollable App Viewport -->
   <main id="appViewport" class="flex-1 overflow-y-auto no-scrollbar px-4 py-4 pb-24 space-y-4">
+    <!-- ACCUEIL (rendu par renderHome) -->
+    <section id="viewAccueil" class="space-y-4"></section>
+
     <!-- TAB 1: NOUVEAUTÉS (Swipe Deck + Queue) -->
-    <section id="viewNouveautes" class="space-y-4">
+    <section id="viewNouveautes" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <h1 class="font-serif text-2xl font-bold text-ink leading-tight">Nouvelles propositions</h1>
@@ -184,8 +190,12 @@
 
   <!-- Bottom Native-Style Navigation Bar -->
   <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-paper/95 backdrop-blur-md border-t border-line app-safe-bottom px-2 pt-1.5">
-    <div class="grid grid-cols-4 gap-1">
-      <button data-tab="nouveautes" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-ink bg-parchment font-semibold">
+    <div class="grid grid-cols-5 gap-0.5">
+      <button data-tab="accueil" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-ink bg-parchment font-semibold">
+        <span class="text-base leading-none">⌂</span>
+        <span class="text-[11px] mt-1">Accueil</span>
+      </button>
+      <button data-tab="nouveautes" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
         <span class="text-base leading-none">✦</span>
         <span class="text-[11px] mt-1">Nouveautés</span>
       </button>

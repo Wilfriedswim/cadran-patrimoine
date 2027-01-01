@@ -3,6 +3,7 @@
   const STORAGE_SEEN = 'cp_mobile_seen_v1';
   const STORAGE_RADAR = 'cp_mobile_radar_v1';
   const STORAGE_BUY = 'cp_mobile_buy_v1';
+  const STORAGE_HIDDEN = 'cp_mobile_hidden_v1';
   const DATA_URL = 'data/brands.json';
   // Jamais de photo de remplacement : montrer une autre montre induirait en erreur.
   const NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent(
@@ -27,6 +28,7 @@
     seen: readJson(STORAGE_SEEN, []),
     radar: readJson(STORAGE_RADAR, ['lemania', 'universal-geneve']),
     buy: readJson(STORAGE_BUY, []),
+    hidden: readJson(STORAGE_HIDDEN, []),
     learnMode: 'calibres',
     learnSearch: '',
     calibres: [],
@@ -39,6 +41,7 @@
       localStorage.setItem(STORAGE_SEEN, JSON.stringify(state.seen));
       localStorage.setItem(STORAGE_RADAR, JSON.stringify(state.radar));
       localStorage.setItem(STORAGE_BUY, JSON.stringify(state.buy));
+      localStorage.setItem(STORAGE_HIDDEN, JSON.stringify(state.hidden));
     } catch {}
   }
 
@@ -50,13 +53,34 @@
     toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
   }
 
+  // Les marques retirées restent stockées : sinon la prochaine mise à jour les reproposerait.
+  function shownBrands() {
+    return state.brands.filter((b) => !state.hidden.includes(b.id));
+  }
+
+  function hideBrand(b) {
+    if (!confirm(`Retirer ${b.name} ? Elle ne vous sera plus proposée.`)) return;
+    state.hidden.push(b.id);
+    state.radar = state.radar.filter((id) => id !== b.id);
+    state.buy = state.buy.filter((x) => x.id !== b.id);
+    persist();
+    renderAll();
+    toast(`${b.name} retirée`);
+  }
+
+  function restoreBrand(id) {
+    state.hidden = state.hidden.filter((x) => x !== id);
+    persist();
+    renderAll();
+  }
+
   function getNewBrands() {
-    return state.brands.filter((b) => !state.seen.includes(b.id));
+    return shownBrands().filter((b) => !state.seen.includes(b.id));
   }
 
   function getArchivedBrands() {
     const q = state.search.trim().toLowerCase();
-    return state.brands.filter((b) => {
+    return shownBrands().filter((b) => {
       if (state.category !== 'Tous' && b.category !== state.category) return false;
       if (!q) return true;
       return [b.name, b.origin, b.category, b.summary, ...(b.watches || []).flatMap((w) => [w.name, w.ref, w.calibre])]
@@ -218,7 +242,7 @@
 
   function renderChips() {
     const cats = ['Tous', 'Chronographes', 'Plongée', 'Aviation & GMT', 'Alarmes & Complications'];
-    if (state.brands.some((b) => b.category === 'Autre')) cats.push('Autre');
+    if (shownBrands().some((b) => b.category === 'Autre')) cats.push('Autre');
     if (!cats.includes(state.category)) state.category = 'Tous';
     const wrap = document.getElementById('archiveChips');
     wrap.innerHTML = cats.map((c) => `
@@ -250,14 +274,29 @@
             <p class="text-[11px] text-muted truncate">${b.category} · ${b.custom ? 'Ajout personnel' : b.caseSizes || '36–39 mm'}</p>
             <p class="text-[11px] font-mono text-brassDark truncate mt-0.5">${(b.watches || []).map((w) => w.ref).join(' · ')}</p>
           </div>
-          <button data-radar="${b.id}" class="arch-radar px-2.5 py-2 rounded-xl border text-xs ${
-            inRadar ? 'bg-brass text-paper border-brass' : 'bg-parchment text-ink border-line'
-          }">★</button>
+          <div class="shrink-0 flex flex-col items-center gap-1">
+            <button data-radar="${b.id}" aria-label="Radar" class="arch-radar px-2.5 py-2 rounded-xl border text-xs ${
+              inRadar ? 'bg-brass text-paper border-brass' : 'bg-parchment text-ink border-line'
+            }">★</button>
+            <button data-hide="${b.id}" class="arch-hide py-2 text-[11px] text-muted underline">Retirer</button>
+          </div>
         </article>
       `;
     }).join('');
     document.querySelectorAll('.open-arch').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
     document.querySelectorAll('.arch-radar').forEach((el) => el.addEventListener('click', () => toggleRadar(el.dataset.radar)));
+    document.querySelectorAll('.arch-hide').forEach((el) => el.addEventListener('click', () => hideBrand(state.brands.find((b) => b.id === el.dataset.hide))));
+
+    const hidden = state.brands.filter((b) => state.hidden.includes(b.id));
+    const panel = document.getElementById('hiddenPanel');
+    panel.classList.toggle('hidden', !hidden.length);
+    document.getElementById('hiddenCount').textContent = hidden.length;
+    document.getElementById('hiddenList').innerHTML = hidden.map((b) => `
+      <div class="flex items-center justify-between gap-2 py-2 border-t border-line">
+        <span class="text-sm text-ink">${b.name}</span>
+        <button data-restore="${b.id}" class="restore-brand px-3 py-2 text-xs font-semibold text-brassDark">Rétablir</button>
+      </div>`).join('');
+    panel.querySelectorAll('.restore-brand').forEach((el) => el.addEventListener('click', () => restoreBrand(el.dataset.restore)));
   }
 
   function toggleBuy(id, model) {
@@ -336,7 +375,7 @@
 
   function renderRadar() {
     renderBuyList();
-    const items = state.brands.filter((b) => state.radar.includes(b.id));
+    const items = shownBrands().filter((b) => state.radar.includes(b.id));
     const feed = document.getElementById('radarFeed');
     if (!items.length) {
       feed.innerHTML = `<div class="rounded-2xl bg-paper border border-line p-6 text-center text-xs text-muted">Aucune montre dans votre Radar pour l’instant.</div>`;
@@ -479,7 +518,7 @@
       .filter((c) => !q || [c.name, c.type, c.text].join(' ').toLowerCase().includes(q))
       .sort((x, y) => x.name.localeCompare(y.name, 'fr', { numeric: true }));
     feed.innerHTML = list.map((c) => {
-      const brands = state.brands.filter((b) => (b.watches || []).some((w) => c.match.includes(w.calibre)));
+      const brands = shownBrands().filter((b) => (b.watches || []).some((w) => c.match.includes(w.calibre)));
       return `
         <details class="ref-item rounded-2xl bg-paper border border-line px-3">
           <summary class="flex items-center gap-2 py-3">
@@ -504,7 +543,7 @@
   function renderHome() {
     const home = document.getElementById('viewAccueil');
     const today = new Date();
-    const star = dailyPick(state.brands.filter((b) => b.history), today);
+    const star = dailyPick(shownBrands().filter((b) => b.history), today);
     if (!star) {
       home.innerHTML = '<div class="rounded-2xl bg-paper border border-line p-6 text-center text-xs text-muted">Chargement des fiches…</div>';
       return;
@@ -515,7 +554,7 @@
     const calibre = own || dailyPick(state.calibres, today);
     const term = dailyPick(state.terms, today);
     const radar = state.brands.filter((b) => state.radar.includes(b.id));
-    const universes = [...new Set(state.brands.map((b) => b.category))];
+    const universes = [...new Set(shownBrands().map((b) => b.category))];
     const title = (text) => `<h2 class="text-xs font-semibold uppercase tracking-wider text-brassDark mb-2">${text}</h2>`;
 
     home.innerHTML = `
@@ -570,7 +609,7 @@
           ${universes.map((c) => `
             <button data-universe="${c}" class="home-universe p-3 rounded-2xl bg-paper border border-line text-left">
               <strong class="block font-serif text-lg text-ink leading-tight">${c}</strong>
-              <span class="text-xs text-muted">${state.brands.filter((b) => b.category === c).length} maisons →</span>
+              <span class="text-xs text-muted">${shownBrands().filter((b) => b.category === c).length} maisons →</span>
             </button>`).join('')}
         </div>
       </div>
@@ -651,10 +690,12 @@
       persist();
       renderAll();
     }
+    const restored = existing && state.hidden.includes(existing.id);
+    if (restored) restoreBrand(existing.id);
     form.reset();
     document.getElementById('addBrandPanel').open = false;
     document.activeElement?.blur();
-    toast(existing ? 'Marque déjà référencée' : `${brand.name} ajoutée au Radar ★`);
+    toast(restored ? `${existing.name} rétablie` : existing ? 'Marque déjà référencée' : `${brand.name} ajoutée au Radar ★`);
     if (existing) openDetail(existing.id);
   }
 
@@ -708,6 +749,7 @@
       state.radar = state.radar.map((id) => replaced[id] || id);
       state.seen = state.seen.map((id) => replaced[id] || id);
       state.buy = state.buy.map((x) => ({ ...x, id: replaced[x.id] || x.id }));
+      state.hidden = state.hidden.map((id) => replaced[id] || id);
       persist();
       renderAll();
       if (added && !firstLaunch) toast(`${added} nouvelle(s) proposition(s)`);

@@ -265,17 +265,39 @@
     if (state.buy.some(same)) {
       state.buy = state.buy.filter((x) => !same(x));
     } else {
-      state.buy.push({ id, model, budget: '' });
+      state.buy.push({ id, model });
       toast('Ajouté à la liste d’achat');
     }
     persist();
     renderRadar();
+    if (state.buy.some(same)) {
+      document.getElementById('buyList').lastElementChild?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function findPepite(id, model) {
+    return (state.pepites || []).find((x) => x.brandId === id && x.model === model);
+  }
+
+  function pepiteHtml(id, model) {
+    const p = findPepite(id, model);
+    if (!p) return '<p class="text-xs text-muted">Pas encore d’annonce analysée pour ce modèle : envoyez-moi votre liste avec le bouton ci-dessous.</p>';
+    return `
+      <div class="rounded-xl bg-parchment border border-line p-3 space-y-1.5">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-brassDark">Meilleure affaire repérée le ${p.date.split('-').reverse().join('/')}</div>
+        <div class="text-sm font-semibold text-ink">${p.title}</div>
+        <div class="font-serif text-2xl font-bold text-ink">${p.price} <span class="font-sans text-[11px] font-normal text-muted">${p.total} · ${p.condition}</span></div>
+        <p class="text-xs text-ink"><strong>Pourquoi :</strong> ${p.why}</p>
+        <p class="text-xs text-muted"><strong class="text-ink">À vérifier :</strong> ${p.check}</p>
+        <a href="${p.url}" target="_blank" rel="noopener" class="block text-center py-2.5 rounded-xl bg-brass text-paper text-xs font-semibold">Voir l’annonce sur Vinted ↗</a>
+        <p class="text-[10px] text-muted">Prix demandé, authenticité non vérifiée. L’annonce peut être déjà vendue.</p>
+      </div>`;
   }
 
   function buyItems() {
     return state.buy.flatMap((item) => {
       const b = state.brands.find((x) => x.id === item.id);
-      return b ? [{ item, b, brand: b.name, model: item.model, budget: item.budget }] : [];
+      return b ? [{ item, b, brand: b.name, model: item.model }] : [];
     });
   }
 
@@ -284,30 +306,22 @@
     const items = buyItems();
     section.classList.toggle('hidden', !items.length);
     const list = document.getElementById('buyList');
-    list.innerHTML = items.map(({ b, model, budget }) => `
+    list.innerHTML = items.map(({ b, model }) => `
       <article class="rounded-2xl bg-paper border border-brass/60 p-4 space-y-2.5">
         <div class="flex items-start justify-between gap-2">
           <h3 class="font-serif text-xl font-bold text-ink leading-tight">${fullName(b.name, model)}</h3>
           <button class="buy-remove text-xs text-brassDark font-semibold">Retirer</button>
         </div>
-        <label class="flex items-center gap-2 text-xs text-muted">Budget maximum
-          <input type="number" inputmode="numeric" min="0" value="${Number(budget) > 0 ? Number(budget) : ''}" placeholder="—" class="buy-budget w-28 rounded-xl bg-paper border border-line px-3 py-1.5 text-base text-ink focus:outline-none focus:border-brass" /> €
-        </label>
+        ${pepiteHtml(b.id, model)}
+        <div class="text-[11px] font-semibold text-muted">Chercher d’autres annonces</div>
         <div class="grid grid-cols-3 gap-2">
-          ${dealLinks(b.name, model, budget).map((l) => `<a href="${l.url}" target="_blank" rel="noopener" class="buy-link text-center py-2.5 rounded-xl bg-ink text-paper text-xs font-medium">${l.label} ↗</a>`).join('')}
+          ${dealLinks(b.name, model).map((l) => `<a href="${l.url}" target="_blank" rel="noopener" class="text-center py-2.5 rounded-xl bg-ink text-paper text-xs font-medium">${l.label} ↗</a>`).join('')}
         </div>
-        ${b.checkpoints ? `<p class="text-xs text-muted"><strong class="text-ink">Avant d’acheter :</strong> ${b.checkpoints}</p>` : ''}
+        ${b.checkpoints && !findPepite(b.id, model) ? `<p class="text-xs text-muted"><strong class="text-ink">Avant d’acheter :</strong> ${b.checkpoints}</p>` : ''}
       </article>`).join('');
     list.querySelectorAll('article').forEach((card, i) => {
-      const { item, b } = items[i];
+      const { item } = items[i];
       card.querySelector('.buy-remove').addEventListener('click', () => toggleBuy(item.id, item.model));
-      // Mise à jour sur place : reconstruire la carte ferait perdre le toucher sur un lien.
-      card.querySelector('.buy-budget').addEventListener('input', (e) => {
-        item.budget = e.target.value;
-        persist();
-        const links = dealLinks(b.name, item.model, item.budget);
-        card.querySelectorAll('.buy-link').forEach((a, n) => { a.href = links[n].url; });
-      });
     });
   }
 
@@ -595,6 +609,15 @@
     } catch {}
   }
 
+  async function loadPepites() {
+    try {
+      const response = await fetch('data/pepites.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      state.pepites = await response.json();
+      renderBuyList();
+    } catch {}
+  }
+
   function historySection(b) {
     if (!b.history?.length) return '';
     return `
@@ -757,4 +780,5 @@
   if (state.brands.length) renderAll();
   syncProposals();
   loadKnowledge();
+  loadPepites();
 })();

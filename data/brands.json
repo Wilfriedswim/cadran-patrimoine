@@ -536,7 +536,8 @@
     "watches": [
       { "name": "Argonaut Chronograph (2 compteurs)", "ref": "8401 001", "calibre": "Valjoux 23 / Certina 29-053" },
       { "name": "Argonaut Chronograph (évolution)", "ref": "8401 501", "calibre": "Valjoux 236 / Certina 29-063" },
-      { "name": "DS PH200M Powermatic 80", "ref": "C036.407.18.040.00", "calibre": "Powermatic 80.611" }
+      { "name": "DS PH200M Powermatic 80", "ref": "C036.407.18.040.00", "calibre": "Powermatic 80.611" },
+      { "name": "DS Automatic", "ref": "Vintage", "calibre": "Automatique Certina (selon l’année)" }
     ] },
   { "id": "longines", "name": "Longines", "origin": "Saint-Imier, 1832", "category": "Plongée", "decade": "1960s", "caseSizes": "39 mm (Legend Diver actuelle)",
     "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2017/01/longines-legend-diver-0006.jpg",

@@ -14,14 +14,11 @@ test('liens de recherche : requête encodée, marque non répétée', () => {
   assert.ok(!searchLinks('Yema', 'Yema Superman').shops[0].url.includes('Yema%20Yema'));
 });
 
-test('liste d’achat : budget appliqué aux trois sites, ignoré s’il est vide ou invalide', () => {
-  const urls = dealLinks('Certina', 'DS', '400').map((l) => l.url);
-  assert.ok(['priceTo=400', '_udhi=400', 'price_to=400'].every((p, i) => urls[i].includes(p)));
-  for (const budget of ['', '-5', 'abc']) {
-    assert.ok(dealLinks('Certina', 'DS', budget).every((l) => !/priceTo|_udhi|price_to/.test(l.url)));
-  }
-  assert.match(buyListText([{ brand: 'Certina', model: 'DS', budget: '400' }, { brand: 'Doxa', model: '', budget: '' }]),
-    /- Certina DS : 400 € maximum\n- Doxa$/);
+test('liste d’achat : une recherche par site et un texte à envoyer', () => {
+  const urls = dealLinks('Certina', 'DS').map((l) => l.url);
+  assert.strictEqual(urls.length, 3);
+  assert.ok(urls.every((u) => u.includes('Certina%20DS')));
+  assert.match(buyListText([{ brand: 'Certina', model: 'DS' }, { brand: 'Doxa', model: '' }]), /- Certina DS\n- Doxa$/);
 });
 
 test('toute histoire de marque est sourcée (2 liens https minimum)', () => {
@@ -70,6 +67,16 @@ test('marque ajoutée à la main : saisie neutralisée, remplacée par la fiche 
   assert.deepStrictEqual(result.brands.map((x) => x.id), ['a', 'doxa']);
   assert.deepStrictEqual(result.replaced, { [local[1].id]: 'doxa' });
   assert.strictEqual(result.added, 0);
+});
+
+test('annonces repérées : modèle existant, lien https, date et réserves renseignés', () => {
+  for (const p of require('../data/pepites.json')) {
+    const brand = brands.find((b) => b.id === p.brandId);
+    assert.ok(brand?.watches.some((w) => w.name === p.model), `${p.brandId} ${p.model}`);
+    assert.match(p.url, /^https:\/\/www\.vinted\.fr\/items\/\d+/);
+    assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/);
+    for (const key of ['title', 'price', 'total', 'condition', 'why', 'check']) assert.ok(p[key], `${p.brandId}: ${key}`);
+  }
 });
 
 test('brands.json : identifiants uniques et fiches complètes', () => {

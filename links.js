@@ -13,11 +13,11 @@
     ['Worn & Wound', (q) => `https://wornandwound.com/?s=${q}`]
   ];
 
-  // Les trois places de marché suivies pour la liste d'achat, avec plafond de prix.
+  // Les trois places de marché suivies pour la liste d'achat.
   const DEALS = [
-    ['Chrono24', (q, max) => `https://www.chrono24.fr/search/index.htm?query=${q}&dosearch=true${max ? `&priceTo=${max}` : ''}`],
-    ['eBay', (q, max) => `https://www.ebay.fr/sch/i.html?_nkw=${q}&_sop=15${max ? `&_udhi=${max}` : ''}`],
-    ['Vinted', (q, max) => `https://www.vinted.fr/catalog?search_text=${q}&order=newest_first${max ? `&price_to=${max}&currency=EUR` : ''}`]
+    ['Chrono24', (q) => `https://www.chrono24.fr/search/index.htm?query=${q}&dosearch=true`],
+    ['eBay', (q) => `https://www.ebay.fr/sch/i.html?_nkw=${q}`],
+    ['Vinted', (q) => `https://www.vinted.fr/catalog?search_text=${q}&order=newest_first`]
   ];
 
   function fullName(brand, model = '') {
@@ -30,14 +30,13 @@
     return { shops: build(SHOPS), sources: build(SOURCES) };
   }
 
-  function dealLinks(brand, model, budget) {
+  function dealLinks(brand, model) {
     const query = encodeURIComponent(fullName(brand, model));
-    const max = Math.floor(Number(budget)) > 0 ? Math.floor(Number(budget)) : 0;
-    return DEALS.map(([label, url]) => ({ label, url: url(query, max) }));
+    return DEALS.map(([label, url]) => ({ label, url: url(query) }));
   }
 
   function buyListText(items) {
-    const lines = items.map((i) => `- ${fullName(i.brand, i.model)}${Number(i.budget) > 0 ? ` : ${i.budget} € maximum` : ''}`);
+    const lines = items.map((i) => `- ${fullName(i.brand, i.model)}`);
     return ['Cherche des opportunités pour ces montres :', ...lines].join('\n');
   }
 

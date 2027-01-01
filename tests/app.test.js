@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { mergeBrands, customBrand } = require('../sync.js');
 const brands = require('../data/brands.json');
-const { searchLinks } = require('../links.js');
+const { searchLinks, dealLinks, buyListText } = require('../links.js');
 const { termsIn, dailyPick } = require('../savoir.js');
 const savoir = { ...require('../data/calibres.json'), ...require('../data/glossaire.json') };
 
@@ -12,6 +12,16 @@ test('liens de recherche : requête encodée, marque non répétée', () => {
   assert.ok(shops.every((l) => l.url.includes('Yema%20Superman%20%26%20Co')));
   assert.ok(sources.length);
   assert.ok(!searchLinks('Yema', 'Yema Superman').shops[0].url.includes('Yema%20Yema'));
+});
+
+test('liste d’achat : budget appliqué aux trois sites, ignoré s’il est vide ou invalide', () => {
+  const urls = dealLinks('Certina', 'DS', '400').map((l) => l.url);
+  assert.ok(['priceTo=400', '_udhi=400', 'price_to=400'].every((p, i) => urls[i].includes(p)));
+  for (const budget of ['', '-5', 'abc']) {
+    assert.ok(dealLinks('Certina', 'DS', budget).every((l) => !/priceTo|_udhi|price_to/.test(l.url)));
+  }
+  assert.match(buyListText([{ brand: 'Certina', model: 'DS', budget: '400' }, { brand: 'Doxa', model: '', budget: '' }]),
+    /- Certina DS : 400 € maximum\n- Doxa$/);
 });
 
 test('toute histoire de marque est sourcée (2 liens https minimum)', () => {

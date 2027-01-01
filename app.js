@@ -2,6 +2,7 @@
   const STORAGE_BRANDS = 'cp_mobile_brands_v1';
   const STORAGE_SEEN = 'cp_mobile_seen_v1';
   const STORAGE_RADAR = 'cp_mobile_radar_v1';
+  const STORAGE_BUY = 'cp_mobile_buy_v1';
   const DATA_URL = 'data/brands.json';
   // Jamais de photo de remplacement : montrer une autre montre induirait en erreur.
   const NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent(
@@ -25,6 +26,7 @@
     brands: readJson(STORAGE_BRANDS, []),
     seen: readJson(STORAGE_SEEN, []),
     radar: readJson(STORAGE_RADAR, ['lemania', 'universal-geneve']),
+    buy: readJson(STORAGE_BUY, []),
     learnMode: 'calibres',
     learnSearch: '',
     calibres: [],
@@ -36,6 +38,7 @@
       localStorage.setItem(STORAGE_BRANDS, JSON.stringify(state.brands));
       localStorage.setItem(STORAGE_SEEN, JSON.stringify(state.seen));
       localStorage.setItem(STORAGE_RADAR, JSON.stringify(state.radar));
+      localStorage.setItem(STORAGE_BUY, JSON.stringify(state.buy));
     } catch {}
   }
 
@@ -64,6 +67,7 @@
   function toggleRadar(id) {
     if (state.radar.includes(id)) {
       state.radar = state.radar.filter((x) => x !== id);
+      state.buy = state.buy.filter((x) => x.id !== id);
       toast('Retiré du Radar');
     } else {
       state.radar.push(id);
@@ -256,7 +260,68 @@
     document.querySelectorAll('.arch-radar').forEach((el) => el.addEventListener('click', () => toggleRadar(el.dataset.radar)));
   }
 
+  function toggleBuy(id, model) {
+    const same = (x) => x.id === id && x.model === model;
+    if (state.buy.some(same)) {
+      state.buy = state.buy.filter((x) => !same(x));
+    } else {
+      state.buy.push({ id, model, budget: '' });
+      toast('Ajouté à la liste d’achat');
+    }
+    persist();
+    renderRadar();
+  }
+
+  function buyItems() {
+    return state.buy.flatMap((item) => {
+      const b = state.brands.find((x) => x.id === item.id);
+      return b ? [{ item, b, brand: b.name, model: item.model, budget: item.budget }] : [];
+    });
+  }
+
+  function renderBuyList() {
+    const section = document.getElementById('buySection');
+    const items = buyItems();
+    section.classList.toggle('hidden', !items.length);
+    const list = document.getElementById('buyList');
+    list.innerHTML = items.map(({ b, model, budget }) => `
+      <article class="rounded-2xl bg-paper border border-brass/60 p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <h3 class="font-serif text-xl font-bold text-ink leading-tight">${fullName(b.name, model)}</h3>
+          <button class="buy-remove text-xs text-brassDark font-semibold">Retirer</button>
+        </div>
+        <label class="flex items-center gap-2 text-xs text-muted">Budget maximum
+          <input type="number" inputmode="numeric" min="0" value="${Number(budget) > 0 ? Number(budget) : ''}" placeholder="—" class="buy-budget w-28 rounded-xl bg-paper border border-line px-3 py-1.5 text-base text-ink focus:outline-none focus:border-brass" /> €
+        </label>
+        <div class="grid grid-cols-3 gap-2">
+          ${dealLinks(b.name, model, budget).map((l) => `<a href="${l.url}" target="_blank" rel="noopener" class="buy-link text-center py-2.5 rounded-xl bg-ink text-paper text-xs font-medium">${l.label} ↗</a>`).join('')}
+        </div>
+        ${b.checkpoints ? `<p class="text-xs text-muted"><strong class="text-ink">Avant d’acheter :</strong> ${b.checkpoints}</p>` : ''}
+      </article>`).join('');
+    list.querySelectorAll('article').forEach((card, i) => {
+      const { item, b } = items[i];
+      card.querySelector('.buy-remove').addEventListener('click', () => toggleBuy(item.id, item.model));
+      // Mise à jour sur place : reconstruire la carte ferait perdre le toucher sur un lien.
+      card.querySelector('.buy-budget').addEventListener('input', (e) => {
+        item.budget = e.target.value;
+        persist();
+        const links = dealLinks(b.name, item.model, item.budget);
+        card.querySelectorAll('.buy-link').forEach((a, n) => { a.href = links[n].url; });
+      });
+    });
+  }
+
+  async function shareBuyList() {
+    const text = buyListText(buyItems());
+    try {
+      if (navigator.share) return await navigator.share({ text });
+      await navigator.clipboard.writeText(text);
+      toast('Liste copiée');
+    } catch {}
+  }
+
   function renderRadar() {
+    renderBuyList();
     const items = state.brands.filter((b) => state.radar.includes(b.id));
     const feed = document.getElementById('radarFeed');
     if (!items.length) {
@@ -270,11 +335,16 @@
           <button data-radar="${b.id}" class="rem-rad text-xs text-brassDark font-semibold">Retirer</button>
         </div>
         <p class="text-xs text-muted">${b.summary}</p>
-        <div class="flex flex-wrap gap-1.5 pt-1">
-          ${(b.watches || []).map((w) => `<span class="px-2 py-0.5 rounded-lg bg-parchment border border-line font-mono text-[11px]">${[w.name, w.ref].filter(Boolean).join(' · ')}</span>`).join('')}
+        <div class="text-[11px] font-semibold text-muted pt-1">Touchez ce que vous voulez acheter</div>
+        <div class="flex flex-wrap gap-1.5">
+          ${(b.watches?.length ? b.watches : [{ name: '' }]).map((w) => {
+            const on = state.buy.some((x) => x.id === b.id && x.model === w.name);
+            return `<button data-buy="${b.id}" data-model="${w.name}" aria-pressed="${on}" class="buy-chip px-3 py-2 rounded-xl border text-xs ${on ? 'bg-brass text-paper border-brass' : 'bg-parchment text-ink border-line'}">${on ? '✓' : '+'} ${[w.name || 'Toute la marque', w.ref].filter(Boolean).join(' · ')}</button>`;
+          }).join('')}
         </div>
       </article>
     `).join('');
+    feed.querySelectorAll('.buy-chip').forEach((el) => el.addEventListener('click', () => toggleBuy(el.dataset.buy, el.dataset.model)));
     feed.querySelectorAll('.open-rad').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
     feed.querySelectorAll('.rem-rad').forEach((el) => el.addEventListener('click', () => toggleRadar(el.dataset.radar)));
   }
@@ -571,6 +641,7 @@
     state.brands = state.brands.filter((x) => others(x.id));
     state.seen = state.seen.filter(others);
     state.radar = state.radar.filter(others);
+    state.buy = state.buy.filter((x) => others(x.id));
     persist();
     renderAll();
     document.getElementById('detailSheet').classList.add('hidden');
@@ -613,6 +684,7 @@
       state.brands = brands;
       state.radar = state.radar.map((id) => replaced[id] || id);
       state.seen = state.seen.map((id) => replaced[id] || id);
+      state.buy = state.buy.map((x) => ({ ...x, id: replaced[x.id] || x.id }));
       persist();
       renderAll();
       if (added && !firstLaunch) toast(`${added} nouvelle(s) proposition(s)`);
@@ -636,6 +708,7 @@
     renderLearn();
   }));
   document.getElementById('addBrandForm').addEventListener('submit', addCustomBrand);
+  document.getElementById('shareBuyBtn').addEventListener('click', shareBuyList);
   document.getElementById('learnBackBtn').addEventListener('click', () => switchTab('accueil'));
   document.getElementById('learnSearch').addEventListener('input', (e) => {
     state.learnSearch = e.target.value;

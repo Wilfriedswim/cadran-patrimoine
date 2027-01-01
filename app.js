@@ -1,0 +1,439 @@
+(function () {
+  const STORAGE_BRANDS = 'cp_mobile_brands_v1';
+  const STORAGE_SEEN = 'cp_mobile_seen_v1';
+  const STORAGE_RADAR = 'cp_mobile_radar_v1';
+  const DATA_URL = 'data/brands.json';
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  const state = {
+    tab: 'nouveautes',
+    category: 'Tous',
+    search: '',
+    brands: readJson(STORAGE_BRANDS, []),
+    seen: readJson(STORAGE_SEEN, []),
+    radar: readJson(STORAGE_RADAR, ['lemania', 'universal-geneve'])
+  };
+
+  function persist() {
+    try {
+      localStorage.setItem(STORAGE_BRANDS, JSON.stringify(state.brands));
+      localStorage.setItem(STORAGE_SEEN, JSON.stringify(state.seen));
+      localStorage.setItem(STORAGE_RADAR, JSON.stringify(state.radar));
+    } catch {}
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('appToast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.add('hidden'), 2200);
+  }
+
+  function getNewBrands() {
+    return state.brands.filter((b) => !state.seen.includes(b.id));
+  }
+
+  function getArchivedBrands() {
+    const q = state.search.trim().toLowerCase();
+    return state.brands.filter((b) => {
+      if (state.category !== 'Tous' && b.category !== state.category) return false;
+      if (!q) return true;
+      return [b.name, b.origin, b.category, b.summary, ...(b.watches || []).flatMap((w) => [w.name, w.ref, w.calibre])]
+        .join(' ').toLowerCase().includes(q);
+    });
+  }
+
+  function toggleRadar(id) {
+    if (state.radar.includes(id)) {
+      state.radar = state.radar.filter((x) => x !== id);
+      toast('Retiré du Radar');
+    } else {
+      state.radar.push(id);
+      toast('Ajouté au Radar ★');
+    }
+    persist();
+    updateBadges();
+    renderAll();
+  }
+
+  function markSeen(id) {
+    if (!state.seen.includes(id)) state.seen.push(id);
+    persist();
+    updateBadges();
+    renderAll();
+  }
+
+  function skipBrand(id) {
+    const index = state.brands.findIndex((b) => b.id === id);
+    if (index < 0) return;
+    state.brands.push(...state.brands.splice(index, 1));
+    persist();
+    renderDeck();
+  }
+
+  function updateBadges() {
+    const n = getNewBrands().length;
+    document.getElementById('unreadBadge').textContent = n;
+    document.getElementById('bottomRadarCount').textContent = state.radar.length;
+  }
+
+  function renderDeck() {
+    const queue = getNewBrands();
+    const stage = document.getElementById('deckStage');
+    const controls = document.getElementById('deckControls');
+    const counter = document.getElementById('deckCounter');
+    counter.textContent = nText(queue.length);
+
+    if (!queue.length) {
+      controls.classList.add('hidden');
+      stage.innerHTML = `
+        <div class="w-full rounded-3xl bg-paper border border-line p-7 flex flex-col items-center justify-center text-center space-y-3">
+          <div class="text-3xl text-brass">✦</div>
+          <h2 class="font-serif text-2xl font-bold text-ink">Tout est à jour</h2>
+          <p class="text-xs text-muted max-w-xs">Toutes les propositions ont été consultées. Ajoutez une nouvelle proposition avec <strong>+ Prop.</strong> ou parcourez vos archives.</p>
+          <button id="openArchivesFromEmpty" class="px-4 py-2.5 rounded-2xl bg-ink text-paper text-xs font-semibold">Voir les archives</button>
+        </div>
+      `;
+      document.getElementById('openArchivesFromEmpty')?.addEventListener('click', () => switchTab('archives'));
+      document.getElementById('newQueueList').innerHTML = '';
+      return;
+    }
+
+    controls.classList.remove('hidden');
+    const top = queue[0];
+    const inRadar = state.radar.includes(top.id);
+    const watchesHtml = (top.watches || []).map((w) => `
+      <div class="flex items-center justify-between text-xs py-1 border-b border-line/60 last:border-b-0">
+        <span class="font-medium text-ink">${w.name}</span>
+        <span class="font-mono text-[11px] text-brassDark">${w.ref}</span>
+      </div>
+    `).join('');
+
+    stage.innerHTML = `
+      <article id="swipeCard" class="swipe-card w-full rounded-3xl bg-paper border border-line shadow-lg overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="relative h-56 bg-shell">
+            <img src="${top.photo}" alt="${top.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80'" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brass text-paper text-[10px] font-semibold uppercase tracking-wider">Nouvelle proposition</span>
+            <button id="cardDetailBtn" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-shell/85 text-paper text-[11px] font-medium backdrop-blur-xs">Fiche complète</button>
+          </div>
+          <div class="p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h2 class="font-serif text-3xl font-bold text-ink leading-none">${top.name}</h2>
+                <p class="text-xs text-muted mt-1">${top.origin} · <span class="font-mono">${top.caseSizes || '36–39 mm'}</span></p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-parchment border border-line text-[11px] font-medium">${top.category}</span>
+            </div>
+            <p class="text-xs text-muted leading-relaxed">${top.summary}</p>
+            <div class="rounded-2xl bg-parchment/80 border border-line px-3 py-1.5">${watchesHtml}</div>
+          </div>
+        </div>
+        <div class="px-4 pb-3 flex items-center justify-between text-[11px] text-muted">
+          <span>← Passer</span>
+          <span>${inRadar ? '★ Dans le Radar' : 'Glisser pour classer'}</span>
+          <span>Archiver →</span>
+        </div>
+      </article>
+    `;
+
+    // Touch swipe support
+    const card = document.getElementById('swipeCard');
+    let startX = 0;
+    let dx = 0;
+    card.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      card.classList.add('dragging');
+    }, { passive: true });
+    card.addEventListener('touchmove', (e) => {
+      dx = e.touches[0].clientX - startX;
+      card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+    }, { passive: true });
+    card.addEventListener('touchend', () => {
+      card.classList.remove('dragging');
+      if (dx > 90) {
+        card.style.transform = 'translateX(420px) rotate(16deg)';
+        card.style.opacity = '0';
+        setTimeout(() => markSeen(top.id), 180);
+      } else if (dx < -90) {
+        card.style.transform = 'translateX(-420px) rotate(-16deg)';
+        card.style.opacity = '0';
+        setTimeout(() => skipBrand(top.id), 180);
+      } else {
+        card.style.transform = '';
+      }
+      dx = 0;
+    });
+
+    document.getElementById('cardDetailBtn').addEventListener('click', () => openDetail(top.id));
+    document.getElementById('skipBtn').onclick = () => skipBrand(top.id);
+    document.getElementById('radarSwipeBtn').onclick = () => {
+      if (!state.radar.includes(top.id)) state.radar.push(top.id);
+      markSeen(top.id);
+      toast(`${top.name} ajoutée au Radar ★`);
+    };
+    document.getElementById('archiveSwipeBtn').onclick = () => {
+      markSeen(top.id);
+      toast(`${top.name} archivée`);
+    };
+
+    document.getElementById('newQueueList').innerHTML = queue.slice(1, 6).map((b) => `
+      <button data-open="${b.id}" class="queue-item w-full flex items-center justify-between p-3 rounded-2xl bg-paper border border-line text-left">
+        <div>
+          <div class="font-serif text-lg font-bold text-ink leading-none">${b.name}</div>
+          <div class="text-[11px] text-muted mt-1">${b.category} · ${b.decade || 'Vintage'}</div>
+        </div>
+        <span class="text-xs font-mono text-brassDark">Voir →</span>
+      </button>
+    `).join('');
+    document.querySelectorAll('.queue-item').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
+  }
+
+  function nText(n) {
+    if (!n) return 'Aucune proposition non lue';
+    return `${n} proposition${n > 1 ? 's' : ''} à découvrir`;
+  }
+
+  function renderChips() {
+    const cats = ['Tous', 'Chronographes', 'Plongée', 'Aviation & GMT', 'Alarmes & Complications'];
+    const wrap = document.getElementById('archiveChips');
+    wrap.innerHTML = cats.map((c) => `
+      <button data-cat="${c}" class="chip px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border ${
+        state.category === c ? 'bg-ink text-paper border-ink' : 'bg-paper text-ink border-line'
+      }">${c}</button>
+    `).join('');
+    wrap.querySelectorAll('.chip').forEach((btn) => btn.addEventListener('click', () => {
+      state.category = btn.dataset.cat;
+      renderChips();
+      renderArchives();
+    }));
+  }
+
+  function renderArchives() {
+    const list = getArchivedBrands();
+    document.getElementById('archiveCountLabel').textContent = `${list.length} maison${list.length > 1 ? 's' : ''} dans l’historique`;
+    document.getElementById('archiveFeed').innerHTML = list.map((b) => {
+      const inRadar = state.radar.includes(b.id);
+      const isUnread = !state.seen.includes(b.id);
+      return `
+        <article class="rounded-2xl bg-paper border border-line overflow-hidden flex gap-3 p-2.5 items-center">
+          <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80'" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-shell" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <button data-open="${b.id}" class="open-arch font-serif text-xl font-bold text-ink truncate">${b.name}</button>
+              ${isUnread ? '<span class="w-2 h-2 rounded-full bg-brass shrink-0"></span>' : ''}
+            </div>
+            <p class="text-[11px] text-muted truncate">${b.category} · ${b.caseSizes || '36–39 mm'}</p>
+            <p class="text-[11px] font-mono text-brassDark truncate mt-0.5">${(b.watches || []).map((w) => w.ref).join(' · ')}</p>
+          </div>
+          <button data-radar="${b.id}" class="arch-radar px-2.5 py-2 rounded-xl border text-xs ${
+            inRadar ? 'bg-brass text-paper border-brass' : 'bg-parchment text-ink border-line'
+          }">★</button>
+        </article>
+      `;
+    }).join('');
+    document.querySelectorAll('.open-arch').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
+    document.querySelectorAll('.arch-radar').forEach((el) => el.addEventListener('click', () => toggleRadar(el.dataset.radar)));
+  }
+
+  function renderRadar() {
+    const items = state.brands.filter((b) => state.radar.includes(b.id));
+    const feed = document.getElementById('radarFeed');
+    if (!items.length) {
+      feed.innerHTML = `<div class="rounded-2xl bg-paper border border-line p-6 text-center text-xs text-muted">Aucune montre dans votre Radar pour l’instant.</div>`;
+      return;
+    }
+    feed.innerHTML = items.map((b) => `
+      <article class="rounded-2xl bg-paper border border-line p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <button data-open="${b.id}" class="open-rad font-serif text-2xl font-bold text-ink">${b.name}</button>
+          <button data-radar="${b.id}" class="rem-rad text-xs text-brassDark font-semibold">Retirer</button>
+        </div>
+        <p class="text-xs text-muted">${b.summary}</p>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          ${(b.watches || []).map((w) => `<span class="px-2 py-0.5 rounded-lg bg-parchment border border-line font-mono text-[11px]">${w.name} · ${w.ref}</span>`).join('')}
+        </div>
+      </article>
+    `).join('');
+    feed.querySelectorAll('.open-rad').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
+    feed.querySelectorAll('.rem-rad').forEach((el) => el.addEventListener('click', () => toggleRadar(el.dataset.radar)));
+  }
+
+  function openDetail(id) {
+    const b = state.brands.find((x) => x.id === id);
+    if (!b) return;
+    markSeen(id);
+    document.getElementById('sheetCategory').textContent = `${b.category} · ${b.decade || 'Vintage'}`;
+    document.getElementById('sheetTitle').textContent = b.name;
+    document.getElementById('sheetBody').innerHTML = `
+      <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80'" class="w-full h-48 object-cover rounded-2xl bg-shell" />
+      <p class="text-xs text-muted">${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}</p>
+      <p class="text-sm text-ink leading-relaxed">${b.summary}</p>
+      <div class="rounded-2xl bg-parchment border border-line p-3 space-y-2">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-brassDark">3 Références emblématiques</div>
+        ${(b.watches || []).map((w) => `
+          <div class="flex items-center justify-between text-xs py-1 border-b border-line/60 last:border-b-0">
+            <div><strong class="text-ink">${w.name}</strong> <span class="text-muted">(${w.calibre || 'Vintage'})</span></div>
+            <span class="font-mono text-brassDark">${w.ref}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="rounded-2xl bg-parchment border border-line p-3">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-ink mb-1">Points de vigilance</div>
+        <p class="text-xs text-muted">${b.checkpoints || 'Vérifier cadran, poussoirs et calibre.'}</p>
+      </div>
+      <button id="sheetRadarBtn" class="w-full py-3 rounded-2xl bg-ink text-paper text-xs font-semibold">
+        ${state.radar.includes(b.id) ? 'Retirer du Radar' : 'Ajouter au Radar ★'}
+      </button>
+    `;
+    document.getElementById('sheetRadarBtn').onclick = () => {
+      toggleRadar(b.id);
+      openDetail(b.id);
+    };
+    document.getElementById('detailSheet').classList.remove('hidden');
+  }
+
+  function switchTab(tab) {
+    state.tab = tab;
+    document.getElementById('viewNouveautes').classList.toggle('hidden', tab !== 'nouveautes');
+    document.getElementById('viewArchives').classList.toggle('hidden', tab !== 'archives');
+    document.getElementById('viewRadar').classList.toggle('hidden', tab !== 'radar');
+    document.querySelectorAll('.app-nav').forEach((btn) => {
+      const active = btn.dataset.tab === tab;
+      btn.className = `app-nav flex flex-col items-center py-1.5 rounded-xl transition ${active ? 'text-ink bg-parchment font-semibold' : 'text-muted font-medium'}`;
+    });
+  }
+
+  function renderAll() {
+    updateBadges();
+    renderDeck();
+    renderChips();
+    renderArchives();
+    renderRadar();
+  }
+
+  async function syncProposals() {
+    try {
+      const response = await fetch(DATA_URL, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(response.status);
+      const firstLaunch = !state.brands.length;
+      const { brands, added } = mergeBrands(state.brands, await response.json());
+      const changed = JSON.stringify(brands) !== JSON.stringify(state.brands);
+      if (!changed) return;
+      state.brands = brands;
+      persist();
+      renderAll();
+      if (added && !firstLaunch) toast(`${added} nouvelle(s) proposition(s)`);
+    } catch {
+      if (!state.brands.length) toast('Connexion requise au premier lancement');
+    }
+  }
+
+  // Events
+  document.querySelectorAll('.app-nav').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+  document.getElementById('archiveSearch').addEventListener('input', (e) => {
+    state.search = e.target.value;
+    renderArchives();
+  });
+  document.getElementById('markAllSeenBtn').addEventListener('click', () => {
+    state.seen = state.brands.map((b) => b.id);
+    persist();
+    renderAll();
+    toast('Toutes les propositions archivées');
+  });
+  document.getElementById('closeSheetBtn').addEventListener('click', () => document.getElementById('detailSheet').classList.add('hidden'));
+  document.getElementById('openImportBtn').addEventListener('click', () => document.getElementById('importSheet').classList.remove('hidden'));
+  document.getElementById('closeImportBtn').addEventListener('click', () => document.getElementById('importSheet').classList.add('hidden'));
+  document.getElementById('installGuideBtn').addEventListener('click', () => document.getElementById('installSheet').classList.remove('hidden'));
+  document.getElementById('closeInstallBtn').addEventListener('click', () => document.getElementById('installSheet').classList.add('hidden'));
+
+  document.getElementById('fillSampleBtn').addEventListener('click', () => {
+    document.getElementById('importJsonArea').value = JSON.stringify({
+      name: 'Longines',
+      origin: 'Saint-Imier, 1832',
+      category: 'Chronographes',
+      decade: '1930s',
+      caseSizes: '37–40 mm',
+      summary: 'Pionnière du chronographe flyback 13ZN et de l’instrumentation aéronautique.',
+      checkpoints: 'Marquages 13ZN, poussoirs, cadran d’origine.',
+      watches: [
+        { name: '13ZN Flyback', ref: '1936', calibre: '13ZN' },
+        { name: 'Chronographe 30CH', ref: '30CH', calibre: '30CH' }
+      ]
+    }, null, 2);
+  });
+
+  document.getElementById('submitImportBtn').addEventListener('click', () => {
+    const raw = document.getElementById('importJsonArea').value.trim();
+    if (!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      const items = Array.isArray(parsed) ? parsed : [parsed];
+      let added = 0;
+      items.forEach((item, idx) => {
+        if (!item || !item.name) return;
+        const id = `${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}-${idx}`;
+        state.brands.unshift({
+          id,
+          name: item.name,
+          origin: item.origin || 'Suisse',
+          category: item.category || 'Chronographes',
+          decade: item.decade || 'Vintage',
+          caseSizes: item.caseSizes || '36–39 mm',
+          photo: item.photo || 'https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80',
+          summary: item.summary || 'Nouvelle proposition ajoutée.',
+          checkpoints: item.checkpoints || 'Vérifier cadran, poussoirs et calibre.',
+          watches: Array.isArray(item.watches) ? item.watches : []
+        });
+        added++;
+      });
+      if (!added) throw new Error('missing name');
+      persist();
+      document.getElementById('importJsonArea').value = '';
+      document.getElementById('importSheet').classList.add('hidden');
+      switchTab('nouveautes');
+      renderAll();
+      toast(`${added} proposition(s) ajoutée(s)`);
+    } catch {
+      toast('JSON invalide');
+    }
+  });
+
+  document.getElementById('exportRadarBtn').addEventListener('click', async () => {
+    const data = state.brands.filter((b) => state.radar.includes(b.id));
+    const file = new File([JSON.stringify(data, null, 2)], 'cadran-patrimoine-radar.json', { type: 'application/json' });
+    // Sur iPhone, le téléchargement direct est peu fiable en mode installé : on passe par la feuille de partage.
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+      } catch {}
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = file.name;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Radar exporté');
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncProposals();
+  });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  navigator.storage?.persist?.();
+
+  if (state.brands.length) renderAll();
+  syncProposals();
+})();

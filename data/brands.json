@@ -1,0 +1,227 @@
+[
+  { "id": "yema", "name": "Yema", "origin": "Besançon, 1948", "category": "Plongée", "decade": "1960s", "caseSizes": "37–39 mm",
+    "photo": "https://yema.com/cdn/shop/files/RallygrafMecaQuartzPandaFrontFacingW1500.webp?v=1749123341&width=1000",
+    "summary": "Âge d’or français de la tool-watch : Superman à bloque-lunette, Rallygraf et Yachtingraf.",
+    "checkpoints": "Bloque-lunette à 3h, lunette bakélite/acier, calibres FE/Valjoux.",
+    "watches": [
+      { "name": "Rallygraf Super", "ref": "93012", "calibre": "Valjoux / Venus" },
+      { "name": "Superman", "ref": "24.12.916", "calibre": "FE / ETA" },
+      { "name": "Yachtingraf", "ref": "Régate", "calibre": "Valjoux" }
+    ] },
+  { "id": "gallet", "name": "Gallet", "origin": "La Chaux-de-Fonds, 1826", "category": "Chronographes", "decade": "1950s", "caseSizes": "36–38 mm",
+    "photo": "https://img.chrono24.com/images/uhren/45973373-8qmzs5mls65hvvv4xr041k8d-ExtraLarge.jpg",
+    "summary": "Doyenne de la chronométrie sportive (MultiChron, Clamshell étanche), liée à Excelsior Park.",
+    "checkpoints": "Échelles rouges périphériques, boîtier Clamshell, filiation EP.",
+    "watches": [
+      { "name": "MultiChron 12", "ref": "EP 40-68", "calibre": "EP 40-68" },
+      { "name": "Flying Officer", "ref": "Reverse Panda", "calibre": "Manuel Suisse" },
+      { "name": "Clamshell MultiChron 30", "ref": "M30", "calibre": "Manuel Suisse" }
+    ] },
+  { "id": "breguet", "name": "Breguet", "origin": "Paris, 1775", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "36–38 mm",
+    "photo": "https://www.breguet.com/sites/default/files/2024-01/Breguet-Type-XX-from-1967_Front.jpg?im=Resize,width=1200",
+    "summary": "Sommet d’aviation militaire avec le Type XX flyback de dotation française.",
+    "checkpoints": "Marquages FG, lunette bidirectionnelle, Valjoux 222/235.",
+    "watches": [
+      { "name": "Type XX Militaire", "ref": "5101", "calibre": "Valjoux 222" },
+      { "name": "Marine Automatique", "ref": "3400BA", "calibre": "Auto Guilloché" },
+      { "name": "Classique QP", "ref": "3310BA", "calibre": "QP Extra-Plat" }
+    ] },
+  { "id": "sinn", "name": "Sinn Spezialuhren", "origin": "Francfort, 1961", "category": "Aviation & GMT", "decade": "1980s", "caseSizes": "40–43 mm",
+    "photo": "https://www.sinn.de/out/pictures/generated/product/11/640_360_100/sinn_103klassik_k.jpg?t=1694610858",
+    "summary": "Ingénierie de cockpit et mission Spacelab D1, filiation Heuer et Lemania 5100.",
+    "checkpoints": "Filiation Heuer 1550 SG, état du Lemania 5100, boîtier Bund.",
+    "watches": [
+      { "name": "103 St", "ref": "103", "calibre": "Valjoux 7260" },
+      { "name": "140 / 142 Space", "ref": "140 / 142", "calibre": "Lemania 5100" },
+      { "name": "155 Bundeswehr", "ref": "155", "calibre": "Flyback" }
+    ] },
+  { "id": "angelus", "name": "Angelus", "origin": "Le Locle, 1891", "category": "Alarmes & Complications", "decade": "1940s", "caseSizes": "37–38 mm",
+    "photo": "https://img.chrono24.com/images/uhren/st3q4xhh1xmx-usuq7um8dg6oovbxbktpkwiz-ExtraLarge.jpg",
+    "summary": "Spécialiste des chronographes à quantième complet (Chronodato) et de la sonnerie.",
+    "checkpoints": "Correcteurs de calendrier, calibre 217, poussoirs rectangulaires.",
+    "watches": [
+      { "name": "Chronodato", "ref": "Cal. 217", "calibre": "Angelus 217" },
+      { "name": "Tinkler", "ref": "1958", "calibre": "Sonnerie" },
+      { "name": "Military Chronograph", "ref": "Dotation", "calibre": "Manuel" }
+    ] },
+  { "id": "excelsior-park", "name": "Excelsior Park", "origin": "Saint-Imier, 1866", "category": "Chronographes", "decade": "1950s", "caseSizes": "36–38 mm",
+    "photo": "https://img.chrono24.com/images/uhren/45079805-f7fk8m8fafag6in6nu480m6r-ExtraLarge.jpg",
+    "summary": "Artisan discret du chronographe à roue à colonnes, fournisseur de Gallet.",
+    "checkpoints": "Ponts de chronographe EP, poussoirs champignon, cadran.",
+    "watches": [
+      { "name": "Chronograph Oversize", "ref": "Cal. 4", "calibre": "EP Cal. 4" },
+      { "name": "Swedish Army", "ref": "Cal. 4 Mil", "calibre": "EP Cal. 4" },
+      { "name": "Gallet MultiChron Pilot", "ref": "40-68", "calibre": "EP 40-68" }
+    ] },
+  { "id": "seiko", "name": "Seiko", "origin": "Tokyo, 1881", "category": "Chronographes", "decade": "1970s", "caseSizes": "38–41 mm",
+    "photo": "https://img.chrono24.com/images/uhren/47222290-lp09zzbtoyfna2yzsilsdk5a-ExtraLarge.jpg",
+    "summary": "Révolution mécanique 1969–1970 avec roue à colonnes et embrayage vertical (6139/6138).",
+    "checkpoints": "Réhaut interne d’origine, absence d’aftermarket, embrayage vertical.",
+    "watches": [
+      { "name": "Chronograph Pogue", "ref": "6139-6002", "calibre": "6139B" },
+      { "name": "Chronograph Panda", "ref": "6138-8020", "calibre": "6138" },
+      { "name": "Diver JDM", "ref": "6306-7001", "calibre": "6306A" }
+    ] },
+  { "id": "wittnauer", "name": "Wittnauer", "origin": "New York, 1885", "category": "Chronographes", "decade": "1960s", "caseSizes": "35–38 mm",
+    "photo": "https://tortoisewatches.com/cdn/shop/files/TORTOISE_170426_watch8_Wittnauer_01.jpg?v=1778080338&width=1200",
+    "summary": "Partenaire historique de Longines aux États-Unis, auteur du 242T Valjoux 72.",
+    "checkpoints": "Mention Genève / Wittnauer, fond de boîte, Valjoux 72.",
+    "watches": [
+      { "name": "Professional Chronograph", "ref": "242T", "calibre": "Valjoux 72" },
+      { "name": "Skin Diver", "ref": "4000", "calibre": "Auto Suisse" },
+      { "name": "Electro-Chron", "ref": "6150/2", "calibre": "Électrique" }
+    ] },
+  { "id": "lejour", "name": "LeJour", "origin": "Genève, 1960s", "category": "Chronographes", "decade": "1970s", "caseSizes": "37–40 mm",
+    "photo": "https://img.chrono24.com/images/uhren/49990332-yz93gz7d4adpln4w5u7mlww6-ExtraLarge.jpg",
+    "summary": "Distribution nord-américaine liée aux écosystèmes Yema et Heuer.",
+    "checkpoints": "Cohérence cadrans, poussoirs, calibres Valjoux ou Lemania.",
+    "watches": [
+      { "name": "Diver Chronograph", "ref": "Valjoux 72", "calibre": "Valjoux 72" },
+      { "name": "Coral Diver", "ref": "200m", "calibre": "Auto Suisse" },
+      { "name": "Rally Monte-Carlo", "ref": "RMC", "calibre": "Chronographe" }
+    ] },
+  { "id": "wakmann", "name": "Wakmann / Gigandet", "origin": "New York / Suisse, 1940s", "category": "Chronographes", "decade": "1960s", "caseSizes": "37–40 mm",
+    "photo": "https://i.ebayimg.com/images/g/aSIAAOSwYpNnmlyu/s-l1200.jpg",
+    "summary": "Distributeur et partenaire clé des chronographes Valjoux 72C à quantième complet.",
+    "checkpoints": "Correcteurs de calendrier, cadran co-signé, Valjoux 72C.",
+    "watches": [
+      { "name": "Triple Calendar", "ref": "1309", "calibre": "Valjoux 72C" },
+      { "name": "Deep Diver", "ref": "Skin Diver", "calibre": "Auto Suisse" },
+      { "name": "Triple Date Clair", "ref": "72C Light", "calibre": "Valjoux 72C" }
+    ] },
+  { "id": "aquastar", "name": "Aquastar", "origin": "Genève, 1956", "category": "Plongée", "decade": "1960s", "caseSizes": "37–42 mm",
+    "photo": "https://aquastar.ch/wp-content/uploads/2026/05/ambients/20250908-aquastar-011-edit.jpg",
+    "summary": "Spécialiste genevois de la plongée scientifique et de la régate.",
+    "checkpoints": "Lunette interne Duomar, poussoirs Benthos, pastilles de régate.",
+    "watches": [
+      { "name": "Aquastar 63", "ref": "200m", "calibre": "AS Auto" },
+      { "name": "Benthos 500", "ref": "500m", "calibre": "Lemania / AS" },
+      { "name": "Regate", "ref": "Heuer co-signée", "calibre": "Cal. 12" }
+    ] },
+  { "id": "doxa", "name": "Doxa", "origin": "Le Locle, 1889", "category": "Plongée", "decade": "1960s", "caseSizes": "36–42 mm",
+    "photo": "https://eu.doxawatches.com/cdn/shop/products/DOXA_SUB_300_821_10_351_10_44de3417-8c01-4209-9a9b-7d550c445a45.jpg?v=1596199263&width=1200",
+    "summary": "Révolutionnaire de la plongée avec la SUB 300 orange à table de décompression.",
+    "checkpoints": "Typographie SUB, lunette US Navy, fond Synchron.",
+    "watches": [
+      { "name": "SUB 300T Professional", "ref": "SUB 300T", "calibre": "ETA Auto" },
+      { "name": "Grafic", "ref": "Carré 1950s", "calibre": "Manuel/Auto" },
+      { "name": "by Synchron", "ref": "276 002 56", "calibre": "Synchron Auto" }
+    ] },
+  { "id": "zodiac", "name": "Zodiac", "origin": "Le Locle, 1882", "category": "Plongée", "decade": "1960s", "caseSizes": "35–38 mm",
+    "photo": "https://i.ebayimg.com/images/g/iVcAAeSwUoFpvcjv/s-l1200.jpg",
+    "summary": "Pionnière de la Sea Wolf (1953) et des GMT Aerospace.",
+    "checkpoints": "Lunette Sea Wolf, aiguille GMT d’origine, haute fréquence.",
+    "watches": [
+      { "name": "Sea Wolf", "ref": "1953–60s", "calibre": "Zodiac Auto" },
+      { "name": "Aerospace GMT", "ref": "GMT 24h", "calibre": "Zodiac Auto" },
+      { "name": "Olympos", "ref": "Coussin", "calibre": "Zodiac Auto" }
+    ] },
+  { "id": "universal-geneve", "name": "Universal Genève", "origin": "Le Locle / Genève, 1894", "category": "Chronographes", "decade": "1960s", "caseSizes": "36–40 mm",
+    "photo": "https://a.1stdibscdn.com/archivesE/upload/j_37762/1786388950012/1dae45ab-4958-47f5-94fb-4e7851112811/1786388930639_u308_928476_1_bg_processed.jpeg?width=768",
+    "summary": "Maison mythique des Compax, Tri-Compax, Space-Compax et Polerouter.",
+    "checkpoints": "Correspondance réf. boîtier/fond, poussoirs vissés, calibres 281/285.",
+    "watches": [
+      { "name": "Space-Compax", "ref": "885103", "calibre": "UG 285" },
+      { "name": "Tri-Compax", "ref": "222100", "calibre": "UG 281" },
+      { "name": "Polerouter SAS", "ref": "Microtor", "calibre": "Cal. 215/69" }
+    ] },
+  { "id": "lemania", "name": "Lemania", "origin": "L’Orient, 1884", "category": "Chronographes", "decade": "1950s", "caseSizes": "37–41 mm",
+    "photo": "https://sothebys-md.brightspotcdn.com/dims4/default/cd9bfc3/2147483647/strip/true/crop/2000x2000+0+0/resize/1200x1200!/quality/85/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fmedia-desk%2Fwebnative%2Fimages%2Fce%2F83%2F4820e6ac4592b21f122fdb67998d%2Fn11527-cyzbw-jf-01.jpg",
+    "summary": "Matrice génétique des calibres CH27 / 321 et 5100 de la Speedmaster.",
+    "checkpoints": "Marquages militaires, roue à colonnes CH27, intégrité du 5012/5100.",
+    "watches": [
+      { "name": "Viggen Flyback", "ref": "008", "calibre": "Lemania 5012" },
+      { "name": "Monopusher Military", "ref": "CH27", "calibre": "Lemania CH27" },
+      { "name": "Chronograph 105", "ref": "105", "calibre": "Lemania 1280" }
+    ] },
+  { "id": "oris", "name": "Oris", "origin": "Hölstein, 1904", "category": "Chronographes", "decade": "1970s", "caseSizes": "36–38 mm",
+    "photo": "https://www.montres-de-luxe.com/photo/art/default/1243567-1621648.jpg?v=1417181179",
+    "summary": "Manufacture indépendante reconnue pour ses montres mécaniques accessibles.",
+    "checkpoints": "Réhaut interne Chronoris, calibre 725, couronne Big Crown.",
+    "watches": [
+      { "name": "Chronoris", "ref": "725", "calibre": "Oris 725" },
+      { "name": "Diver Sixty-Five", "ref": "7373", "calibre": "Auto Suisse" },
+      { "name": "Big Crown Pointer Date", "ref": "Pointer Date", "calibre": "Auto Suisse" }
+    ] },
+  { "id": "benrus", "name": "Benrus", "origin": "New York / Suisse, 1921", "category": "Plongée", "decade": "1970s", "caseSizes": "37–42 mm",
+    "photo": "https://www.mostra-store.com/7561-product_main/benrus-military-type-I.jpg",
+    "summary": "Fournisseur militaire américain emblématique (MIL-W-50717 Type I).",
+    "checkpoints": "Boîtier monobloc Type I, tritium d’origine, lunette 12h.",
+    "watches": [
+      { "name": "Type I Military Diver", "ref": "MIL-W-50717", "calibre": "GS1D2" },
+      { "name": "Sky Chief", "ref": "Valjoux 72", "calibre": "Valjoux 72" },
+      { "name": "Ultra-Deep 666 Feet", "ref": "200m", "calibre": "Auto Suisse" }
+    ] },
+  { "id": "fortis", "name": "Fortis", "origin": "Granges, 1912", "category": "Aviation & GMT", "decade": "1960s", "caseSizes": "36–40 mm",
+    "photo": "https://wornandwound.com/library/uploads/2019/06/Fortis-Cosmonauts-Chronograph-Lemania-5100-9.jpg",
+    "summary": "Spécialiste des boîtiers Super-Compressor et des chronographes Lemania 5100.",
+    "checkpoints": "Double couronne, état des aiguilles, fonctionnement du 5100.",
+    "watches": [
+      { "name": "Marinemaster Super Compressor", "ref": "EPSA 1960s", "calibre": "Auto Suisse" },
+      { "name": "Official Cosmonauts", "ref": "501.10.141", "calibre": "Lemania 5100" },
+      { "name": "Spacematic", "ref": "Automatic", "calibre": "Auto Suisse" }
+    ] },
+  { "id": "nivada", "name": "Nivada Grenchen", "origin": "Granges, 1926", "category": "Chronographes", "decade": "1960s", "caseSizes": "35–38 mm",
+    "photo": "https://nivadagrenchenofficial.com/cdn/shop/files/chronomaster-tropical-41mm-stitched-black-leather_1800x1800.png?v=1790861174",
+    "summary": "Maison d’expédition célèbre pour sa Chronomaster Aviator Sea Diver.",
+    "checkpoints": "Lunette graduée, poussoirs pompes, calibre Valjoux 23/72/92.",
+    "watches": [
+      { "name": "Chronomaster Aviator Sea Diver", "ref": "8039", "calibre": "Valjoux 23/72/92" },
+      { "name": "Depthomatic", "ref": "200m", "calibre": "ETA Auto" },
+      { "name": "Antarctic", "ref": "35mm", "calibre": "Auto Suisse" }
+    ] },
+  { "id": "eberhard", "name": "Eberhard & Co.", "origin": "La Chaux-de-Fonds, 1887", "category": "Chronographes", "decade": "1950s", "caseSizes": "37–39 mm",
+    "photo": "https://www.eberhard-co-watches.ch/wp-content/uploads/2026/03/DETTAGLI-SITO_ok-5.png",
+    "summary": "Pionnière des chronographes Extra-Fort et des plongeuses Scafograf.",
+    "checkpoints": "Mécanisme Extra-Fort, couronne, cadran d’origine.",
+    "watches": [
+      { "name": "Extra-Fort", "ref": "Poussoir glissant", "calibre": "Valjoux 23/72" },
+      { "name": "Scafograf 300", "ref": "300m", "calibre": "ETA / Felsa" },
+      { "name": "Contograf", "ref": "Chronographe", "calibre": "Valjoux 72" }
+    ] },
+  { "id": "glycine", "name": "Glycine", "origin": "Bienne, 1914", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "36–40 mm",
+    "photo": "https://www.glycinestore.eu/files/product/1027-675b.jpg?1699371809",
+    "summary": "Créatrice de l’Airman (1953), montre 24 heures des pilotes.",
+    "checkpoints": "Blocage lunette 24h, aiguille 24h, calibres Felsa / AS.",
+    "watches": [
+      { "name": "Airman SST", "ref": "SST 24h", "calibre": "AS 1902/03" },
+      { "name": "Airman No. 1", "ref": "36mm", "calibre": "Felsa 692" },
+      { "name": "Airman Worldtimer", "ref": "GMT", "calibre": "AS 1700" }
+    ] },
+  { "id": "heuer", "name": "Heuer", "origin": "Saint-Imier, 1860", "category": "Chronographes", "decade": "1960s", "caseSizes": "36–40 mm",
+    "photo": "https://www.tagheuer.com/on/demandware.static/-/Library-Sites-TagHeuer-Shared/default/dwe2a6147e/images/5-vintage/2-Articles/11-tag-heuer-autavia/2-USP/Autavia_Siffert.jpg",
+    "summary": "Référence absolue du chronographe sportif et de la dotation Bundeswehr.",
+    "checkpoints": "Poussoirs, inserts de lunette, fond de boîte.",
+    "watches": [
+      { "name": "Autavia", "ref": "2446", "calibre": "Valjoux 72" },
+      { "name": "Bundeswehr Flyback", "ref": "1550 SG", "calibre": "Valjoux 230" },
+      { "name": "Carrera", "ref": "2447", "calibre": "Valjoux 72" }
+    ] },
+  { "id": "vulcain", "name": "Vulcain", "origin": "La Chaux-de-Fonds, 1858", "category": "Alarmes & Complications", "decade": "1950s", "caseSizes": "36–42 mm",
+    "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads//2019/06/vulcain_crickets_00019.jpg",
+    "summary": "Maître du réveil mécanique Cricket et de la plongeuse Nautical.",
+    "checkpoints": "Résonance du double fond, poussoir d’alarme, calibre 120.",
+    "watches": [
+      { "name": "Cricket Nautical", "ref": "100 ATM", "calibre": "Vulcain 120" },
+      { "name": "Cricket Grand Prix", "ref": "Réveil", "calibre": "MSR S2" },
+      { "name": "Cricket Aviator", "ref": "Dual-Time", "calibre": "Vulcain 120" }
+    ] },
+  { "id": "bulova", "name": "Bulova", "origin": "New York / Bienne, 1875", "category": "Plongée", "decade": "1960s", "caseSizes": "37–39 mm",
+    "photo": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1000&q=80",
+    "summary": "Pionnière américaine des plongeuses « 666 Feet » et du diapason Accutron.",
+    "checkpoints": "Marquages 666 Feet, lunette tournante, circuit Accutron.",
+    "watches": [
+      { "name": "Snorkel 666 Feet", "ref": "666 Feet", "calibre": "11AFAC" },
+      { "name": "Accutron Astronaut", "ref": "214 Astronaut", "calibre": "Bulova 214" },
+      { "name": "Chronograph Vintage", "ref": "Valjoux 7733", "calibre": "Valjoux 7733" }
+    ] },
+  { "id": "enicar", "name": "Enicar", "origin": "Lengnau, 1913", "category": "Plongée", "decade": "1960s", "caseSizes": "36–40 mm",
+    "photo": "https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80",
+    "summary": "Célèbre pour sa gamme Sherpa (boîtiers EPSA Compressor) et Sherpa Graph.",
+    "checkpoints": "Couronnes Sherpa d’origine, joint Compressor, cadran.",
+    "watches": [
+      { "name": "Sherpa Graph", "ref": "072-02-01", "calibre": "Valjoux 72" },
+      { "name": "Sherpa Guide 600", "ref": "600", "calibre": "AR 1145" },
+      { "name": "Sherpa Dive 33", "ref": "EPSA 33", "calibre": "AR 1145" }
+    ] }
+]

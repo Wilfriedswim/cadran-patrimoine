@@ -21,6 +21,16 @@
   { "id": "gallet", "name": "Gallet", "origin": "La Chaux-de-Fonds, 1826", "category": "Chronographes", "decade": "1950s", "caseSizes": "36–38 mm",
     "photo": "https://img.chrono24.com/images/uhren/45973373-8qmzs5mls65hvvv4xr041k8d-ExtraLarge.jpg",
     "summary": "Doyenne de la chronométrie sportive (MultiChron, Clamshell étanche), liée à Excelsior Park.",
+    "history": [
+      "En 1826, Julien Gallet fonde Gallet & Co. à La Chaux-de-Fonds, en Suisse. La maison s’oriente notamment vers des instruments de mesure du temps destinés aux professionnels et au marché américain.",
+      "Les collectionneurs recherchent ses chronographes MultiChron et Flying Officer. Le boîtier Clamshell améliore la résistance à l’eau ; la maison emploie aussi des mouvements du spécialiste suisse Excelsior Park.",
+      "La marque passe sous le contrôle de Breitling, puis revient en 2026 avec plusieurs collections inspirées de son catalogue historique, dont Flying Officer et MultiChron."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Gallet & Company", "url": "https://en.wikipedia.org/wiki/Gallet_%26_Co." },
+      { "title": "Monochrome : Gallet Flying Officer", "url": "https://monochrome-watches.com/the-vintage-corner-gallet-flying-officer-pilots-chronograph/" },
+      { "title": "Worn & Wound : renaissance de Gallet", "url": "https://wornandwound.com/gallet-officially-enters-its-renaissance-for-the-brands-200th-anniversary/" }
+    ],
     "checkpoints": "Échelles rouges périphériques, boîtier Clamshell, filiation EP.",
     "watches": [
       { "name": "MultiChron 12", "ref": "EP 40-68", "calibre": "EP 40-68" },
@@ -67,9 +77,19 @@
       { "name": "140 / 142 Space", "ref": "140 / 142", "calibre": "Lemania 5100" },
       { "name": "155 Bundeswehr", "ref": "155", "calibre": "Flyback" }
     ] },
-  { "id": "angelus", "name": "Angelus", "origin": "Le Locle, 1891", "category": "Alarmes & Complications", "decade": "1940s", "caseSizes": "37–38 mm",
+  { "id": "angelus", "name": "Angelus", "origin": "Suisse, 1891", "category": "Alarmes & Complications", "decade": "1940s", "caseSizes": "37–38 mm",
     "photo": "https://img.chrono24.com/images/uhren/st3q4xhh1xmx-usuq7um8dg6oovbxbktpkwiz-ExtraLarge.jpg",
     "summary": "Spécialiste des chronographes à quantième complet (Chronodato) et de la sonnerie.",
+    "history": [
+      "La maison suisse Angelus apparaît en 1891. Les sources divergent sur son lieu de fondation : Monochrome indique Le Locle, tandis que Fratello cite La Chaux-de-Fonds.",
+      "Le Chronodato associe chronographe et calendrier complet indiquant jour, date et mois. Son calibre de manufacture 217 et ses multiples variantes en font une pièce recherchée des amateurs de montres anciennes.",
+      "Après la crise du quartz et une longue mise en sommeil, Angelus renaît sous l’impulsion de La Joux-Perret. La marque revisite aussi son héritage sonore avec une nouvelle Tinkler à répétition quarts."
+    ],
+    "sources": [
+      { "title": "Monochrome : retour de la Tinkler 1958", "url": "https://monochrome-watches.com/2026-return-of-the-angelus-tinkler-1958-quarter-repeater-introducing-price/" },
+      { "title": "Fratello : les 80 ans de la Chronodate", "url": "https://www.fratellowatches.com/angelus-chronodate-80th-anniversary/" },
+      { "title": "Fratello : cinq Angelus historiques", "url": "https://www.fratellowatches.com/balazs-top-5-iconic-vintage-angelus-watches/" }
+    ],
     "checkpoints": "Correcteurs de calendrier, calibre 217, poussoirs rectangulaires.",
     "watches": [
       { "name": "Chronodato", "ref": "Cal. 217", "calibre": "Angelus 217" },
@@ -79,6 +99,16 @@
   { "id": "excelsior-park", "name": "Excelsior Park", "origin": "Saint-Imier, 1866", "category": "Chronographes", "decade": "1950s", "caseSizes": "36–38 mm",
     "photo": "https://img.chrono24.com/images/uhren/45079805-f7fk8m8fafag6in6nu480m6r-ExtraLarge.jpg",
     "summary": "Artisan discret du chronographe à roue à colonnes, fournisseur de Gallet.",
+    "history": [
+      "En 1866, Jules-Frédéric Jeanneret fonde à Saint-Imier une entreprise de mouvements horlogers. Selon Monochrome, elle adopte le nom Excelsior Park en 1891 pour mieux toucher les marchés anglophones.",
+      "La maison se distingue par ses chronographes et ses instruments de chronométrage sportif. Elle fournit notamment Gallet, et ses calibres historiques comme le EP-4 attirent les collectionneurs de mécanique ancienne.",
+      "Touchée par la crise du quartz, l’entreprise disparaît au début des années 1980. La marque est ensuite relancée et propose à nouveau des chronographes d’inspiration vintage, puis des modèles à trois aiguilles."
+    ],
+    "sources": [
+      { "title": "Monochrome : renaissance d’Excelsior Park", "url": "https://monochrome-watches.com/2021-excelsior-park-hand-wound-chronograph-collection-ep95003-ep95004-review-price/" },
+      { "title": "Fratello : Excelsior Park EP 884-SI", "url": "https://www.fratellowatches.com/hands-on-with-the-excelsior-park-ep-884-si/" },
+      { "title": "Fratello : chronographe vintage EP-4", "url": "https://www.fratellowatches.com/tbt-going-deep-into-the-safe-after-the-freckled-excelsior-park-ep4/" }
+    ],
     "checkpoints": "Ponts de chronographe EP, poussoirs champignon, cadran.",
     "watches": [
       { "name": "Chronograph Oversize", "ref": "Cal. 4", "calibre": "EP Cal. 4" },
@@ -88,24 +118,54 @@
   { "id": "seiko", "name": "Seiko", "origin": "Tokyo, 1881", "category": "Chronographes", "decade": "1970s", "caseSizes": "38–41 mm",
     "photo": "https://img.chrono24.com/images/uhren/47222290-lp09zzbtoyfna2yzsilsdk5a-ExtraLarge.jpg",
     "summary": "Révolution mécanique 1969–1970 avec roue à colonnes et embrayage vertical (6139/6138).",
+    "history": [
+      "En 1881, Kintarō Hattori ouvre à Tokyo une boutique de vente et de réparation de montres et d’horloges. Cette activité est le point de départ de la maison japonaise Seiko.",
+      "En 1969 apparaît le calibre automatique de chronographe 6139, avec roue à colonnes et embrayage vertical. Le 6138 lui succède avec un compteur douze heures ; ces mouvements intéressent toujours les collectionneurs.",
+      "La même année, Seiko lance aussi la Quartz Astron, première montre-bracelet à quartz commercialisée. La maison poursuit ensuite ses développements mécaniques et reprend l’esprit de ses chronographes dans la gamme Prospex."
+    ],
+    "sources": [
+      { "title": "Seiko : histoire de la manufacture", "url": "https://www.seikowatches.com/global-en/special/heritage/" },
+      { "title": "Wikipédia (EN) : Seiko", "url": "https://en.wikipedia.org/wiki/Seiko" },
+      { "title": "Monochrome : 50 ans de chronographes automatiques Seiko", "url": "https://monochrome-watches.com/seiko-prospex-automatic-chronograph-50th-anniversary-limited-edition-srq029-review-price/" }
+    ],
     "checkpoints": "Réhaut interne d’origine, absence d’aftermarket, embrayage vertical.",
     "watches": [
       { "name": "Chronograph Pogue", "ref": "6139-6002", "calibre": "6139B" },
       { "name": "Chronograph Panda", "ref": "6138-8020", "calibre": "6138" },
       { "name": "Diver JDM", "ref": "6306-7001", "calibre": "6306A" }
     ] },
-  { "id": "wittnauer", "name": "Wittnauer", "origin": "New York, 1885", "category": "Chronographes", "decade": "1960s", "caseSizes": "35–38 mm",
+  { "id": "wittnauer", "name": "Wittnauer", "origin": "New York, fin XIXe", "category": "Chronographes", "decade": "1960s", "caseSizes": "35–38 mm",
     "photo": "https://tortoisewatches.com/cdn/shop/files/TORTOISE_170426_watch8_Wittnauer_01.jpg?v=1778080338&width=1200",
     "summary": "Partenaire historique de Longines aux États-Unis, auteur du 242T Valjoux 72.",
+    "history": [
+      "L’immigré suisse Albert Wittnauer développe son activité horlogère dans la région de New York à la fin du XIXe siècle. Les dates de création de la marque restent contradictoires dans les sources consultées.",
+      "Longtemps liée à Longines aux États-Unis, la marque possède aussi ses propres chronographes. La référence 242T séduit notamment par son cadran détaillé et son mouvement manuel Valjoux 72 à trois compteurs.",
+      "Longines acquiert Wittnauer en 1950, tout en conservant des productions distinctes. La marque est ensuite cédée dans les années 1990 ; elle appartient aujourd’hui à Bulova, dans le groupe Citizen."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Wittnauer", "url": "https://en.wikipedia.org/wiki/Wittnauer" },
+      { "title": "Fratello : chronographe Wittnauer 242T", "url": "https://www.fratellowatches.com/tbt-wittnauer-242t-chronograph/" }
+    ],
     "checkpoints": "Mention Genève / Wittnauer, fond de boîte, Valjoux 72.",
     "watches": [
       { "name": "Professional Chronograph", "ref": "242T", "calibre": "Valjoux 72" },
       { "name": "Skin Diver", "ref": "4000", "calibre": "Auto Suisse" },
       { "name": "Electro-Chron", "ref": "6150/2", "calibre": "Électrique" }
     ] },
-  { "id": "lejour", "name": "LeJour", "origin": "Genève, 1960s", "category": "Chronographes", "decade": "1970s", "caseSizes": "37–40 mm",
+  { "id": "lejour", "name": "LeJour", "origin": "France, années 1960", "category": "Chronographes", "decade": "1970s", "caseSizes": "37–40 mm",
     "photo": "https://img.chrono24.com/images/uhren/49990332-yz93gz7d4adpln4w5u7mlww6-ExtraLarge.jpg",
-    "summary": "Distribution nord-américaine liée aux écosystèmes Yema et Heuer.",
+    "summary": "Marque de chronographes des années 1960, sous le nom de laquelle certaines Yema furent vendues aux États-Unis.",
+    "history": [
+      "Le Jour est une marque horlogère française dont les montres sont attestées dans les années 1960. Les sources consultées ne permettent pas de confirmer précisément sa date ou sa ville de fondation.",
+      "Aux États-Unis, certaines Yema sont vendues sous le nom LeJour. La marque propose aussi ses propres chronographes, dont la Fat Arrow équipée d’un Valjoux 72, et fait appel à d’autres fabricants.",
+      "Après la crise du quartz, Le Jour réapparaît avec des montres modernes inspirées de son passé. Des plongeuses contemporaines comme la Seacolt prolongent son intérêt pour les modèles sportifs."
+    ],
+    "sources": [
+      { "title": "Fratello : Yema et LeJour Rallye", "url": "https://www.fratellowatches.com/yema_lejour_rallye_mario-andretti/" },
+      { "title": "Fratello : chronographe LeJour Fat Arrow", "url": "https://www.fratellowatches.com/tbt-lejour-fat-arrow-chronograph/" },
+      { "title": "Fratello : Le Jour Seacolt", "url": "https://www.fratellowatches.com/hands-on-the-le-jour-seacolt-lj-scd-002-dive-watch/" },
+      { "title": "Fratello : chronographe LeJour PVD", "url": "https://www.fratellowatches.com/tbt-lejour-pvd-chronograph-value-still-exists/" }
+    ],
     "checkpoints": "Cohérence cadrans, poussoirs, calibres Valjoux ou Lemania.",
     "watches": [
       { "name": "Diver Chronograph", "ref": "Valjoux 72", "calibre": "Valjoux 72" },
@@ -115,15 +175,35 @@
   { "id": "wakmann", "name": "Wakmann / Gigandet", "origin": "New York / Suisse, 1940s", "category": "Chronographes", "decade": "1960s", "caseSizes": "37–40 mm",
     "photo": "https://i.ebayimg.com/images/g/aSIAAOSwYpNnmlyu/s-l1200.jpg",
     "summary": "Distributeur et partenaire clé des chronographes Valjoux 72C à quantième complet.",
+    "history": [
+      "Selon Monochrome, Wakmann distribue des montres au Portugal en 1943 avant d’ouvrir des bureaux à New York en 1946. L’entreprise y importe et assemble des montres destinées au marché américain.",
+      "Wakmann collabore notamment avec Breitling et Gigandet. Ses chronographes à calendrier complet comprennent des exemplaires à Valjoux 723, également appelé 72C, indiquant le jour, le mois et la date.",
+      "Les montres anciennes restent prisées des collectionneurs : les chronographes Gigandet-Wakmann coexistent avec d’autres modèles comme les Big Boy. Leurs calibres et leurs signatures varient selon les exemplaires."
+    ],
+    "sources": [
+      { "title": "Monochrome : histoire de Wakmann", "url": "https://monochrome-watches.com/the-vintage-corner-history-of-wakmann-watch-company-american-brand/" },
+      { "title": "Hodinkee : Gigandet-Wakmann triple calendrier", "url": "https://shop.hodinkee.com/products/1960s-gigandet-wakmann-triple-calendar-chronograph" },
+      { "title": "Fratello : chronographes Wakmann Big Boy", "url": "https://www.fratellowatches.com/tbt-wakmann-big-boy-chronograph/" }
+    ],
     "checkpoints": "Correcteurs de calendrier, cadran co-signé, Valjoux 72C.",
     "watches": [
       { "name": "Triple Calendar", "ref": "1309", "calibre": "Valjoux 72C" },
       { "name": "Deep Diver", "ref": "Skin Diver", "calibre": "Auto Suisse" },
       { "name": "Triple Date Clair", "ref": "72C Light", "calibre": "Valjoux 72C" }
     ] },
-  { "id": "aquastar", "name": "Aquastar", "origin": "Genève, 1956", "category": "Plongée", "decade": "1960s", "caseSizes": "37–42 mm",
+  { "id": "aquastar", "name": "Aquastar", "origin": "Genève, 1962", "category": "Plongée", "decade": "1960s", "caseSizes": "37–42 mm",
     "photo": "https://aquastar.ch/wp-content/uploads/2026/05/ambients/20250908-aquastar-011-edit.jpg",
     "summary": "Spécialiste genevois de la plongée scientifique et de la régate.",
+    "history": [
+      "Aquastar naît à Genève dans l’univers de Jean Richard. La marque est lancée en 1962 sous l’impulsion de Frédéric Robert, plongeur et navigateur, après les premières montres aquatiques développées chez Jean Richard.",
+      "Dans les années 1960, l’Aquastar 63 reçoit une lunette intérieure brevetée. Le chronographe Deepstar et la Regate, conçue pour chronométrer les départs de régate, illustrent l’intérêt de la maison pour les instruments marins.",
+      "Après la crise du quartz, la marque poursuit notamment des activités liées aux instruments de régate. En 2020, elle revient sur le devant de la scène avec une réédition contemporaine du chronographe Deepstar."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Aquastar", "url": "https://en.wikipedia.org/wiki/Aquastar" },
+      { "title": "Aquastar : histoire de la maison", "url": "https://aquastar.ch/heritage/history/" },
+      { "title": "Hodinkee : le retour de la Deepstar", "url": "https://www.hodinkee.com/articles/aquastar-deepstar-resurfaces-introducing" }
+    ],
     "checkpoints": "Lunette interne Duomar, poussoirs Benthos, pastilles de régate.",
     "watches": [
       { "name": "Aquastar 63", "ref": "200m", "calibre": "AS Auto" },
@@ -133,6 +213,16 @@
   { "id": "doxa", "name": "Doxa", "origin": "Le Locle, 1889", "category": "Plongée", "decade": "1960s", "caseSizes": "36–42 mm",
     "photo": "https://eu.doxawatches.com/cdn/shop/products/DOXA_SUB_300_821_10_351_10_44de3417-8c01-4209-9a9b-7d550c445a45.jpg?v=1596199263&width=1200",
     "summary": "Révolutionnaire de la plongée avec la SUB 300 orange à table de décompression.",
+    "history": [
+      "Georges Ducommun fonde Doxa au Locle en 1889. La maison suisse se développe d’abord autour de montres et de mécanismes de précision, avant de se faire connaître bien au-delà de son berceau horloger.",
+      "En 1967, la SUB 300 associe un cadran orange à une lunette portant des indications de plongée sans palier. Sa conception et sa diffusion s’inscrivent dans l’univers de la plongée professionnelle et de Jacques Cousteau.",
+      "La crise du quartz fragilise l’horlogerie suisse. Reprise par la famille Jenny en 1997, Doxa relance ensuite sa gamme SUB ; elle propose depuis des réinterprétations de ses plongeuses historiques et de nouvelles variantes."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Doxa", "url": "https://en.wikipedia.org/wiki/Doxa_Watches" },
+      { "title": "Doxa : histoire de la marque", "url": "https://doxawatches.com/pages/history" },
+      { "title": "Analog:Shift : guide historique des plongeuses Doxa", "url": "https://www.analogshift.com/blogs/transmissions/doxa-dive-watches-guide-history" }
+    ],
     "checkpoints": "Typographie SUB, lunette US Navy, fond Synchron.",
     "watches": [
       { "name": "SUB 300T Professional", "ref": "SUB 300T", "calibre": "ETA Auto" },
@@ -142,6 +232,16 @@
   { "id": "zodiac", "name": "Zodiac", "origin": "Le Locle, 1882", "category": "Plongée", "decade": "1960s", "caseSizes": "35–38 mm",
     "photo": "https://i.ebayimg.com/images/g/iVcAAeSwUoFpvcjv/s-l1200.jpg",
     "summary": "Pionnière de la Sea Wolf (1953) et des GMT Aerospace.",
+    "history": [
+      "En 1882, Ariste Calame ouvre un atelier horloger au Locle, en Suisse. Le nom Zodiac est adopté par la suite ; la maison construit progressivement une identité tournée vers les montres de sport et les instruments pratiques.",
+      "Présentée en 1953, la Sea Wolf compte parmi les premières montres de plongée proposées au grand public. La famille s’élargit ensuite, tandis que l’Aerospace GMT permet de lire un second fuseau horaire.",
+      "Après les difficultés de la crise du quartz et une faillite à la fin des années 1990, Zodiac passe sous le contrôle de Fossil en 2001. La collection Sea Wolf revient ensuite dans des versions contemporaines."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Zodiac Watches", "url": "https://en.wikipedia.org/wiki/Zodiac_Watches" },
+      { "title": "Gear Patrol : guide des montres Zodiac", "url": "https://www.gearpatrol.com/watches/a39375957/zodiac-watches/" },
+      { "title": "Hodinkee : Zodiac Super Sea Wolf 68", "url": "https://www.hodinkee.com/articles/the-zodiac-super-sea-wolf-68-limited-edition" }
+    ],
     "checkpoints": "Lunette Sea Wolf, aiguille GMT d’origine, haute fréquence.",
     "watches": [
       { "name": "Sea Wolf", "ref": "1953–60s", "calibre": "Zodiac Auto" },
@@ -191,6 +291,15 @@
   { "id": "oris", "name": "Oris", "origin": "Hölstein, 1904", "category": "Chronographes", "decade": "1970s", "caseSizes": "36–38 mm",
     "photo": "https://www.montres-de-luxe.com/photo/art/default/1243567-1621648.jpg?v=1417181179",
     "summary": "Manufacture indépendante reconnue pour ses montres mécaniques accessibles.",
+    "history": [
+      "En 1904, Paul Cattin et Georges Christian fondent Oris à Hölstein, en Suisse, après avoir repris une usine horlogère fermée. La société tire son nom d’un cours d’eau voisin et fabrique d’abord des montres de poche.",
+      "La Big Crown apparaît en 1938 avec une grande couronne adaptée aux pilotes portant des gants. La date indiquée par une aiguille centrale devient elle aussi un signe distinctif des montres Oris.",
+      "En 1982, un rachat par la direction rend son indépendance à Oris, qui se concentre sur la mécanique. En 2014, le calibre maison 110 marque un retour au développement de mouvements propres."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Oris", "url": "https://en.wikipedia.org/wiki/Oris" },
+      { "title": "Montres-de-luxe : 110 ans d’histoire d’Oris", "url": "https://www.montres-de-luxe.com/Oris-110-d-histoire-et-d-horlogerie-independante_a8892.html" }
+    ],
     "checkpoints": "Réhaut interne Chronoris, calibre 725, couronne Big Crown.",
     "watches": [
       { "name": "Chronoris", "ref": "725", "calibre": "Oris 725" },
@@ -200,6 +309,17 @@
   { "id": "benrus", "name": "Benrus", "origin": "New York / Suisse, 1921", "category": "Plongée", "decade": "1970s", "caseSizes": "37–42 mm",
     "photo": "https://www.mostra-store.com/7561-product_main/benrus-military-type-I.jpg",
     "summary": "Fournisseur militaire américain emblématique (MIL-W-50717 Type I).",
+    "history": [
+      "Benrus voit le jour à New York en 1921 autour de Benjamin Lazrus et de ses frères. L’entreprise, issue de la réparation horlogère, associe ensuite des boîtiers produits aux États-Unis à des composants importés de Suisse.",
+      "La maison produit notamment le chronographe Sky Chief et des montres pour l’armée américaine. Les plongeuses Type I et Type II, fabriquées à partir de 1972 selon la spécification MIL-W-50717, intéressent particulièrement les collectionneurs militaires.",
+      "Face à la concurrence et aux difficultés financières, Benrus dépose le bilan en 1977, puis traverse plusieurs changements. La marque a depuis été relancée, notamment avec une réédition de la Type I inspirée du modèle militaire."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Benrus", "url": "https://en.wikipedia.org/wiki/Benrus" },
+      { "title": "Collectors Weekly : montres Benrus anciennes", "url": "https://www.collectorsweekly.com/wristwatches/benrus" },
+      { "title": "Worn & Wound : Benrus Type I et Type II militaires", "url": "https://wornandwound.com/benrus-type-i-and-type-ii-mil-w-50717-military-dive-watches/" },
+      { "title": "Worn & Wound : essai de la Type I rééditée", "url": "https://wornandwound.com/review/review-the-benrus-type-i-reissue/" }
+    ],
     "checkpoints": "Boîtier monobloc Type I, tritium d’origine, lunette 12h.",
     "watches": [
       { "name": "Type I Military Diver", "ref": "MIL-W-50717", "calibre": "GS1D2" },
@@ -208,7 +328,17 @@
     ] },
   { "id": "fortis", "name": "Fortis", "origin": "Granges, 1912", "category": "Aviation & GMT", "decade": "1960s", "caseSizes": "36–40 mm",
     "photo": "https://wornandwound.com/library/uploads/2019/06/Fortis-Cosmonauts-Chronograph-Lemania-5100-9.jpg",
-    "summary": "Spécialiste des boîtiers Super-Compressor et des chronographes Lemania 5100.",
+    "summary": "Maison suisse de montres-outils connue pour ses chronographes spatiaux et sa collection Flieger.",
+    "history": [
+      "Walter Vogt fonde Fortis en 1912 à Granges, en Suisse. Dès ses premières décennies, la maison se consacre à des montres de précision et participe au développement des montres-bracelets automatiques avec John Harwood.",
+      "Fortis se distingue par ses montres-outils destinées notamment à l’aviation et à l’espace. Sa Spacematic et ses chronographes Official Cosmonauts témoignent de cette orientation, devenue centrale dans l’identité de la marque.",
+      "Une montre Fortis Cosmonaut part dans l’espace en 1994, à l’époque de la station Mir. La maison poursuit cette filiation avec la Novonaut, tout en proposant également des collections telles que la Flieger."
+    ],
+    "sources": [
+      { "title": "Fortis : histoire de la maison", "url": "https://www.fortis-swiss.com/pages/history" },
+      { "title": "Monochrome : Fortis Stratoliner et histoire spatiale", "url": "https://monochrome-watches.com/fortis-stratoliner-chronograph-werk-17-calibre-tested-in-space-hands-on-price/" },
+      { "title": "Monochrome : retour du chronographe Novonaut", "url": "https://monochrome-watches.com/fortis-n-42-novonaut-chronograph-space-exploration-hands-on-specs-price/" }
+    ],
     "checkpoints": "Double couronne, état des aiguilles, fonctionnement du 5100.",
     "watches": [
       { "name": "Marinemaster Super Compressor", "ref": "EPSA 1960s", "calibre": "Auto Suisse" },
@@ -218,6 +348,16 @@
   { "id": "nivada", "name": "Nivada Grenchen", "origin": "Granges, 1926", "category": "Chronographes", "decade": "1960s", "caseSizes": "35–38 mm",
     "photo": "https://nivadagrenchenofficial.com/cdn/shop/files/chronomaster-tropical-41mm-stitched-black-leather_1800x1800.png?v=1790861174",
     "summary": "Maison d’expédition célèbre pour sa Chronomaster Aviator Sea Diver.",
+    "history": [
+      "Nivada Grenchen naît en 1926 à Granges, en Suisse, sous le nom de Wüllimann Schneider Nivada. La maison développe des montres pratiques et s’implante notamment aux États-Unis avec le distributeur Croton.",
+      "L’Antarctic accompagne l’image de la marque dans les environnements extrêmes. Dans les années 1960, la Chronomaster Aviator Sea Diver réunit chronographe, échelle tachymétrique et lunette tournante, tandis que la Depthmaster explore la plongée profonde.",
+      "La crise du quartz entraîne le déclin de la maison. Relancée à la fin des années 2010, Nivada Grenchen remet à l’honneur ses modèles historiques, dont la Chronomaster, l’Antarctic et la Depthmaster."
+    ],
+    "sources": [
+      { "title": "Nivada Grenchen : histoire de la marque", "url": "https://nivadagrenchenofficial.com/pages/our-history" },
+      { "title": "Worn & Wound : essai de la Chronomaster", "url": "https://wornandwound.com/review/review-nivada-grenchen-chronomaster-aviator-sea-diver/" },
+      { "title": "Windup Watch Shop : Super Antarctic", "url": "https://windupwatchshop.com/products/super-antarctic?variant=40528872144962" }
+    ],
     "checkpoints": "Lunette graduée, poussoirs pompes, calibre Valjoux 23/72/92.",
     "watches": [
       { "name": "Chronomaster Aviator Sea Diver", "ref": "8039", "calibre": "Valjoux 23/72/92" },
@@ -227,6 +367,16 @@
   { "id": "eberhard", "name": "Eberhard & Co.", "origin": "La Chaux-de-Fonds, 1887", "category": "Chronographes", "decade": "1950s", "caseSizes": "37–39 mm",
     "photo": "https://www.eberhard-co-watches.ch/wp-content/uploads/2026/03/DETTAGLI-SITO_ok-5.png",
     "summary": "Pionnière des chronographes Extra-Fort et des plongeuses Scafograf.",
+    "history": [
+      "Georges Eberhard fonde sa maison en 1887 à La Chaux-de-Fonds, en Suisse. Elle se consacre aux montres et au chronométrage.",
+      "Les collectionneurs retiennent notamment les chronographes Extra-Fort et les plongeuses Scafograf. Les premières Scafograf apparaissent à la fin des années 1950 et associent la marque à l’essor des montres de plongée.",
+      "La maison revisite son patrimoine avec la Scafograf 300 présentée en 2016 et de nouvelles interprétations de l’Extra-Fort, qui prolongent ces deux lignées sans reproduire chaque détail des originales."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Eberhard & Co.", "url": "https://en.wikipedia.org/wiki/Eberhard_%26_Co." },
+      { "title": "Monochrome : histoire et retour de la Scafograf", "url": "https://monochrome-watches.com/eberhard-scafograf-300-dive-watch-baselworld-2016/" },
+      { "title": "Fratello : Grande Taille Extra-Fort", "url": "https://www.fratellowatches.com/eberhard-co-grande-taille-extra-fort/" }
+    ],
     "checkpoints": "Mécanisme Extra-Fort, couronne, cadran d’origine.",
     "watches": [
       { "name": "Extra-Fort", "ref": "Poussoir glissant", "calibre": "Valjoux 23/72" },
@@ -236,6 +386,16 @@
   { "id": "glycine", "name": "Glycine", "origin": "Bienne, 1914", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "36–40 mm",
     "photo": "https://www.glycinestore.eu/files/product/1027-675b.jpg?1699371809",
     "summary": "Créatrice de l’Airman (1953), montre 24 heures des pilotes.",
+    "history": [
+      "La marque horlogère suisse Glycine naît à Bienne en 1914. Les sources consultées s’accordent sur l’année, mais pas sur l’identité des fondateurs.",
+      "En 1953 apparaît l’Airman, destinée aux voyageurs et aux pilotes. Son affichage sur 24 heures et sa lunette permettent de suivre deux fuseaux horaires, une combinaison devenue emblématique de la maison.",
+      "L’Airman reste une lignée importante et inspire de nouvelles versions, notamment la Base 22. En 2016, Glycine passe sous le contrôle d’Invicta Watch Group, tout en conservant son identité horlogère suisse."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Glycine Watch", "url": "https://en.wikipedia.org/wiki/Glycine_(watch)" },
+      { "title": "Glycintennial : histoire et chronologie de Glycine", "url": "https://glycintennial.com/glycine-history" },
+      { "title": "Fratello : retour aux origines de l’Airman", "url": "https://www.fratellowatches.com/glycine-introduces-the-airman-base-22-back-to-the-original-1953-airman/" }
+    ],
     "checkpoints": "Blocage lunette 24h, aiguille 24h, calibres Felsa / AS.",
     "watches": [
       { "name": "Airman SST", "ref": "SST 24h", "calibre": "AS 1902/03" },
@@ -245,6 +405,16 @@
   { "id": "heuer", "name": "Heuer", "origin": "Saint-Imier, 1860", "category": "Chronographes", "decade": "1960s", "caseSizes": "36–40 mm",
     "photo": "https://www.tagheuer.com/on/demandware.static/-/Library-Sites-TagHeuer-Shared/default/dwe2a6147e/images/5-vintage/2-Articles/11-tag-heuer-autavia/2-USP/Autavia_Siffert.jpg",
     "summary": "Référence absolue du chronographe sportif et de la dotation Bundeswehr.",
+    "history": [
+      "Édouard Heuer fonde sa maison horlogère en 1860 à Saint-Imier, en Suisse. L’entreprise développe des chronographes et des instruments de mesure du temps qui assoient sa réputation auprès des amateurs de sport automobile.",
+      "Les Autavia et Carrera des années 1960, puis la Monaco équipée du calibre 11 automatique, comptent parmi ses pièces marquantes. Le chronographe militaire 1550 SG est également associé aux pilotes de la Bundeswehr.",
+      "En 1985, l’arrivée de Techniques d’Avant Garde donne naissance au nom TAG Heuer. La maison rejoint ensuite LVMH en 1999, tout en conservant l’héritage des chronographes Heuer."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : TAG Heuer", "url": "https://en.wikipedia.org/wiki/TAG_Heuer" },
+      { "title": "Monochrome : histoire du chronographe Bundeswehr 1550 SG", "url": "https://monochrome-watches.com/sinn-158-chronograph-re-edition-of-the-1550-sg-bundeswehr-live-pics/" },
+      { "title": "Fratello : histoire de la Heuer 1550 SG norvégienne", "url": "https://www.fratellowatches.com/the-norwegian-heuer-1550-sg-luftforsvaret-an-in-depth-history-of-a-fascinating-military-model/" }
+    ],
     "checkpoints": "Poussoirs, inserts de lunette, fond de boîte.",
     "watches": [
       { "name": "Autavia", "ref": "2446", "calibre": "Valjoux 72" },
@@ -254,15 +424,36 @@
   { "id": "vulcain", "name": "Vulcain", "origin": "La Chaux-de-Fonds, 1858", "category": "Alarmes & Complications", "decade": "1950s", "caseSizes": "36–42 mm",
     "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads//2019/06/vulcain_crickets_00019.jpg",
     "summary": "Maître du réveil mécanique Cricket et de la plongeuse Nautical.",
+    "history": [
+      "La maison Vulcain trouve ses racines en 1858 chez les frères Ditisheim, à La Chaux-de-Fonds selon la plupart des sources (un article cite Le Locle). Elle lie ensuite durablement son nom à la complication réveil.",
+      "La Cricket de 1947 fait du réveil mécanique une signature de Vulcain. En 1961, la Cricket Nautical transpose cette fonction à la plongée : son fond sert de chambre de résonance sous l’eau.",
+      "Après une période plus discrète, Vulcain remet en avant ses modèles historiques. Une nouvelle Cricket Nautical présentée en 2023 reprend le principe du réveil mécanique et l’esthétique de la plongeuse ancienne."
+    ],
+    "sources": [
+      { "title": "Wikipédia (FR) : Vulcain", "url": "https://fr.wikipedia.org/wiki/Vulcain_(entreprise)" },
+      { "title": "Monochrome : histoire de la Cricket", "url": "https://monochrome-watches.com/old-school-vulcain-cricket/" },
+      { "title": "Monochrome : Cricket Nautical rééditée en 2023", "url": "https://monochrome-watches.com/introducing-vulcain-cricket-nautical-alarm-dive-watch-2023-reedition-hands-on-specs-price/" }
+    ],
     "checkpoints": "Résonance du double fond, poussoir d’alarme, calibre 120.",
     "watches": [
       { "name": "Cricket Nautical", "ref": "100 ATM", "calibre": "Vulcain 120" },
       { "name": "Cricket Grand Prix", "ref": "Réveil", "calibre": "MSR S2" },
       { "name": "Cricket Aviator", "ref": "Dual-Time", "calibre": "Vulcain 120" }
     ] },
-  { "id": "bulova", "name": "Bulova", "origin": "New York / Bienne, 1875", "category": "Plongée", "decade": "1960s", "caseSizes": "37–39 mm",
-    "photo": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=1000&q=80",
+  { "id": "bulova", "name": "Bulova", "origin": "New York, 1875", "category": "Plongée", "decade": "1960s", "caseSizes": "37–39 mm",
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Vintage_Bulova_Accutron_Astronaut_Wrist_Watch_With_Tuning_Fork_Movement_%2815482017865%29.jpg/960px-Vintage_Bulova_Accutron_Astronaut_Wrist_Watch_With_Tuning_Fork_Movement_%2815482017865%29.jpg",
+    "photoCredit": "Photo : Bulova Accutron Astronaut, Joe Haupt, CC BY-SA 2.0 (Wikimedia Commons)",
     "summary": "Pionnière américaine des plongeuses « 666 Feet » et du diapason Accutron.",
+    "history": [
+      "Joseph Bulova ouvre son entreprise à New York en 1875. La production horlogère prend ensuite une dimension suisse avec l’ouverture d’une usine à Bienne en 1912.",
+      "La maison marque l’histoire avec l’Accutron, montre électronique à diapason commercialisée dès 1960. Ses plongeuses portant la mention « 666 feet », surnommées Devil Diver, constituent une autre famille appréciée des collectionneurs.",
+      "Bulova est vendue à Citizen à la fin de 2007. Son patrimoine de plongée est ensuite revisité, notamment avec une réédition de l’Oceanographer Devil Diver présentée en 2018 dans la gamme Archive Series."
+    ],
+    "sources": [
+      { "title": "Wikipédia (EN) : Bulova", "url": "https://en.wikipedia.org/wiki/Bulova" },
+      { "title": "Fratello : retour de l’Oceanographer Snorkel 666 Feet", "url": "https://www.fratellowatches.com/bulova-oceanographer-snorkel-666-feet-the-return-of-the-devil-diver/" },
+      { "title": "Worn & Wound : Oceanographer Devil Diver Archive Series", "url": "https://wornandwound.com/first-look-bulova-archive-series-oceanographer-devil-diver-and-oceanographer-devil-diver-limited-edition/" }
+    ],
     "checkpoints": "Marquages 666 Feet, lunette tournante, circuit Accutron.",
     "watches": [
       { "name": "Snorkel 666 Feet", "ref": "666 Feet", "calibre": "11AFAC" },
@@ -292,14 +483,35 @@
   { "id": "airain", "name": "Airain", "origin": "France, 1934", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "37,5–39 mm",
     "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2020/11/airain-type-20-2.jpg",
     "summary": "Maison de la famille Dodane, l'un des rares fournisseurs du chronographe d'aviateur Type 20 pour l'armée française dans les années 1950. Relancée avec une réédition à remontage manuel.",
+    "history": [
+      "Fondée en 1934 par la famille Dodane, Airain appartient à l’histoire de l’horlogerie française. La marque s’illustre notamment dans les instruments conçus pour l’aviation militaire.",
+      "Dans les années 1950 et 1960, Airain figure parmi les fournisseurs du chronographe Type 20 destiné aux pilotes français. La fonction retour en vol permet de relancer un chronométrage sans arrêt intermédiaire.",
+      "Après une période de sommeil, la marque est relancée en 2020. Elle remet à l’honneur le Type 20 avec une réédition à mouvement mécanique remonté à la main et fonction retour en vol."
+    ],
+    "sources": [
+      { "title": "Monochrome : Airain Type 20 Horizon Blue", "url": "https://monochrome-watches.com/airain-type-20-horizon-blue-70th-anniversary-flyback-pilot-chronograph-review-price/" },
+      { "title": "Fratello : nouvelles rééditions Type 20", "url": "https://www.fratellowatches.com/airain-drops-two-handsome-new-type-20-re-editions-for-pre-order/" },
+      { "title": "Worn & Wound : réédition du Type 20", "url": "https://wornandwound.com/introducing-the-airain-type-20-reissue/" }
+    ],
     "checkpoints": "Sur un exemplaire ancien : calibre flyback (Valjoux 222), fonction retour en vol opérationnelle, lunette à compte à rebours d'origine.",
     "watches": [
       { "name": "Type 20 d'origine", "ref": "Réf. non vérifiée", "calibre": "Valjoux 222" },
       { "name": "Type 20 Re-Edition (39 mm)", "ref": "Réf. non vérifiée", "calibre": "La Joux-Perret AM1" }
     ] },
-  { "id": "hanhart", "name": "Hanhart", "origin": "Allemagne, 1882", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "39 mm",
+  { "id": "hanhart", "name": "Hanhart", "origin": "Diessenhofen (Suisse), 1882", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "39 mm",
     "photo": "https://www.hanhart.com/wp-content/uploads/2017/06/417-es-1954.jpg",
     "summary": "Maison de la Forêt-Noire. Son chronographe 417 de 1954, destiné à l'armée de l'air ouest-allemande, a été porté par Steve McQueen. La version 417 ES 1954 en reprend le diamètre de 39 mm.",
+    "history": [
+      "Johann Adolf Hanhart ouvre sa boutique d’horlogerie en 1882 à Diessenhofen, en Suisse. L’entreprise s’installe en 1902 à Schwenningen, en Allemagne, dans la région de la Forêt-Noire.",
+      "Le chronographe de pilote 417, apparu dans les années 1950 et associé à la Bundeswehr, est devenu une pièce recherchée. Steve McQueen en portait un ; son boîtier historique mesure environ 39 mm.",
+      "Hanhart poursuit la fabrication de chronographes et réinterprète cette lignée avec la 417 ES 1954. La version moderne reprend le diamètre de l’original, avec une mécanique contemporaine."
+    ],
+    "sources": [
+      { "title": "Hanhart : histoire de la maison", "url": "https://www.hanhart.com/en/about-hanhart/the-story-of-hanhart/" },
+      { "title": "Fratello : Hanhart 417 ES 1954 Flyback 39", "url": "https://www.fratellowatches.com/hands-on-with-the-hanhart-417-es-1954-flyback-reverse-panda-39/" },
+      { "title": "Montres de Luxe : réédition de la 417 de Steve McQueen", "url": "https://www.montres-de-luxe.com/Hanhart-reedition-du-fameux-chrono-417-de-Steve-McQueen_a16096.html" },
+      { "title": "Wikipédia (EN) : Hanhart", "url": "https://en.wikipedia.org/wiki/Hanhart" }
+    ],
     "checkpoints": "Les 417 militaires anciens sont rares : exiger la provenance. La réédition utilise un calibre manuel Sellita SW510 et mesure environ 39 × 46 mm.",
     "watches": [
       { "name": "417 militaire (1954)", "ref": "417", "calibre": "Non vérifié" },

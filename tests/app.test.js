@@ -3,6 +3,14 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { mergeBrands } = require('../sync.js');
 const brands = require('../data/brands.json');
+const { searchLinks } = require('../links.js');
+
+test('liens de recherche : requête encodée, marque non répétée', () => {
+  const { shops, sources } = searchLinks('Yema', 'Superman & Co');
+  assert.ok(shops.every((l) => l.url.includes('Yema%20Superman%20%26%20Co')));
+  assert.ok(sources.length);
+  assert.ok(!searchLinks('Yema', 'Yema Superman').shops[0].url.includes('Yema%20Yema'));
+});
 
 test('les nouveautés passent en tête sans écraser ordre ni ajouts manuels', () => {
   const local = [{ id: 'b', name: 'B' }, { id: 'perso', name: 'Perso' }, { id: 'a', name: 'A' }];

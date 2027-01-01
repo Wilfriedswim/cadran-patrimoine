@@ -52,6 +52,13 @@
     .app-safe-top {
       padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
     }
+    /* Le sticky se cale dans <main> après son padding bas (96px) ; la navigation en occupe 66. */
+    .deck-controls {
+      bottom: calc(env(safe-area-inset-bottom, 0px) - 30px);
+    }
+    .ref-item summary { list-style: none; cursor: pointer; }
+    .ref-item summary::-webkit-details-marker { display: none; }
+    .ref-item[open] .ref-chevron { transform: rotate(90deg); }
     .swipe-card {
       touch-action: pan-y;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
@@ -106,7 +113,7 @@
       <div id="deckStage" class="relative min-h-[455px] flex items-stretch"></div>
 
       <!-- Action Buttons -->
-      <div id="deckControls" class="grid grid-cols-3 gap-2.5 pt-1">
+      <div id="deckControls" class="deck-controls sticky z-30 grid grid-cols-3 gap-2.5 -mx-4 px-4 py-2 bg-parchment border-t border-line">
         <button id="skipBtn" class="py-3 rounded-2xl bg-paper border border-line text-xs font-semibold text-muted active:scale-95 transition">
           Passer
         </button>
@@ -149,7 +156,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h1 class="font-serif text-2xl font-bold text-ink">Mon Radar</h1>
-          <p class="text-xs text-muted">Pièces à surveiller &amp; comparer à la Speedmaster</p>
+          <p class="text-xs text-muted">Pièces à surveiller et à chercher</p>
         </div>
         <button id="exportRadarBtn" class="px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-semibold text-ink">
           Export JSON
@@ -180,7 +187,7 @@
   <!-- Detail Sheet Modal -->
   <div id="detailSheet" class="fixed inset-0 z-50 hidden bg-shell/70 backdrop-blur-xs flex items-end justify-center">
     <div class="w-full max-w-md bg-paper rounded-t-3xl max-h-[88vh] overflow-y-auto p-5 space-y-4 shadow-2xl app-safe-bottom">
-      <div class="flex items-center justify-between border-b border-line pb-3">
+      <div class="sticky -top-5 z-10 bg-paper flex items-center justify-between border-b border-line -mt-5 pt-5 pb-3">
         <div>
           <span id="sheetCategory" class="text-[10px] font-mono uppercase tracking-wider text-brassDark"></span>
           <h3 id="sheetTitle" class="font-serif text-2xl font-bold text-ink"></h3>
@@ -222,6 +229,7 @@
   </div>
 
   <script src="sync.js"></script>
+  <script src="links.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

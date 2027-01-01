@@ -8,6 +8,7 @@ const APP_FILES = [
   'index.html',
   'app.js',
   'sync.js',
+  'links.js',
   'vendor/tailwind.js',
   'data/brands.json',
   'manifest.webmanifest',

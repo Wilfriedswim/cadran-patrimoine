@@ -3,6 +3,11 @@
   const STORAGE_SEEN = 'cp_mobile_seen_v1';
   const STORAGE_RADAR = 'cp_mobile_radar_v1';
   const DATA_URL = 'data/brands.json';
+  // Jamais de photo de remplacement : montrer une autre montre induirait en erreur.
+  const NO_PHOTO = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#111317"/>' +
+    '<text x="100" y="105" fill="#A67231" font-family="sans-serif" font-size="15" text-anchor="middle">Photo indisponible</text></svg>'
+  );
 
   function readJson(key, fallback) {
     try {
@@ -122,7 +127,7 @@
       <article id="swipeCard" class="swipe-card w-full rounded-3xl bg-paper border border-line shadow-lg overflow-hidden flex flex-col justify-between">
         <div>
           <div class="relative h-56 bg-shell">
-            <img src="${top.photo}" alt="${top.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80'" class="w-full h-full object-cover" />
+            <img src="${top.photo}" alt="${top.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-full h-full object-cover" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brass text-paper text-[10px] font-semibold uppercase tracking-wider">Nouvelle proposition</span>
             <button id="cardDetailBtn" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-shell/85 text-paper text-[11px] font-medium backdrop-blur-xs">Fiche complète</button>
           </div>
@@ -226,7 +231,7 @@
       const isUnread = !state.seen.includes(b.id);
       return `
         <article class="rounded-2xl bg-paper border border-line overflow-hidden flex gap-3 p-2.5 items-center">
-          <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80'" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-shell" />
+          <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-shell" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5">
               <button data-open="${b.id}" class="open-arch font-serif text-xl font-bold text-ink truncate">${b.name}</button>
@@ -271,21 +276,33 @@
   function openDetail(id) {
     const b = state.brands.find((x) => x.id === id);
     if (!b) return;
-    markSeen(id);
     document.getElementById('sheetCategory').textContent = `${b.category} · ${b.decade || 'Vintage'}`;
     document.getElementById('sheetTitle').textContent = b.name;
     document.getElementById('sheetBody').innerHTML = `
-      <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80'" class="w-full h-48 object-cover rounded-2xl bg-shell" />
+      <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-full h-48 object-cover rounded-2xl bg-shell" />
       <p class="text-xs text-muted">${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}</p>
       <p class="text-sm text-ink leading-relaxed">${b.summary}</p>
-      <div class="rounded-2xl bg-parchment border border-line p-3 space-y-2">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-brassDark">3 Références emblématiques</div>
-        ${(b.watches || []).map((w) => `
-          <div class="flex items-center justify-between text-xs py-1 border-b border-line/60 last:border-b-0">
-            <div><strong class="text-ink">${w.name}</strong> <span class="text-muted">(${w.calibre || 'Vintage'})</span></div>
-            <span class="font-mono text-brassDark">${w.ref}</span>
-          </div>
-        `).join('')}
+      <div class="rounded-2xl bg-parchment border border-line px-3 pt-3">
+        <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">Références emblématiques</div>
+        <p class="text-xs text-muted mt-0.5">Touchez un modèle pour le chercher ou vous documenter.</p>
+        ${(b.watches || []).map((w) => {
+          const links = searchLinks(b.name, w.name);
+          return `
+          <details class="ref-item border-b border-line/60 last:border-b-0">
+            <summary class="flex items-center gap-2 py-3">
+              <span class="ref-chevron text-brass text-lg leading-none transition-transform">›</span>
+              <span class="flex-1 min-w-0">
+                <strong class="block text-sm text-ink">${w.name}</strong>
+                <span class="block text-xs text-muted">Calibre : ${w.calibre || 'non renseigné'}</span>
+              </span>
+              <span class="font-mono text-xs text-brassDark">${w.ref}</span>
+            </summary>
+            <div class="pb-3 space-y-2">
+              ${linkGroup('Chercher à l’achat', links.shops, 'bg-ink text-paper border-ink')}
+              ${linkGroup('Se documenter', links.sources, 'bg-paper text-ink border-line')}
+            </div>
+          </details>`;
+        }).join('')}
       </div>
       <div class="rounded-2xl bg-parchment border border-line p-3">
         <div class="text-[11px] font-semibold uppercase tracking-wider text-ink mb-1">Points de vigilance</div>
@@ -295,11 +312,24 @@
         ${state.radar.includes(b.id) ? 'Retirer du Radar' : 'Ajouter au Radar ★'}
       </button>
     `;
-    document.getElementById('sheetRadarBtn').onclick = () => {
+    const radarBtn = document.getElementById('sheetRadarBtn');
+    radarBtn.onclick = () => {
       toggleRadar(b.id);
-      openDetail(b.id);
+      radarBtn.textContent = state.radar.includes(b.id) ? 'Retirer du Radar' : 'Ajouter au Radar ★';
     };
-    document.getElementById('detailSheet').classList.remove('hidden');
+    const sheet = document.getElementById('detailSheet');
+    sheet.classList.remove('hidden');
+    sheet.firstElementChild.scrollTop = 0;
+  }
+
+  function linkGroup(title, links, style) {
+    return `
+      <div>
+        <div class="text-xs font-semibold text-muted mb-1.5">${title}</div>
+        <div class="flex flex-wrap gap-2">
+          ${links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl border text-xs font-medium ${style}">${l.label} ↗</a>`).join('')}
+        </div>
+      </div>`;
   }
 
   function switchTab(tab) {
@@ -430,6 +460,10 @@
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') syncProposals();
   });
+
+  if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
+    document.getElementById('installGuideBtn').classList.add('hidden');
+  }
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   navigator.storage?.persist?.();

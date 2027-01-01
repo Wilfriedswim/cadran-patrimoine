@@ -108,7 +108,7 @@
         <div class="w-full rounded-3xl bg-paper border border-line p-7 flex flex-col items-center justify-center text-center space-y-3">
           <div class="text-3xl text-brass">✦</div>
           <h2 class="font-serif text-2xl font-bold text-ink">Tout est à jour</h2>
-          <p class="text-xs text-muted max-w-xs">Toutes les propositions ont été consultées. Ajoutez une nouvelle proposition avec <strong>+ Prop.</strong> ou parcourez vos archives.</p>
+          <p class="text-xs text-muted max-w-xs">Toutes les propositions ont été consultées. Les prochaines arriveront avec une mise à jour. En attendant, parcourez vos archives.</p>
           <button id="openArchivesFromEmpty" class="px-4 py-2.5 rounded-2xl bg-ink text-paper text-xs font-semibold">Voir les archives</button>
         </div>
       `;
@@ -505,62 +505,8 @@
     toast('Toutes les propositions archivées');
   });
   document.getElementById('closeSheetBtn').addEventListener('click', () => document.getElementById('detailSheet').classList.add('hidden'));
-  document.getElementById('openImportBtn').addEventListener('click', () => document.getElementById('importSheet').classList.remove('hidden'));
-  document.getElementById('closeImportBtn').addEventListener('click', () => document.getElementById('importSheet').classList.add('hidden'));
   document.getElementById('installGuideBtn').addEventListener('click', () => document.getElementById('installSheet').classList.remove('hidden'));
   document.getElementById('closeInstallBtn').addEventListener('click', () => document.getElementById('installSheet').classList.add('hidden'));
-
-  document.getElementById('fillSampleBtn').addEventListener('click', () => {
-    document.getElementById('importJsonArea').value = JSON.stringify({
-      name: 'Longines',
-      origin: 'Saint-Imier, 1832',
-      category: 'Chronographes',
-      decade: '1930s',
-      caseSizes: '37–40 mm',
-      summary: 'Pionnière du chronographe flyback 13ZN et de l’instrumentation aéronautique.',
-      checkpoints: 'Marquages 13ZN, poussoirs, cadran d’origine.',
-      watches: [
-        { name: '13ZN Flyback', ref: '1936', calibre: '13ZN' },
-        { name: 'Chronographe 30CH', ref: '30CH', calibre: '30CH' }
-      ]
-    }, null, 2);
-  });
-
-  document.getElementById('submitImportBtn').addEventListener('click', () => {
-    const raw = document.getElementById('importJsonArea').value.trim();
-    if (!raw) return;
-    try {
-      const parsed = JSON.parse(raw);
-      const items = Array.isArray(parsed) ? parsed : [parsed];
-      let added = 0;
-      items.forEach((item, idx) => {
-        if (!item || !item.name) return;
-        const id = `${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}-${idx}`;
-        state.brands.unshift({
-          id,
-          name: item.name,
-          origin: item.origin || 'Suisse',
-          category: item.category || 'Chronographes',
-          decade: item.decade || 'Vintage',
-          caseSizes: item.caseSizes || '36–39 mm',
-          photo: item.photo || 'https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80',
-          summary: item.summary || 'Nouvelle proposition ajoutée.',
-          checkpoints: item.checkpoints || 'Vérifier cadran, poussoirs et calibre.',
-          watches: Array.isArray(item.watches) ? item.watches : []
-        });
-        added++;
-      });
-      if (!added) throw new Error('missing name');
-      persist();
-      document.getElementById('importJsonArea').value = '';
-      document.getElementById('importSheet').classList.add('hidden');
-      switchTab('nouveautes');
-      renderAll();
-      toast(`${added} proposition(s) ajoutée(s)`);
-    } catch {
-      toast('JSON invalide');
-    }
-  });
 
   document.getElementById('exportRadarBtn').addEventListener('click', async () => {
     const data = state.brands.filter((b) => state.radar.includes(b.id));

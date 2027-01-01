@@ -469,8 +469,13 @@
           <p class="text-xs text-brassDark font-semibold">${calibre.type}</p>
           <p class="text-xs text-muted leading-relaxed mt-1.5">${calibre.text}</p>
           ${sourceList(calibre.sources)}
+          <button data-library="calibres" class="home-library pt-2 text-xs font-semibold text-brassDark">Tous les calibres →</button>
         </div>` : ''}
-      ${term ? `<div>${title('Le mot du jour')}${termItem(term)}</div>` : ''}
+      ${term ? `
+        <div>
+          ${title('Le mot du jour')}${termItem(term)}
+          <button data-library="terms" class="home-library pt-2 text-xs font-semibold text-brassDark">Tout le glossaire →</button>
+        </div>` : ''}
       <div>
         ${title('Explorer par univers')}
         <div class="grid grid-cols-2 gap-2">
@@ -485,6 +490,13 @@
 
     home.querySelectorAll('.home-open').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
     home.querySelectorAll('.home-go').forEach((el) => el.addEventListener('click', () => switchTab(el.dataset.go)));
+    home.querySelectorAll('.home-library').forEach((el) => el.addEventListener('click', () => {
+      state.learnMode = el.dataset.library;
+      state.learnSearch = '';
+      document.getElementById('learnSearch').value = '';
+      renderLearn();
+      switchTab('apprendre');
+    }));
     home.querySelectorAll('.home-universe').forEach((el) => el.addEventListener('click', () => {
       state.category = el.dataset.universe;
       state.search = '';
@@ -539,7 +551,7 @@
     document.getElementById('viewRadar').classList.toggle('hidden', tab !== 'radar');
     document.getElementById('viewApprendre').classList.toggle('hidden', tab !== 'apprendre');
     document.querySelectorAll('.app-nav').forEach((btn) => {
-      const active = btn.dataset.tab === tab;
+      const active = btn.dataset.tab === (tab === 'apprendre' ? 'accueil' : tab);
       btn.className = `app-nav flex flex-col items-center py-1.5 rounded-xl transition ${active ? 'text-ink bg-parchment font-semibold' : 'text-muted font-medium'}`;
     });
   }
@@ -585,6 +597,7 @@
     state.learnMode = btn.dataset.learn;
     renderLearn();
   }));
+  document.getElementById('learnBackBtn').addEventListener('click', () => switchTab('accueil'));
   document.getElementById('learnSearch').addEventListener('input', (e) => {
     state.learnSearch = e.target.value;
     renderLearn();

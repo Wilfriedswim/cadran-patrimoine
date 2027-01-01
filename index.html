@@ -168,10 +168,11 @@
       <div id="radarFeed" class="space-y-3"></div>
     </section>
 
-    <!-- TAB 4: APPRENDRE -->
+    <!-- Sous-page de l'accueil : calibres et glossaire -->
     <section id="viewApprendre" class="hidden space-y-3.5">
       <div>
-        <h1 class="font-serif text-2xl font-bold text-ink">Apprendre</h1>
+        <button id="learnBackBtn" class="py-1 mb-1 text-xs font-semibold text-brassDark">← Accueil</button>
+        <h1 class="font-serif text-2xl font-bold text-ink">Calibres &amp; glossaire</h1>
         <p class="text-xs text-muted">Les mouvements et le vocabulaire de vos fiches</p>
       </div>
       <div class="grid grid-cols-2 gap-1.5">
@@ -190,7 +191,7 @@
 
   <!-- Bottom Native-Style Navigation Bar -->
   <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-paper/95 backdrop-blur-md border-t border-line app-safe-bottom px-2 pt-1.5">
-    <div class="grid grid-cols-5 gap-0.5">
+    <div class="grid grid-cols-4 gap-0.5">
       <button data-tab="accueil" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-ink bg-parchment font-semibold">
         <span class="text-base leading-none">⌂</span>
         <span class="text-[11px] mt-1">Accueil</span>
@@ -206,10 +207,6 @@
       <button data-tab="radar" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
         <span class="text-base leading-none">★</span>
         <span class="text-[11px] mt-1">Radar (<span id="bottomRadarCount">0</span>)</span>
-      </button>
-      <button data-tab="apprendre" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
-        <span class="text-base leading-none">✎</span>
-        <span class="text-[11px] mt-1">Apprendre</span>
       </button>
     </div>
   </nav>

@@ -516,5 +516,67 @@
     "watches": [
       { "name": "417 militaire (1954)", "ref": "417", "calibre": "Non vérifié" },
       { "name": "417 ES 1954 (réédition)", "ref": "H701.210", "calibre": "Sellita SW510" }
+    ] },
+  { "id": "certina", "name": "Certina", "origin": "Grenchen, 1888", "category": "Chronographes", "decade": "1960s", "caseSizes": "38,6 mm (Argonaut vintage) ; 42,8 mm (DS PH200M)",
+    "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2019/03/Certina-Argonaut-Chronograph-8-of-17.jpg",
+    "summary": "Des chronographes Argonaut à l’héritage des plongeuses DS. Pour votre poignet de 17,5 cm, essayez d’abord l’Argonaut vintage de 38,6 mm ; le DS PH200M moderne est plus imposant.",
+    "history": [
+      "En 1888, les frères Adolf et Alfred Kurth ouvrent à Grenchen un atelier de pièces et de mouvements horlogers. La marque Grana apparaît en 1906 ; le nom Certina est officiellement enregistré en 1939.",
+      "En 1959, Certina présente le concept DS (« Double Security »), conçu pour renforcer la résistance aux chocs et à l’eau. La maison documente ensuite la présence de ses montres dans des projets sous-marins comme Sealab II et Tektite.",
+      "L’Argonaut Chronograph entre au catalogue à la fin des années 1960 : ses versions à deux compteurs utilisent notamment des mouvements Valjoux 23 ou 236. Le DS Super PH1000M apparaît en 1970 ; Certina en propose aujourd’hui une nouvelle génération, tandis que le DS PH200M Powermatic 80 reprend l’héritage des plongeuses de la marque."
+    ],
+    "sources": [
+      { "title": "Certina : histoire officielle", "url": "https://www.certina.com/en/since1888/history" },
+      { "title": "Swatch Group : profil de Certina", "url": "https://www.swatchgroup.com/en/companies-brands/watches-jewelry/certina" },
+      { "title": "Fratello : Certina Argonaut Vintage Chronograph", "url": "https://www.fratellowatches.com/certina-argonaut-vintage-chronograph/" },
+      { "title": "Swatch Group : Certina DS Super PH1000M", "url": "https://www.swatchgroup.com/en/services/archive/2023/certina-ds-super-ph1000m" },
+      { "title": "Certina : DS PH200M Powermatic 80", "url": "https://www.certina.com/en/watch/ds-ph200m-powermatic-80/c0364071804000" }
+    ],
+    "checkpoints": "Argonaut à deux compteurs : 8401 001 avec Valjoux 23 (Certina 29-053), 8401 501 avec Valjoux 236 (Certina 29-063). Les versions à trois compteurs reçoivent le Valjoux 726 et portent des références en 8501. Le numéro Certina doit figurer sur le pont du mouvement, sinon celui-ci a probablement été remplacé.",
+    "watches": [
+      { "name": "Argonaut Chronograph (2 compteurs)", "ref": "8401 001", "calibre": "Valjoux 23 / Certina 29-053" },
+      { "name": "Argonaut Chronograph (évolution)", "ref": "8401 501", "calibre": "Valjoux 236 / Certina 29-063" },
+      { "name": "DS PH200M Powermatic 80", "ref": "C036.407.18.040.00", "calibre": "Powermatic 80.611" }
+    ] },
+  { "id": "longines", "name": "Longines", "origin": "Saint-Imier, 1832", "category": "Plongée", "decade": "1960s", "caseSizes": "39 mm (Legend Diver actuelle)",
+    "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2017/01/longines-legend-diver-0006.jpg",
+    "summary": "La Legend Diver relie les plongeuses Longines des années 1950–60 à une réédition contemporaine. Sur votre poignet de 17,5 cm, la version actuelle de 39 mm est un bon point de départ à essayer.",
+    "history": [
+      "Longines est fondée en 1832 à Saint-Imier, en Suisse. La maison développe au fil de son histoire une expertise en horlogerie de précision et en chronométrage sportif.",
+      "Les montres de plongée Longines produites de la fin des années 1950 à la fin des années 1960 comprennent notamment les références 7042, 7150, 7494 et 7594. La Legend Diver moderne s’inspire de cette famille ; les modèles d’origine cités par Fratello n’avaient pas de date.",
+      "La collection actuelle conserve deux couronnes et une lunette tournante interne, protégée dans le boîtier. La référence L3.764.4.50.0 mesure 39 mm et reçoit un mouvement automatique Longines à spiral en silicium."
+    ],
+    "sources": [
+      { "title": "Longines : histoire officielle", "url": "https://www.longines.com/en-us/universe/history/" },
+      { "title": "Swatch Group : Longines", "url": "https://www.swatchgroup.com/en/companies-brands/watches-jewelry/longines" },
+      { "title": "Fratello : Legend Diver et références historiques", "url": "https://www.fratellowatches.com/longines-legend-diver-52mondayz-week-8/" },
+      { "title": "Longines : Legend Diver L3.764.4.50.0", "url": "https://www.longines.com/en-us/p/watch-longines-legend-diver-l3-764-4-50-0" }
+    ],
+    "checkpoints": "Sur les modèles historiques, vérifiez la référence complète (7042, 7150, 7494 ou 7594), l’état du cadran et la cohérence du mouvement (calibre d’origine non vérifié ici).",
+    "watches": [
+      { "name": "Plongeuse d’origine (famille Legend Diver)", "ref": "7042", "calibre": "Non vérifié" },
+      { "name": "Legend Diver, réédition sans date", "ref": "L3.674.4.56.0", "calibre": "Non vérifié" },
+      { "name": "Legend Diver actuelle 39 mm", "ref": "L3.764.4.50.0", "calibre": "Non vérifié" }
+    ] },
+  { "id": "squale", "name": "Squale", "origin": "Neuchâtel, 1959", "category": "Plongée", "decade": "1970s", "caseSizes": "42 mm (1521) ; 44 mm (2002)",
+    "photo": "https://eu.squale.ch/live/assets/media/upload/_1521CLPS.png",
+    "summary": "Une maison suisse entièrement tournée vers la plongée, connue pour les familles 1521 et 2002. Pour votre poignet de 17,5 cm, essayez d’abord la 1521 (42 mm, 48 mm de corne à corne) ; la 2002 est plus large.",
+    "history": [
+      "Charles et Helene Von Büren créent la manufacture Von Büren SA à Neuchâtel en 1950, avec un intérêt marqué pour les montres de plongée. La marque Squale est déposée le 10 juillet 1959, année où la société obtient aussi un premier brevet lié aux boîtiers de plongée.",
+      "Von Büren fabrique ensuite des boîtiers pour d’autres marques suisses ; le logo du requin à six heures devient un signe distinctif. La chronologie officielle situe le lancement du modèle 2002 en 1968 et l’apparition du 1521 dans les années 1970.",
+      "En 1982, Charles Von Büren cède la marque à la famille Maggi. Celle-ci relance la production des modèles emblématiques en 2005. Les collections 1521 et 2002 actuelles prolongent ces lignées de plongeuses professionnelles."
+    ],
+    "sources": [
+      { "title": "Squale : histoire officielle", "url": "https://www.squale.ch/en/squale-history" },
+      { "title": "Squale : collection 1521", "url": "https://www.squale.ch/en/squale-1521" },
+      { "title": "Fratello : mise à jour de la collection 1521", "url": "https://www.fratellowatches.com/squale-updates-1521-five-new-models/" },
+      { "title": "Monochrome : revue de la Squale 2002", "url": "https://monochrome-watches.com/squale-2002-full-review/" },
+      { "title": "Squale : 1521 Classic Leather", "url": "https://www.squale.ch/en/1521-classic-leather" },
+      { "title": "Squale : 2002 Blue", "url": "https://www.squale.ch/en/2002-blue" }
+    ],
+    "checkpoints": "1521 actuelle : couronne à 4 h, 42 × 48 mm, 50 ATM. 2002 Blue : 44 mm, 49 mm de corne à corne, Sellita SW 200-1. Sur une pièce vintage, contrôlez l’authenticité du cadran, du fond et du boîtier ; les caractéristiques actuelles ne prouvent pas celles d’un exemplaire ancien.",
+    "watches": [
+      { "name": "1521 Classic Leather", "ref": "1521CL.PS", "calibre": "Sellita SW 200-1" },
+      { "name": "2002 Blue", "ref": "2002.SS.BL.BL.HT", "calibre": "Sellita SW 200-1" }
     ] }
 ]

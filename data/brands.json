@@ -223,5 +223,21 @@
       { "name": "Sherpa Graph", "ref": "072-02-01", "calibre": "Valjoux 72" },
       { "name": "Sherpa Guide 600", "ref": "600", "calibre": "AR 1145" },
       { "name": "Sherpa Dive 33", "ref": "EPSA 33", "calibre": "AR 1145" }
+    ] },
+  { "id": "airain", "name": "Airain", "origin": "France, 1934", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "37,5–39 mm",
+    "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2020/11/airain-type-20-2.jpg",
+    "summary": "Maison de la famille Dodane, l'un des rares fournisseurs du chronographe d'aviateur Type 20 pour l'armée française dans les années 1950. Relancée avec une réédition à remontage manuel.",
+    "checkpoints": "Sur un exemplaire ancien : calibre flyback (Valjoux 222), fonction retour en vol opérationnelle, lunette à compte à rebours d'origine.",
+    "watches": [
+      { "name": "Type 20 d'origine", "ref": "Réf. non vérifiée", "calibre": "Valjoux 222" },
+      { "name": "Type 20 Re-Edition (39 mm)", "ref": "Réf. non vérifiée", "calibre": "La Joux-Perret AM1" }
+    ] },
+  { "id": "hanhart", "name": "Hanhart", "origin": "Allemagne, 1882", "category": "Aviation & GMT", "decade": "1950s", "caseSizes": "39 mm",
+    "photo": "https://www.hanhart.com/wp-content/uploads/2017/06/417-es-1954.jpg",
+    "summary": "Maison de la Forêt-Noire. Son chronographe 417 de 1954, destiné à l'armée de l'air ouest-allemande, a été porté par Steve McQueen. La version 417 ES 1954 en reprend le diamètre de 39 mm.",
+    "checkpoints": "Les 417 militaires anciens sont rares : exiger la provenance. La réédition utilise un calibre manuel Sellita SW510 et mesure environ 39 × 46 mm.",
+    "watches": [
+      { "name": "417 militaire (1954)", "ref": "417", "calibre": "Non vérifié" },
+      { "name": "417 ES 1954 (réédition)", "ref": "H701.210", "calibre": "Sellita SW510" }
     ] }
 ]

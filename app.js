@@ -280,8 +280,10 @@
     document.getElementById('sheetTitle').textContent = b.name;
     document.getElementById('sheetBody').innerHTML = `
       <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-full h-48 object-cover rounded-2xl bg-shell" />
+      ${b.photoCredit ? `<p class="text-[10px] text-muted">${b.photoCredit}</p>` : ''}
       <p class="text-xs text-muted">${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}</p>
       <p class="text-sm text-ink leading-relaxed">${b.summary}</p>
+      ${historySection(b)}
       <div class="rounded-2xl bg-parchment border border-line px-3 pt-3">
         <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">Références emblématiques</div>
         <p class="text-xs text-muted mt-0.5">Touchez un modèle pour le chercher ou vous documenter.</p>
@@ -320,6 +322,20 @@
     const sheet = document.getElementById('detailSheet');
     sheet.classList.remove('hidden');
     sheet.firstElementChild.scrollTop = 0;
+  }
+
+  function historySection(b) {
+    if (!b.history?.length) return '';
+    const sources = (b.sources || []).filter((s) => s.url.startsWith('https://'));
+    return `
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">Histoire</div>
+        ${b.history.map((p) => `<p class="text-sm text-ink leading-relaxed">${p}</p>`).join('')}
+        <details>
+          <summary class="text-xs font-semibold text-brassDark py-2">Sources (${sources.length})</summary>
+          ${sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="block text-xs text-muted underline py-2">${s.title}</a>`).join('')}
+        </details>
+      </div>`;
   }
 
   function linkGroup(title, links, style) {

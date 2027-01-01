@@ -12,6 +12,13 @@ test('liens de recherche : requête encodée, marque non répétée', () => {
   assert.ok(!searchLinks('Yema', 'Yema Superman').shops[0].url.includes('Yema%20Yema'));
 });
 
+test('toute histoire de marque est sourcée (2 liens https minimum)', () => {
+  for (const b of brands.filter((x) => x.history)) {
+    assert.ok(b.sources?.length >= 2, b.id);
+    assert.ok(b.sources.every((s) => s.title && s.url.startsWith('https://')), b.id);
+  }
+});
+
 test('les nouveautés passent en tête sans écraser ordre ni ajouts manuels', () => {
   const local = [{ id: 'b', name: 'B' }, { id: 'perso', name: 'Perso' }, { id: 'a', name: 'A' }];
   const remote = [{ id: 'a', name: 'A corrigé' }, { id: 'b', name: 'B' }, { id: 'c', name: 'C' }];

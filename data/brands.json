@@ -3,6 +3,16 @@
     "photo": "https://yema.com/cdn/shop/files/RallygrafMecaQuartzPandaFrontFacingW1500.webp?v=1749123341&width=1000",
     "summary": "Âge d’or français de la tool-watch : Superman à bloque-lunette, Rallygraf et Yachtingraf.",
     "checkpoints": "Bloque-lunette à 3h, lunette bakélite/acier, calibres FE/Valjoux.",
+    "history": [
+      "Yema est fondée en 1948 à Besançon par Henry Louis Belmont, issu d'une famille d'horlogers.",
+      "La maison s'est fait un nom avec des montres de plongée et de sport : la Superman (années 1960), puis le Yachtingraf et le Rallygraf.",
+      "Le 24 juin 1982, la Spationaute I accompagne Jean-Loup Chrétien : c'est la première montre française dans l'espace. Depuis 2009, la marque appartient à Montres Ambre, à Morteau."
+    ],
+    "sources": [
+      { "title": "Wikipédia (FR) : Yema", "url": "https://fr.wikipedia.org/wiki/Yema" },
+      { "title": "Wikipedia (EN) : Yema (watchmaker)", "url": "https://en.wikipedia.org/wiki/Yema_(watchmaker)" },
+      { "title": "Worn & Wound : Superman MoonTide", "url": "https://wornandwound.com/inspired-by-the-lunar-surface-yema-introduces-the-superman-titanium-moontide/" }
+    ],
     "watches": [
       { "name": "Rallygraf Super", "ref": "93012", "calibre": "Valjoux / Venus" },
       { "name": "Superman", "ref": "24.12.916", "calibre": "FE / ETA" },
@@ -21,15 +31,37 @@
     "photo": "https://www.breguet.com/sites/default/files/2024-01/Breguet-Type-XX-from-1967_Front.jpg?im=Resize,width=1200",
     "summary": "Sommet d’aviation militaire avec le Type XX flyback de dotation française.",
     "checkpoints": "Marquages FG, lunette bidirectionnelle, Valjoux 222/235.",
+    "history": [
+      "Abraham-Louis Breguet (1747-1823) installe sa maison à Paris en 1775. On lui doit notamment le tourbillon et le spiral à courbe terminale, dite « Breguet ».",
+      "Au début des années 1950, l'armée de l'Air française définit le cahier des charges « Type 20 » pour les chronographes de ses pilotes, avec retour en vol (flyback). Breguet est l'un des fournisseurs, avec d'autres comme Dodane, Auricoste, Vixa ou Airain.",
+      "Type 20 désigne donc une norme militaire, pas un modèle unique. Les versions civiles de Breguet sont appelées Type XX. La marque appartient au Swatch Group depuis 1999."
+    ],
+    "sources": [
+      { "title": "Wikipedia (EN) : Breguet", "url": "https://en.wikipedia.org/wiki/Breguet_(brand)" },
+      { "title": "Wikipedia (EN) : Abraham-Louis Breguet", "url": "https://en.wikipedia.org/wiki/Abraham-Louis_Breguet" },
+      { "title": "Wikipédia (FR) : Type 20", "url": "https://fr.wikipedia.org/wiki/Type_20_(horlogerie)" },
+      { "title": "Fratello : Type 20 et Type XX", "url": "https://www.fratellowatches.com/breguet-type-20-and-type-xx/" }
+    ],
     "watches": [
       { "name": "Type XX Militaire", "ref": "5101", "calibre": "Valjoux 222" },
       { "name": "Marine Automatique", "ref": "3400BA", "calibre": "Auto Guilloché" },
       { "name": "Classique QP", "ref": "3310BA", "calibre": "QP Extra-Plat" }
     ] },
   { "id": "sinn", "name": "Sinn Spezialuhren", "origin": "Francfort, 1961", "category": "Aviation & GMT", "decade": "1980s", "caseSizes": "40–43 mm",
-    "photo": "https://www.sinn.de/out/pictures/generated/product/11/640_360_100/sinn_103klassik_k.jpg?t=1694610858",
+    "photo": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Sinn_Modell_356_Flieger_II.jpg",
+    "photoCredit": "Photo : Sinn 356 Flieger, Hans Koberger (Wikimedia Commons)",
     "summary": "Ingénierie de cockpit et mission Spacelab D1, filiation Heuer et Lemania 5100.",
     "checkpoints": "Filiation Heuer 1550 SG, état du Lemania 5100, boîtier Bund.",
+    "history": [
+      "Helmut Sinn, pilote et instructeur, fonde sa maison à Francfort en 1961. Il mise sur des montres-outils lisibles, vendues en direct, sans intermédiaire.",
+      "Le chronographe 103, apparu dans la seconde moitié des années 1960, devient le modèle emblématique de la marque.",
+      "En 1994, Helmut Sinn vend l'entreprise à l'ingénieur Lothar Schmidt, ancien d'IWC, sous la direction duquel s'ouvre une nouvelle phase."
+    ],
+    "sources": [
+      { "title": "Wikipedia (DE) : Sinn", "url": "https://de.wikipedia.org/wiki/Sinn_(Uhrenmarke)" },
+      { "title": "Wikipedia (DE) : Helmut Sinn", "url": "https://de.wikipedia.org/wiki/Helmut_Sinn" },
+      { "title": "Fratello : les Sinn des années 1990", "url": "https://www.fratellowatches.com/best-sinn-watches-from-the-1990s/" }
+    ],
     "watches": [
       { "name": "103 St", "ref": "103", "calibre": "Valjoux 7260" },
       { "name": "140 / 142 Space", "ref": "140 / 142", "calibre": "Lemania 5100" },
@@ -120,15 +152,37 @@
     "photo": "https://a.1stdibscdn.com/archivesE/upload/j_37762/1786388950012/1dae45ab-4958-47f5-94fb-4e7851112811/1786388930639_u308_928476_1_bg_processed.jpeg?width=768",
     "summary": "Maison mythique des Compax, Tri-Compax, Space-Compax et Polerouter.",
     "checkpoints": "Correspondance réf. boîtier/fond, poussoirs vissés, calibres 281/285.",
+    "history": [
+      "La maison naît au Locle en 1894, fondée par Numa-Émile Descombes et Ulysse-Georges Perret, puis s'installe à Genève en 1919.",
+      "Elle devient une référence du chronographe compliqué avec les Compax, puis le Tri-Compax en 1944.",
+      "En 1954, Gérald Genta dessine pour la compagnie SAS la Polarouter, rebaptisée Polerouter, liée aux vols par le pôle. Elle recevra ensuite un micro-rotor. La marque appartient aujourd'hui à Breitling, qui prépare sa relance."
+    ],
+    "sources": [
+      { "title": "Wikipedia (EN) : Universal Genève", "url": "https://en.wikipedia.org/wiki/Universal_Gen%C3%A8ve" },
+      { "title": "Fratello : histoire d'Universal Genève", "url": "https://www.fratellowatches.com/gearing-up-for-the-revival-of-universal-geneve-some-history-and-what-to-expect/" },
+      { "title": "Worn & Wound : la Polerouter", "url": "https://wornandwound.com/a-brief-history-of-the-universal-geneve-polerouter/" }
+    ],
     "watches": [
       { "name": "Space-Compax", "ref": "885103", "calibre": "UG 285" },
       { "name": "Tri-Compax", "ref": "222100", "calibre": "UG 281" },
       { "name": "Polerouter SAS", "ref": "Microtor", "calibre": "Cal. 215/69" }
     ] },
   { "id": "lemania", "name": "Lemania", "origin": "L’Orient, 1884", "category": "Chronographes", "decade": "1950s", "caseSizes": "37–41 mm",
-    "photo": "https://sothebys-md.brightspotcdn.com/dims4/default/cd9bfc3/2147483647/strip/true/crop/2000x2000+0+0/resize/1200x1200!/quality/85/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fmedia-desk%2Fwebnative%2Fimages%2Fce%2F83%2F4820e6ac4592b21f122fdb67998d%2Fn11527-cyzbw-jf-01.jpg",
-    "summary": "Matrice génétique des calibres CH27 / 321 et 5100 de la Speedmaster.",
+    "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Omega_Cal._321_Chronograph_movement.jpg/960px-Omega_Cal._321_Chronograph_movement.jpg",
+    "photoCredit": "Photo : calibre Omega 321, dérivé Lemania · Shane Lin, CC BY-SA 2.0 (Wikimedia Commons)",
+    "summary": "Fabricant de mouvements à l'origine du calibre Omega 321 de la Speedmaster et du robuste 5100.",
     "checkpoints": "Marquages militaires, roue à colonnes CH27, intégrité du 5012/5100.",
+    "history": [
+      "Alfred Lugrin, formé chez LeCoultre, fonde l'entreprise en 1884 à L'Orient, dans la vallée de Joux. En 1932, elle rejoint Omega et Tissot au sein du groupe SSIH.",
+      "Lemania est surtout un fabricant de mouvements : son calibre de chronographe de la famille 27 devient le calibre Omega 321, celui de la Speedmaster portée sur la Lune en 1969.",
+      "À la fin des années 1970 arrive le 5100, mouvement robuste adopté par de nombreuses montres militaires et par Sinn. Passée par Nouvelle Lemania (1981), la maison est intégrée à Breguet puis au Swatch Group."
+    ],
+    "sources": [
+      { "title": "Wikipédia (FR) : Lemania", "url": "https://fr.wikipedia.org/wiki/Lemania" },
+      { "title": "Wikipedia (DE) : Lemania", "url": "https://de.wikipedia.org/wiki/Lemania" },
+      { "title": "Fratello : chronographe Lemania réf. 174", "url": "https://www.fratellowatches.com/lemania-reference-174-vintage-chronograph/" },
+      { "title": "Worn & Wound : le Lemania 5100", "url": "https://wornandwound.com/chronography-4-lemania-5100/" }
+    ],
     "watches": [
       { "name": "Viggen Flyback", "ref": "008", "calibre": "Lemania 5012" },
       { "name": "Monopusher Military", "ref": "CH27", "calibre": "Lemania CH27" },
@@ -215,10 +269,21 @@
       { "name": "Accutron Astronaut", "ref": "214 Astronaut", "calibre": "Bulova 214" },
       { "name": "Chronograph Vintage", "ref": "Valjoux 7733", "calibre": "Valjoux 7733" }
     ] },
-  { "id": "enicar", "name": "Enicar", "origin": "Lengnau, 1913", "category": "Plongée", "decade": "1960s", "caseSizes": "36–40 mm",
+  { "id": "enicar", "name": "Enicar", "origin": "Lengnau, 1913-1914", "category": "Plongée", "decade": "1960s", "caseSizes": "36–40 mm",
     "photo": "https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80",
     "summary": "Célèbre pour sa gamme Sherpa (boîtiers EPSA Compressor) et Sherpa Graph.",
     "checkpoints": "Couronnes Sherpa d’origine, joint Compressor, cadran.",
+    "history": [
+      "Ariste Racine fonde l'entreprise en 1913-1914 et crée la marque en inversant son nom : Racine devient Enicar. La fabrique s'installe à Lengnau.",
+      "En 1956, une expédition suisse emporte des Enicar sur l'Everest et le Lhotse. La marque en tire le nom de sa gamme Sherpa.",
+      "Dans les années 1960, le chronographe Sherpa Graph et des pilotes comme Stirling Moss et Jim Clark ancrent Enicar dans le sport automobile. La crise du quartz emporte ensuite la maison (faillite en 1987)."
+    ],
+    "sources": [
+      { "title": "Wikipedia (NL) : Enicar", "url": "https://nl.wikipedia.org/wiki/Enicar" },
+      { "title": "Fratello : un pilote australien et sa Sherpa Graph", "url": "https://www.fratellowatches.com/one-austrailian-racer-and-his-enicar-sherpa-graph/" },
+      { "title": "Fratello : Jim Clark et Stirling Moss", "url": "https://www.fratellowatches.com/tbt-racing-legends-jim-clark-and-stirling-moss-wearing-enicar-watches/" },
+      { "title": "Worn & Wound : Enicar Seapearl", "url": "https://wornandwound.com/affordable-vintage-enicar-seapearl-600/" }
+    ],
     "watches": [
       { "name": "Sherpa Graph", "ref": "072-02-01", "calibre": "Valjoux 72" },
       { "name": "Sherpa Guide 600", "ref": "600", "calibre": "AR 1145" },

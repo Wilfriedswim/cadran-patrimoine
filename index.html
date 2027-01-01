@@ -164,11 +164,30 @@
       </div>
       <div id="radarFeed" class="space-y-3"></div>
     </section>
+
+    <!-- TAB 4: APPRENDRE -->
+    <section id="viewApprendre" class="hidden space-y-3.5">
+      <div>
+        <h1 class="font-serif text-2xl font-bold text-ink">Apprendre</h1>
+        <p class="text-xs text-muted">Les mouvements et le vocabulaire de vos fiches</p>
+      </div>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button data-learn="calibres" class="learn-mode py-2.5 rounded-xl border text-xs font-semibold">Calibres</button>
+        <button data-learn="terms" class="learn-mode py-2.5 rounded-xl border text-xs font-semibold">Glossaire</button>
+      </div>
+      <input
+        id="learnSearch"
+        type="search"
+        placeholder="Chercher un calibre ou un terme..."
+        class="w-full rounded-2xl bg-paper border border-line px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:border-brass"
+      />
+      <div id="learnFeed" class="space-y-2"></div>
+    </section>
   </main>
 
   <!-- Bottom Native-Style Navigation Bar -->
   <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-paper/95 backdrop-blur-md border-t border-line app-safe-bottom px-2 pt-1.5">
-    <div class="grid grid-cols-3 gap-1">
+    <div class="grid grid-cols-4 gap-1">
       <button data-tab="nouveautes" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-ink bg-parchment font-semibold">
         <span class="text-base leading-none">✦</span>
         <span class="text-[11px] mt-1">Nouveautés</span>
@@ -180,6 +199,10 @@
       <button data-tab="radar" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
         <span class="text-base leading-none">★</span>
         <span class="text-[11px] mt-1">Radar (<span id="bottomRadarCount">0</span>)</span>
+      </button>
+      <button data-tab="apprendre" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
+        <span class="text-base leading-none">✎</span>
+        <span class="text-[11px] mt-1">Apprendre</span>
       </button>
     </div>
   </nav>
@@ -230,6 +253,7 @@
 
   <script src="sync.js"></script>
   <script src="links.js"></script>
+  <script src="savoir.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

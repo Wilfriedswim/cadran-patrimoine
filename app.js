@@ -24,7 +24,11 @@
     search: '',
     brands: readJson(STORAGE_BRANDS, []),
     seen: readJson(STORAGE_SEEN, []),
-    radar: readJson(STORAGE_RADAR, ['lemania', 'universal-geneve'])
+    radar: readJson(STORAGE_RADAR, ['lemania', 'universal-geneve']),
+    learnMode: 'calibres',
+    learnSearch: '',
+    calibres: [],
+    terms: []
   };
 
   function persist() {
@@ -300,6 +304,12 @@
               <span class="font-mono text-xs text-brassDark">${w.ref}</span>
             </summary>
             <div class="pb-3 space-y-2">
+              ${calibresFor(w.calibre, state.calibres).map((c) => `
+                <div class="rounded-xl bg-paper border border-line p-2.5 space-y-1">
+                  <div class="text-xs font-semibold text-ink">${c.name} · <span class="text-brassDark">${c.type}</span></div>
+                  <p class="text-xs text-muted leading-relaxed">${c.text}</p>
+                  ${sourceList(c.sources)}
+                </div>`).join('')}
               ${linkGroup('Chercher à l’achat', links.shops, 'bg-ink text-paper border-ink')}
               ${linkGroup('Se documenter', links.sources, 'bg-paper text-ink border-line')}
             </div>
@@ -310,6 +320,7 @@
         <div class="text-[11px] font-semibold uppercase tracking-wider text-ink mb-1">Points de vigilance</div>
         <p class="text-xs text-muted">${b.checkpoints || 'Vérifier cadran, poussoirs et calibre.'}</p>
       </div>
+      ${ficheTerms(b)}
       <button id="sheetRadarBtn" class="w-full py-3 rounded-2xl bg-ink text-paper text-xs font-semibold">
         ${state.radar.includes(b.id) ? 'Retirer du Radar' : 'Ajouter au Radar ★'}
       </button>
@@ -324,17 +335,104 @@
     sheet.firstElementChild.scrollTop = 0;
   }
 
+  function sourceList(sources = []) {
+    const safe = sources.filter((s) => s.url.startsWith('https://'));
+    return `
+      <details>
+        <summary class="text-xs font-semibold text-brassDark py-2">Sources (${safe.length})</summary>
+        ${safe.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="block text-xs text-muted underline py-2">${s.title}</a>`).join('')}
+      </details>`;
+  }
+
+  function termItem(t) {
+    return `
+      <details class="ref-item rounded-2xl bg-paper border border-line px-3">
+        <summary class="flex items-center gap-2 py-3">
+          <span class="ref-chevron text-brass text-lg leading-none transition-transform">›</span>
+          <strong class="text-sm text-ink">${t.term}</strong>
+        </summary>
+        <div class="pb-2 space-y-1">
+          <p class="text-xs text-ink leading-relaxed">${t.definition}</p>
+          ${t.buyer_tip ? `<p class="text-xs text-muted leading-relaxed"><strong>À l’achat :</strong> ${t.buyer_tip}</p>` : ''}
+          ${sourceList(t.sources)}
+        </div>
+      </details>`;
+  }
+
+  function ficheTerms(b) {
+    const text = [b.summary, b.checkpoints, ...(b.history || []), ...(b.watches || []).map((w) => w.name)].join(' ');
+    const found = termsIn(text, state.terms);
+    if (!found.length) return '';
+    return `
+      <div class="space-y-2">
+        <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">Vocabulaire de cette fiche</div>
+        ${found.map(termItem).join('')}
+      </div>`;
+  }
+
+  function renderLearn() {
+    document.querySelectorAll('.learn-mode').forEach((btn) => {
+      const active = btn.dataset.learn === state.learnMode;
+      btn.className = `learn-mode py-2.5 rounded-xl border text-xs font-semibold ${active ? 'bg-ink text-paper border-ink' : 'bg-paper text-ink border-line'}`;
+    });
+    const q = state.learnSearch.trim().toLowerCase();
+    const feed = document.getElementById('learnFeed');
+    const empty = '<div class="rounded-2xl bg-paper border border-line p-6 text-center text-xs text-muted">Aucun résultat.</div>';
+
+    if (state.learnMode === 'terms') {
+      const list = state.terms
+        .filter((t) => !q || [t.term, t.definition, ...t.aliases].join(' ').toLowerCase().includes(q))
+        .sort((x, y) => x.term.localeCompare(y.term, 'fr'));
+      feed.innerHTML = list.map(termItem).join('') || empty;
+      return;
+    }
+
+    const list = state.calibres
+      .filter((c) => !q || [c.name, c.type, c.text].join(' ').toLowerCase().includes(q))
+      .sort((x, y) => x.name.localeCompare(y.name, 'fr', { numeric: true }));
+    feed.innerHTML = list.map((c) => {
+      const brands = state.brands.filter((b) => (b.watches || []).some((w) => c.match.includes(w.calibre)));
+      return `
+        <details class="ref-item rounded-2xl bg-paper border border-line px-3">
+          <summary class="flex items-center gap-2 py-3">
+            <span class="ref-chevron text-brass text-lg leading-none transition-transform">›</span>
+            <span class="flex-1 min-w-0">
+              <strong class="block text-sm text-ink">${c.name}</strong>
+              <span class="block text-xs text-muted">${c.type}</span>
+            </span>
+          </summary>
+          <div class="pb-2 space-y-2">
+            <p class="text-xs text-ink leading-relaxed">${c.text}</p>
+            <div class="flex flex-wrap gap-2">
+              ${brands.map((b) => `<button data-open="${b.id}" class="open-learn px-3 py-2 rounded-xl bg-parchment border border-line text-xs font-medium text-ink">${b.name} →</button>`).join('')}
+            </div>
+            ${sourceList(c.sources)}
+          </div>
+        </details>`;
+    }).join('') || empty;
+    feed.querySelectorAll('.open-learn').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
+  }
+
+  async function loadKnowledge() {
+    try {
+      const [{ calibres }, { terms }] = await Promise.all(['data/calibres.json', 'data/glossaire.json'].map(async (url) => {
+        const response = await fetch(url, { cache: 'no-cache' });
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      }));
+      state.calibres = calibres;
+      state.terms = terms;
+      renderLearn();
+    } catch {}
+  }
+
   function historySection(b) {
     if (!b.history?.length) return '';
-    const sources = (b.sources || []).filter((s) => s.url.startsWith('https://'));
     return `
       <div class="space-y-2">
         <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">Histoire</div>
         ${b.history.map((p) => `<p class="text-sm text-ink leading-relaxed">${p}</p>`).join('')}
-        <details>
-          <summary class="text-xs font-semibold text-brassDark py-2">Sources (${sources.length})</summary>
-          ${sources.map((s) => `<a href="${s.url}" target="_blank" rel="noopener" class="block text-xs text-muted underline py-2">${s.title}</a>`).join('')}
-        </details>
+        ${sourceList(b.sources)}
       </div>`;
   }
 
@@ -353,6 +451,7 @@
     document.getElementById('viewNouveautes').classList.toggle('hidden', tab !== 'nouveautes');
     document.getElementById('viewArchives').classList.toggle('hidden', tab !== 'archives');
     document.getElementById('viewRadar').classList.toggle('hidden', tab !== 'radar');
+    document.getElementById('viewApprendre').classList.toggle('hidden', tab !== 'apprendre');
     document.querySelectorAll('.app-nav').forEach((btn) => {
       const active = btn.dataset.tab === tab;
       btn.className = `app-nav flex flex-col items-center py-1.5 rounded-xl transition ${active ? 'text-ink bg-parchment font-semibold' : 'text-muted font-medium'}`;
@@ -365,6 +464,7 @@
     renderChips();
     renderArchives();
     renderRadar();
+    renderLearn();
   }
 
   async function syncProposals() {
@@ -389,6 +489,14 @@
   document.getElementById('archiveSearch').addEventListener('input', (e) => {
     state.search = e.target.value;
     renderArchives();
+  });
+  document.querySelectorAll('.learn-mode').forEach((btn) => btn.addEventListener('click', () => {
+    state.learnMode = btn.dataset.learn;
+    renderLearn();
+  }));
+  document.getElementById('learnSearch').addEventListener('input', (e) => {
+    state.learnSearch = e.target.value;
+    renderLearn();
   });
   document.getElementById('markAllSeenBtn').addEventListener('click', () => {
     state.seen = state.brands.map((b) => b.id);
@@ -486,4 +594,5 @@
 
   if (state.brands.length) renderAll();
   syncProposals();
+  loadKnowledge();
 })();

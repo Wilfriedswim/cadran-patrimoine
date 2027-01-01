@@ -1,0 +1,499 @@
+{
+  "calibres": [
+    {
+      "id": "valjoux-23-72",
+      "name": "Famille Valjoux 23 / 72",
+      "match": [
+        "Valjoux 72",
+        "Valjoux 72C",
+        "Valjoux 230",
+        "Valjoux 23/72"
+      ],
+      "type": "Chronographe manuel à roue à colonnes",
+      "text": "La famille Valjoux 23 est un chronographe manuel de 13 lignes à roue à colonnes, proposée avec plusieurs compteurs et complications. Le 72 ajoute un compteur d'heures, le 72C un calendrier et le 230 une fonction flyback : ces suffixes ne désignent donc pas des versions interchangeables. À l'achat, confrontez le suffixe annoncé aux fonctions du cadran et faites confirmer l'identification du mouvement.",
+      "sources": [
+        {
+          "title": "Valjoux 23 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=valjoux_23"
+        }
+      ]
+    },
+    {
+      "id": "valjoux-7733",
+      "name": "Valjoux 7733",
+      "match": [
+        "Valjoux 7733"
+      ],
+      "type": "Chronographe manuel à came",
+      "text": "Le 7733 appartient à la famille de chronographes Valjoux 7730, dérivée du Venus 188; il est à remontage manuel et à commutation par came. Il offre une petite seconde et un compteur de 30 minutes, sans compteur d'heures dans la configuration décrite. Pour l'achat, ne le confondez pas avec les variantes 7734 (date) ou 7736 (compteur de 12 heures).",
+      "sources": [
+        {
+          "title": "Valjoux 7730 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=valjoux_7730"
+        }
+      ]
+    },
+    {
+      "id": "lemania-5100-5012",
+      "name": "Lemania 5100 / 5012",
+      "match": [
+        "Lemania 5100",
+        "Lemania 5012"
+      ],
+      "type": "Chronographe automatique à came",
+      "text": "Le Lemania 5100 est un chronographe automatique utilitaire dont les minutes et les secondes du chronographe sont indiquées au centre; sa construction emploie notamment des pièces en Delrin. Le 5012 est une variante à fréquence plus basse (21 600 alternances/heure) sans compteur de 24 heures. Pour un achat, vérifiez la référence exacte et la disposition des compteurs plutôt que de vous fier au seul nom de famille.",
+      "sources": [
+        {
+          "title": "Lemania 5100 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=lemania_5100"
+        },
+        {
+          "title": "Chronography 4: Lemania 5100 — Worn & Wound",
+          "url": "https://wornandwound.com/chronography-4-lemania-5100/"
+        }
+      ]
+    },
+    {
+      "id": "seiko-6138-6139b",
+      "name": "Seiko 6138 / 6139B",
+      "match": [
+        "6138",
+        "6139B"
+      ],
+      "type": "Chronographe automatique à roue à colonnes et embrayage vertical",
+      "text": "Les 6138 et 6139 sont des chronographes automatiques Seiko : le 6139 a été introduit en 1969 et le 6138 est apparu après lui. La famille associe roue à colonnes et embrayage vertical; le 6138 ajoute un compteur de 12 heures au compteur de 30 minutes, tandis que le 6139B correspond à une révision du mécanisme de commande. Pour l'achat, vérifiez le calendrier à réglage par pressions sur la couronne et la cohérence des compteurs avec la variante.",
+      "sources": [
+        {
+          "title": "Seiko 6139 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=seiko_6139"
+        },
+        {
+          "title": "Revisiting An Icon – The Seiko Speedtimer — Monochrome Watches",
+          "url": "https://monochrome-watches.com/revisiting-an-icon-the-seiko-speedtimer/"
+        }
+      ]
+    },
+    {
+      "id": "sellita-sw510",
+      "name": "Sellita SW510",
+      "match": [
+        "Sellita SW510"
+      ],
+      "type": "Chronographe automatique à came",
+      "text": "Le SW510 est une famille de chronographes automatiques Sellita basée sur le SW500, avec plusieurs configurations de compteurs et de poussoirs. La source consultée décrit notamment une version à seconde de chronographe centrale, compteurs de 30 minutes et de 12 heures, et date. Pour l'achat, comparez le suffixe et la disposition attendue : le seul nom SW510 ne garantit pas une configuration unique.",
+      "sources": [
+        {
+          "title": "Sellita Caliber SW510 — Caliber Corner",
+          "url": "https://calibercorner.com/sellita-caliber-sw510/"
+        }
+      ]
+    },
+    {
+      "id": "la-joux-perret-am1",
+      "name": "Airain AM1 (fabriqué par La Joux-Perret)",
+      "match": [
+        "La Joux-Perret AM1"
+      ],
+      "type": "Chronographe manuel flyback bicompax à roue à colonnes",
+      "text": "La source consultée nomme ce mouvement « Airain AM1 » : elle indique qu'il est fabriqué par La Joux-Perret, dérivé du L113 et monté dans la réédition Airain Type 20. C'est un chronographe manuel flyback bicompax à roue à colonnes; la graphie « La Joux-Perret AM1 » peut donc confondre le fabricant avec le nom de calibre documenté.",
+      "sources": [
+        {
+          "title": "Airain Caliber AM1 — Caliber Corner",
+          "url": "https://calibercorner.com/airain-caliber-am1/"
+        }
+      ]
+    },
+    {
+      "id": "a-schild-1700",
+      "name": "A. Schild 1700",
+      "match": [
+        "AS 1700"
+      ],
+      "type": "Automatique trois aiguilles sans date",
+      "text": "L'AS 1700 est un mouvement mécanique automatique suisse à trois aiguilles centrales, sans date, documenté à 18 000 alternances/heure. La source consultée recense plusieurs nombres de rubis selon les versions; pour l'achat, faites identifier la variante plutôt que de supposer un nombre unique.",
+      "sources": [
+        {
+          "title": "A. Schild Caliber AS 1700 — Caliber Corner",
+          "url": "https://calibercorner.com/a-schild-caliber-as-1700/"
+        }
+      ]
+    },
+    {
+      "id": "heuer-calibre-12",
+      "name": "Heuer Chronomatic calibre 12",
+      "match": [
+        "Cal. 12"
+      ],
+      "type": "Chronographe automatique à micro-rotor et came",
+      "text": "Le calibre 12 Chronomatic est un chronographe automatique vintage à micro-rotor, basé sur le Heuer calibre 11. Il possède des compteurs de 30 minutes et 12 heures ainsi qu'une date; pour l'achat, vérifiez que la mention « Cal. 12 » renvoie bien à ce Chronomatic Heuer, et non à un calibre homonyme.",
+      "sources": [
+        {
+          "title": "Heuer Caliber 12 Chronomatic — Caliber Corner",
+          "url": "https://calibercorner.com/heuer-caliber-12/"
+        }
+      ]
+    },
+    {
+      "id": "valjoux-222",
+      "name": "Valjoux 222",
+      "match": [
+        "Valjoux 222"
+      ],
+      "type": "Chronographe manuel flyback",
+      "text": "Le Valjoux 222 est un mouvement suisse à remontage manuel répertorié dans un format de 14 lignes. Fratello l'identifie dans une Airain Type 20 ancienne à fonction retour-en-vol; à l'achat, faites confirmer la référence et le fonctionnement du retour-en-vol.",
+      "sources": [
+        {
+          "title": "Valjoux 222 — Ranfft",
+          "url": "https://ranfft.org/caliber/12267-Valjoux-222"
+        },
+        {
+          "title": "Airain Type 20 et Valjoux 222 — Fratello",
+          "url": "https://www.fratellowatches.com/french-brand-airain-returns-with-legendary-type-20-military-reissue/"
+        }
+      ]
+    },
+    {
+      "id": "valjoux-23-72-92",
+      "name": "Valjoux 23 / 72 / 92",
+      "match": [
+        "Valjoux 23/72/92"
+      ],
+      "type": "Chronographes manuels à roue à colonnes",
+      "text": "Cette désignation regroupe plusieurs calibres, pas un calibre unique : le 72 est une variante du 23 avec compteur d'heures, tandis que le 92 est un modèle distinct à pignon oscillant. Le 92 emploie une roue à sept colonnes, contre neuf pour la famille 23. À l'achat, demandez le calibre exact plutôt que de considérer ces références interchangeables.",
+      "sources": [
+        {
+          "title": "Valjoux 23 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=valjoux_23"
+        },
+        {
+          "title": "Valjoux 92 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=valjoux_92"
+        }
+      ]
+    },
+    {
+      "id": "excelsior-park-4",
+      "name": "Excelsior Park 4",
+      "match": [
+        "EP Cal. 4"
+      ],
+      "type": "Chronographe à roue à colonnes",
+      "text": "Le calibre 4 d'Excelsior Park est un chronographe de 31,6 mm fondé sur le calibre 42; Watch-Wiki le classe parmi les mouvements à roue à huit colonnes. Le calibre 40 en dérive avec un compteur d'heures : à l'achat, faites identifier le mouvement et distinguer ces références.",
+      "sources": [
+        {
+          "title": "Excelsior Park — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=excelsior_park"
+        },
+        {
+          "title": "Column wheel — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=column_wheel"
+        }
+      ]
+    },
+    {
+      "id": "lemania-ch27",
+      "name": "Lemania CH27",
+      "match": [
+        "Lemania CH27"
+      ],
+      "type": "Chronographe manuel",
+      "text": "Le Lemania CH27 est un chronographe manuel suisse avec petite seconde et compteur de minutes; Ranfft le décrit à 18 000 alternances par heure. À l'achat, distinguez le CH27 du CH27 C12 : l'ajout du compteur de 12 heures correspond à une autre configuration de cette famille.",
+      "sources": [
+        {
+          "title": "Lemania CH27 — Ranfft",
+          "url": "https://ranfft.org/caliber/7408-Lemania-CH27"
+        },
+        {
+          "title": "Lemania 2310 et projet 27 CHRO C12 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=lemania_2310"
+        },
+        {
+          "title": "Lemania CH27 C12 — Ranfft",
+          "url": "https://ranfft.org/caliber/7417-Lemania-CH27-C12"
+        }
+      ]
+    },
+    {
+      "id": "lemania-1280",
+      "name": "Lemania 1280",
+      "match": [
+        "Lemania 1280"
+      ],
+      "type": "Chronographe manuel à came",
+      "text": "Le Lemania 1280 est un chronographe manuel suisse à commande par came. Watch-Wiki décrit des compteurs de 30 minutes et de 12 heures ainsi qu'une petite seconde; Ranfft indique 17 rubis et une fréquence de 18 000 alternances par heure. Faites vérifier la présence et le fonctionnement des compteurs sur l'exemplaire convoité.",
+      "sources": [
+        {
+          "title": "Lemania 1280 — Ranfft",
+          "url": "https://ranfft.org/caliber/7364-Lemania-1280"
+        },
+        {
+          "title": "Lemania : mouvements — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=lemania"
+        }
+      ]
+    },
+    {
+      "id": "universal-geneve-281",
+      "name": "Universal Genève 281",
+      "match": [
+        "UG 281"
+      ],
+      "type": "Chronographe manuel à roue à colonnes",
+      "text": "Le calibre 281 est un chronographe manuel Universal Genève de 12 lignes à roue à colonnes. Sa famille comprend des variantes Compax et Tri-Compax, dont les indications diffèrent; à l'achat, vérifiez la variante et la cohérence du cadran avec le mouvement.",
+      "sources": [
+        {
+          "title": "Universal 281 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=universal_281"
+        },
+        {
+          "title": "Universal 281 — Ranfft",
+          "url": "https://ranfft.org/caliber/10391-Universal-281"
+        }
+      ]
+    },
+    {
+      "id": "universal-geneve-285",
+      "name": "Universal Genève 285",
+      "match": [
+        "UG 285"
+      ],
+      "type": "Chronographe manuel à roue à colonnes",
+      "text": "Le 285 est un chronographe manuel Universal Genève à roue à colonnes de 14 lignes, associé par Watch-Wiki au Zenith 146. Il ne faut pas le confondre avec le 281, plus petit; demandez une identification du calibre et vérifiez les compteurs avant achat.",
+      "sources": [
+        {
+          "title": "Universal 285 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=universal_285"
+        },
+        {
+          "title": "Universal 285 — Ranfft",
+          "url": "https://ranfft.org/caliber/10401-Universal-285"
+        }
+      ]
+    },
+    {
+      "id": "universal-215-69",
+      "name": "Universal Genève 215 / 69",
+      "match": [
+        "Cal. 215/69"
+      ],
+      "type": "Automatiques à micro-rotor",
+      "text": "Les calibres Universal 215 et 69 sont des mouvements automatiques à micro-rotor, répertoriés séparément par Ranfft. La mention « 215/69 » ne permet pas de trancher entre les deux : demandez une photo de la référence gravée et ne la traitez pas comme un numéro de calibre unique confirmé.",
+      "sources": [
+        {
+          "title": "Universal 215 — Ranfft",
+          "url": "https://ranfft.org/caliber/10362-Universal-215"
+        },
+        {
+          "title": "Universal 69 — Ranfft",
+          "url": "https://ranfft.org/caliber/10451-Universal-69"
+        }
+      ]
+    },
+    {
+      "id": "angelus-217",
+      "name": "Angelus 217",
+      "match": [
+        "Angelus 217"
+      ],
+      "type": "Chronographe manuel à triple calendrier",
+      "text": "L'Angelus 217 est un chronographe à remontage manuel doté d'un triple calendrier, utilisé notamment dans la Chronodato. Fratello le distingue du 215, chronographe sans cette complication; à l'achat, faites vérifier la concordance et le fonctionnement du chronographe et du calendrier.",
+      "sources": [
+        {
+          "title": "Holy Trinity of vintage Angelus watches — Fratello",
+          "url": "https://www.fratellowatches.com/holy-trinity-vintage-angelus/"
+        },
+        {
+          "title": "Angelus Chrono-Datoluxe — Fratello",
+          "url": "https://www.fratellowatches.com/behold-the-magnificent-angelus-chrono-datoluxe/"
+        }
+      ]
+    },
+    {
+      "id": "seiko-6306a",
+      "name": "Seiko 6306A",
+      "match": [
+        "6306A"
+      ],
+      "type": "Automatique avec stop-seconde",
+      "text": "Le 6306A est un calibre automatique Seiko utilisé dans la première Turtle 6306-7000/1. Il se distingue du 6309A notamment par son stop-seconde et ses 21 rubis; pour un achat, contrôlez la référence du mouvement et le fonctionnement du stop-seconde.",
+      "sources": [
+        {
+          "title": "Les Seiko Turtle, dont la 6306A — Fratello",
+          "url": "https://www.fratellowatches.com/fratellos-top-5-seiko-turtle-references-ever-produced/"
+        },
+        {
+          "title": "Seiko 6306-7001 — Worn & Wound",
+          "url": "https://wornandwound.com/ebay-finds-a-killer-vintage-omega-deville-a-vintage-jdm-seiko-diver-and-a-funky-hamilton-chronograph/"
+        },
+        {
+          "title": "Seiko 6306A — Ranfft (fiche provisoire)",
+          "url": "https://ranfft.org/caliber/16890-Seiko-6306A"
+        }
+      ]
+    },
+    {
+      "id": "a-schild-1902-1903",
+      "name": "A. Schild 1902 / 1903",
+      "match": [
+        "AS 1902/03"
+      ],
+      "type": "Automatiques avec ou sans date",
+      "text": "Les AS 1902 et 1903 sont deux calibres automatiques suisses de la même famille. Le 1902 est indiqué sans date et le 1903 avec date : la référence abrégée « 1902/03 » couvre donc deux variantes à distinguer avant achat.",
+      "sources": [
+        {
+          "title": "A. Schild 1902 et sa famille — Ranfft",
+          "url": "https://ranfft.org/caliber/884-AS-1902"
+        },
+        {
+          "title": "A. Schild 1903 — Ranfft",
+          "url": "https://ranfft.org/caliber/886-AS-1903"
+        }
+      ]
+    },
+    {
+      "id": "felsa-692",
+      "name": "Felsa 692 Bidynator",
+      "match": [
+        "Felsa 692"
+      ],
+      "type": "Automatique à remontage bidirectionnel",
+      "text": "Le Felsa 692 appartient à la famille automatique Bidynator et dispose d'une seconde centrale ainsi que d'une date. Le système Bidynator remonte dans les deux sens; le 692N ajoute une aiguille de 24 heures. À l'achat, distinguez le 692 de cette variante.",
+      "sources": [
+        {
+          "title": "Bidynator — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=bidynator"
+        },
+        {
+          "title": "Felsa 692 Bidynator — Ranfft",
+          "url": "https://ranfft.org/caliber/5171-Felsa-692-Bidynator"
+        }
+      ]
+    },
+    {
+      "id": "vulcain-120",
+      "name": "Vulcain 120 Cricket",
+      "match": [
+        "Vulcain 120"
+      ],
+      "type": "Mouvement manuel à réveil",
+      "text": "Le Vulcain 120 est le mouvement à remontage manuel de la Cricket originale, avec une fonction réveil. Ses deux barillets alimentent séparément la marche et la sonnerie; il a existé avec seconde centrale ou petite seconde. À l'achat, testez la sonnerie et le remontage dans les deux sens de la couronne.",
+      "sources": [
+        {
+          "title": "Vulcain 120 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=vulcain_120"
+        },
+        {
+          "title": "Vulcain 120 Cricket — Ranfft",
+          "url": "https://ranfft.org/caliber/10660-Vulcain-120-Cricket"
+        }
+      ]
+    },
+    {
+      "id": "msr-s2",
+      "name": "MSR S2 Cricket",
+      "match": [
+        "MSR S2"
+      ],
+      "type": "Mouvement manuel à réveil",
+      "text": "Le MSR S2 est un mouvement Cricket à remontage manuel et à fonction réveil. Ranfft le relie au Vulcain 120 et décrit deux barillets distincts pour la marche et la sonnerie. Lors de l'achat, vérifiez que les deux remontages et la sonnerie fonctionnent.",
+      "sources": [
+        {
+          "title": "MSR S2 Cricket — Ranfft",
+          "url": "https://ranfft.org/caliber/8132-MSR-S2-Cricket"
+        },
+        {
+          "title": "Vulcain 120 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=vulcain_120"
+        }
+      ]
+    },
+    {
+      "id": "bulova-214",
+      "name": "Bulova Accutron 214",
+      "match": [
+        "Bulova 214"
+      ],
+      "type": "Électromécanique à diapason",
+      "text": "Le Bulova 214 est un calibre électromécanique à diapason, lancé en 1960, et non un mouvement mécanique classique. Ranfft indique une commande au dos du boîtier; à l'achat, vérifiez la présence et le fonctionnement de cette commande ainsi que du mouvement.",
+      "sources": [
+        {
+          "title": "Bulova 214 — Ranfft",
+          "url": "https://ranfft.org/caliber/1484-Bulova-214"
+        },
+        {
+          "title": "Megasonic et histoire Accutron 214 — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=megasonic"
+        }
+      ]
+    },
+    {
+      "id": "bulova-11afac",
+      "name": "Bulova 11AFAC",
+      "match": [
+        "11AFAC"
+      ],
+      "type": "Automatique trois aiguilles",
+      "text": "Le 11AFAC est un mouvement mécanique automatique suisse de Bulova, à seconde centrale. Ranfft indique 17 rubis, 18 000 alternances par heure et environ 40 heures de réserve de marche. Faites confirmer le marquage complet du calibre à l'achat : une autre référence répertoriée ajoute le suffixe D.",
+      "sources": [
+        {
+          "title": "Bulova 11AFAC — Ranfft",
+          "url": "https://ranfft.org/caliber/1420-Bulova-11AFAC"
+        },
+        {
+          "title": "Bulova 11AFACD — Ranfft",
+          "url": "https://ranfft.org/caliber/1414-Bulova-11AFACD"
+        }
+      ]
+    },
+    {
+      "id": "enicar-ar-1145",
+      "name": "Enicar AR 1145",
+      "match": [
+        "AR 1145"
+      ],
+      "type": "Automatique avec date",
+      "text": "L'AR 1145 est un mouvement automatique Enicar avec date, membre de la famille AR 1140. Ranfft indique une fréquence de 18 000 alternances par heure et 24 rubis pour la version décrite. À l'achat, contrôlez la référence et la fonction date, car les autres membres de la famille ont des affichages différents.",
+      "sources": [
+        {
+          "title": "AR 1140 et variantes — Watch-Wiki",
+          "url": "https://www.watch-wiki.net/doku.php?id=ar_1140"
+        },
+        {
+          "title": "Enicar 1145 — Ranfft",
+          "url": "https://ranfft.org/caliber/3570-Enicar-1145"
+        }
+      ]
+    }
+  ],
+  "unverified": [
+    "Valjoux 7260: référence exacte non vérifiée; la famille Valjoux consultée cite 726 et 725, pas 7260.",
+    "EP 40-68: aucune source fiable directement consultée pour cette référence.",
+    "Oris 725: aucune source fiable directement consultée pour cette référence exacte.",
+    "GS1D2: aucune source fiable directement consultée pour cette référence exacte."
+  ],
+  "data_issues": [
+    "« Valjoux 7260 » est suspect : la fiche familiale consultée mentionne Valjoux 726 et 725, mais pas 7260; ne pas corriger automatiquement sans source dédiée.",
+    "« La Joux-Perret AM1 » semble attribuer le nom du calibre au fabricant : la source consultée parle de l'Airain AM1 fabriqué par La Joux-Perret.",
+    "« AS 1902/03 » désigne deux références documentées, 1902 sans date et 1903 avec date : ce n’est pas nécessairement une coquille pour AS 1702/03.",
+    "« Valjoux 23/72/92 » associe trois désignations : le 92 est un calibre distinct, pas un alias du 72; il faut identifier le mouvement individuel.",
+    "« Cal. 215/69 » peut recouvrir les calibres Universal 215 et 69, tous deux documentés séparément; le numéro précis à attribuer à chaque montre reste à établir.",
+    "« EP 40-68 » : le calibre Excelsior Park 40 est documenté, mais l’équivalence du suffixe « -68 » n’est pas établie; ne pas le normaliser automatiquement.",
+    "« GS1D2 » : un Benrus GS1D existe dans Ranfft sous forme de fiche provisoire, sans confirmation du suffixe 2; ne pas les assimiler automatiquement."
+  ],
+  "single_source": [
+    "Famille Valjoux 23/72 : relation des variantes 72, 72C et 230 — Watch-Wiki.",
+    "Valjoux 7733 : détails de famille et différences avec 7734/7736 — Watch-Wiki.",
+    "Lemania 5012 : fréquence et absence de compteur 24 heures — Watch-Wiki.",
+    "Sellita SW510 : base SW500 et configurations de compteurs — Caliber Corner.",
+    "Airain AM1 : attribution La Joux-Perret, base L113 et caractéristiques — Caliber Corner.",
+    "A. Schild 1700 : spécifications et variantes — Caliber Corner.",
+    "Heuer Chronomatic calibre 12 : caractéristiques et période — Caliber Corner.",
+    "Excelsior Park 4 : relation avec les calibres 42 et 40 — Watch-Wiki.",
+    "Lemania CH27 : fonctions du calibre sans suffixe C12 — Ranfft.",
+    "Lemania 1280 : commande par came et compteurs — Watch-Wiki.",
+    "Angelus 217 : les deux articles Fratello sont du même auteur et ne constituent pas deux corroborations indépendantes.",
+    "MSR S2 : identification et filiation avec le Vulcain 120 — Ranfft.",
+    "Bulova 11AFAC : caractéristiques et référence exacte — Ranfft.",
+    "Valjoux 222 : fonction flyback sur l’Airain Type 20 historique — Fratello."
+  ]
+}

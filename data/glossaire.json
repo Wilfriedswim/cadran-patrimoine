@@ -1,0 +1,645 @@
+{
+  "terms": [
+    {
+      "id": "chronographe",
+      "term": "Chronographe",
+      "aliases": [
+        "chronographe",
+        "chronographes"
+      ],
+      "definition": "Fonction qui mesure un intervalle de temps indépendamment de l’affichage de l’heure. On la commande par un ou plusieurs poussoirs ; les aiguilles et compteurs reviennent ensuite à zéro.",
+      "buyer_tip": "Vérifiez chaque démarrage, arrêt et remise à zéro : un chronographe ancien coûte souvent cher à remettre en état.",
+      "sources": [
+        {
+          "title": "Chronographe",
+          "url": "https://fr.wikipedia.org/wiki/Chronographe"
+        },
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        }
+      ]
+    },
+    {
+      "id": "complication",
+      "term": "Complication",
+      "aliases": [
+        "complication",
+        "complications"
+      ],
+      "definition": "Toute fonction horlogère qui s’ajoute à l’affichage simple des heures et des minutes, par exemple un chronographe, un calendrier ou un tourbillon.",
+      "sources": [
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        },
+        {
+          "title": "Tourbillon/de",
+          "url": "https://watch-wiki.org/index.php?title=Tourbillon"
+        }
+      ]
+    },
+    {
+      "id": "compteur",
+      "term": "Compteur de chronographe",
+      "aliases": [
+        "compteur",
+        "compteurs",
+        "compteur douze heures",
+        "compteur 12 heures",
+        "compteurs de chronographe"
+      ],
+      "definition": "Petit cadran qui totalise une partie du temps mesuré par le chronographe, comme les minutes ou les heures écoulées. Il se distingue de la petite seconde, qui indique le fonctionnement normal de la montre.",
+      "sources": [
+        {
+          "title": "Chronographe",
+          "url": "https://fr.wikipedia.org/wiki/Chronographe"
+        }
+      ]
+    },
+    {
+      "id": "poussoir",
+      "term": "Poussoir",
+      "aliases": [
+        "poussoir",
+        "poussoirs",
+        "poussoir départ-arrêt"
+      ],
+      "definition": "Bouton latéral qui commande une fonction de la montre. Sur un chronographe, il sert à lancer, arrêter ou remettre à zéro le chronométrage.",
+      "sources": [
+        {
+          "title": "Drücker (poussoir)",
+          "url": "https://watch-wiki.org/index.php?title=Dr%C3%BCcker"
+        },
+        {
+          "title": "Chronographe",
+          "url": "https://fr.wikipedia.org/wiki/Chronographe"
+        }
+      ]
+    },
+    {
+      "id": "monopoussoir",
+      "term": "Monopoussoir",
+      "aliases": [
+        "monopusher military",
+        "monopoussoir",
+        "chronographe à un poussoir"
+      ],
+      "definition": "Chronographe dont un seul poussoir commande successivement le départ, l’arrêt et la remise à zéro. Contrairement à un modèle à deux poussoirs, il ne permet pas de relancer le comptage sans remise à zéro.",
+      "sources": [
+        {
+          "title": "Chronographe",
+          "url": "https://fr.wikipedia.org/wiki/Chronographe"
+        },
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        }
+      ]
+    },
+    {
+      "id": "roue-a-colonnes",
+      "term": "Roue à colonnes",
+      "aliases": [
+        "roue à colonnes",
+        "roue a colonnes"
+      ],
+      "definition": "Sélecteur rotatif à petites colonnes qui coordonne les étapes du chronographe. Les leviers s’appuient sur ses colonnes et ses espaces pour commander les changements de fonction.",
+      "sources": [
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        },
+        {
+          "title": "Chronograph/de",
+          "url": "https://watch-wiki.org/index.php?title=Chronograph"
+        }
+      ]
+    },
+    {
+      "id": "embrayage-vertical",
+      "term": "Embrayage vertical",
+      "aliases": [
+        "embrayage vertical",
+        "vertical clutch"
+      ],
+      "definition": "Système qui relie le train de rouage du chronographe à celui de la montre par friction, avec les éléments d’embrayage disposés verticalement. Il évite l’engrènement de dents au démarrage, qui peut faire sautiller l’aiguille.",
+      "sources": [
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        }
+      ]
+    },
+    {
+      "id": "flyback",
+      "term": "Flyback (retour en vol)",
+      "aliases": [
+        "flyback",
+        "retour en vol"
+      ],
+      "definition": "Fonction qui remet l’aiguille du chronographe à zéro et relance immédiatement le comptage par une seule pression, sans devoir arrêter, remettre à zéro puis redémarrer séparément.",
+      "buyer_tip": "Sur une pièce ancienne, faites vérifier le retour en vol sous contrôle d’un horloger plutôt que de le tester de façon répétée.",
+      "sources": [
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        }
+      ]
+    },
+    {
+      "id": "calibre",
+      "term": "Calibre",
+      "aliases": [
+        "calibre",
+        "calibres",
+        "calibre 217",
+        "calibre 5100"
+      ],
+      "definition": "Nom ou référence attribué à un mouvement horloger. Historiquement, le mot désignait aussi son diamètre ; dans l’usage courant, il sert surtout à identifier le mouvement et ses variantes.",
+      "sources": [
+        {
+          "title": "Kaliber",
+          "url": "https://watch-wiki.org/index.php?title=Kaliber"
+        }
+      ]
+    },
+    {
+      "id": "mouvement",
+      "term": "Mouvement",
+      "aliases": [
+        "mouvement",
+        "mouvements",
+        "mouvement mécanique",
+        "mouvement automatique"
+      ],
+      "definition": "Ensemble mécanique ou électronique qui produit et transmet l’énergie nécessaire à l’indication de l’heure et aux fonctions supplémentaires. Dans un mouvement mécanique, on trouve notamment l’entraînement, le rouage et l’échappement.",
+      "sources": [
+        {
+          "title": "Uhrwerk (mouvement)",
+          "url": "https://watch-wiki.org/index.php?title=Uhrwerk"
+        }
+      ]
+    },
+    {
+      "id": "remontage-manuel",
+      "term": "Remontage manuel",
+      "aliases": [
+        "remontage manuel",
+        "remontée à la main",
+        "remonté à la main"
+      ],
+      "definition": "Le ressort moteur est armé directement en tournant la couronne — ou, sur certaines montres anciennes, une clé. La montre ne récupère pas automatiquement l’énergie des mouvements du poignet.",
+      "sources": [
+        {
+          "title": "Aufzug (remontage)",
+          "url": "https://watch-wiki.org/index.php?title=Handaufzug"
+        }
+      ]
+    },
+    {
+      "id": "remontage-automatique",
+      "term": "Remontage automatique",
+      "aliases": [
+        "automatique",
+        "calibre automatique",
+        "mouvement automatique"
+      ],
+      "definition": "Les mouvements du poignet font osciller une masse mobile qui arme le ressort moteur. Selon la construction, le système remonte dans un seul sens ou dans les deux sens.",
+      "sources": [
+        {
+          "title": "Automatischer Aufzug (remontage automatique)",
+          "url": "https://watch-wiki.org/index.php?title=Automatik"
+        }
+      ]
+    },
+    {
+      "id": "micro-rotor",
+      "term": "Micro-rotor",
+      "aliases": [
+        "micro-rotor",
+        "microtor"
+      ],
+      "definition": "Petit rotor intégré dans le plan du mouvement automatique, plutôt que posé au-dessus comme un rotor central. Cette disposition peut réduire la hauteur totale du mouvement.",
+      "sources": [
+        {
+          "title": "Microrotor",
+          "url": "https://watch-wiki.org/index.php?title=Mikrorotor"
+        }
+      ]
+    },
+    {
+      "id": "gmt",
+      "term": "GMT",
+      "aliases": [
+        "gmt",
+        "gmt 24h",
+        "aiguille gmt",
+        "aerospace gmt"
+      ],
+      "definition": "Abréviation de Greenwich Mean Time, une ancienne référence horaire liée au méridien de Greenwich. Sur une montre GMT, une aiguille ou une échelle de 24 heures permet généralement de suivre un second fuseau en plus de l’heure locale.",
+      "sources": [
+        {
+          "title": "GMT",
+          "url": "https://watch-wiki.org/index.php?title=GMT"
+        },
+        {
+          "title": "Your Guide to Functional Watch Bezels, From Diver to Tachymeter and Rare Ones",
+          "url": "https://monochrome-watches.com/abcs-of-time-guide-to-all-watch-bezel-functionalities-dive-tachymeter-pulsometer-gmt-24-hour-compass-worldtime-slide-rule/"
+        }
+      ]
+    },
+    {
+      "id": "compax",
+      "term": "Compax",
+      "aliases": [
+        "compax",
+        "space-compax"
+      ],
+      "definition": "Nom de la famille de chronographes Universal Genève. Le Compax historique ajoute notamment des compteurs de minutes et d’heures au chronographe.",
+      "sources": [
+        {
+          "title": "COMPAX",
+          "url": "https://watch-wiki.org/index.php?title=COMPAX"
+        }
+      ]
+    },
+    {
+      "id": "tri-compax",
+      "term": "Tri-Compax",
+      "aliases": [
+        "tri-compax",
+        "tri compax"
+      ],
+      "definition": "Modèle de la famille Compax combinant un chronographe et un calendrier complet, avec date, jour, mois et phase de lune. Le nom désigne une ligne de montres Universal Genève, pas simplement trois sous-cadrans.",
+      "sources": [
+        {
+          "title": "Universal Genève Tri-Compax",
+          "url": "https://watch-wiki.org/index.php?title=TRI-COMPAX"
+        }
+      ]
+    },
+    {
+      "id": "quantieme-complet",
+      "term": "Quantième complet",
+      "aliases": [
+        "quantième complet",
+        "calendrier complet"
+      ],
+      "definition": "Calendrier qui affiche plusieurs indications de date, généralement le jour de la semaine, la date et le mois. Certains modèles historiques y associent aussi une phase de lune.",
+      "sources": [
+        {
+          "title": "Universal Genève Tri-Compax",
+          "url": "https://watch-wiki.org/index.php?title=TRI-COMPAX"
+        }
+      ]
+    },
+    {
+      "id": "haute-frequence",
+      "term": "Haute fréquence",
+      "aliases": [
+        "haute fréquence",
+        "haute fréquence de battement"
+      ],
+      "definition": "Se dit d’un mouvement dont l’oscillateur bat plus vite que celui des calibres courants. Une fréquence plus élevée peut permettre une lecture plus fine des fractions de seconde, sans garantir à elle seule une meilleure précision globale.",
+      "sources": [
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        }
+      ]
+    },
+    {
+      "id": "echelle-tachymetrique",
+      "term": "Échelle tachymétrique",
+      "aliases": [
+        "échelle tachymétrique",
+        "échelle tachymétrique périphérique"
+      ],
+      "definition": "Graduation qui convertit le temps mis pour parcourir une distance connue en vitesse moyenne. Sur un chronographe, on démarre puis on arrête le comptage aux deux repères de distance et on lit le résultat sur l’échelle.",
+      "sources": [
+        {
+          "title": "All You Need to Know About Chronographs",
+          "url": "https://monochrome-watches.com/technical-perspective-everything-want-know-chronographs/"
+        },
+        {
+          "title": "Tachymeter",
+          "url": "https://watch-wiki.org/index.php?title=Tachymeter"
+        }
+      ]
+    },
+    {
+      "id": "rehaut",
+      "term": "Réhaut",
+      "aliases": [
+        "réhaut",
+        "réhaut interne",
+        "rehaut"
+      ],
+      "definition": "Bord intérieur surélevé qui entoure le cadran, sous le verre. Il peut porter une graduation ou une échelle supplémentaire.",
+      "sources": [
+        {
+          "title": "Rehaut",
+          "url": "https://watch-wiki.org/index.php?title=Rehaut"
+        }
+      ]
+    },
+    {
+      "id": "lunette",
+      "term": "Lunette",
+      "aliases": [
+        "lunette",
+        "lunette bidirectionnelle",
+        "lunette graduée"
+      ],
+      "definition": "Anneau qui entoure le cadran et le verre. Fixe ou mobile, il peut être décoratif ou porter une échelle utilisée pour mesurer ou repérer une durée.",
+      "sources": [
+        {
+          "title": "Lünette",
+          "url": "https://watch-wiki.org/index.php?title=L%C3%BCnette"
+        },
+        {
+          "title": "Your Guide to Functional Watch Bezels, From Diver to Tachymeter and Rare Ones",
+          "url": "https://monochrome-watches.com/abcs-of-time-guide-to-all-watch-bezel-functionalities-dive-tachymeter-pulsometer-gmt-24-hour-compass-worldtime-slide-rule/"
+        }
+      ]
+    },
+    {
+      "id": "lunette-tournante",
+      "term": "Lunette tournante",
+      "aliases": [
+        "lunette tournante",
+        "lunette tournante d’origine",
+        "lunette sea wolf"
+      ],
+      "definition": "Lunette mobile qui sert à repérer une durée écoulée ou restante, ou à lire une autre indication selon sa graduation. Sur une lunette de plongée classique, l’échelle compte les minutes et la rotation est unidirectionnelle.",
+      "buyer_tip": "Contrôlez le jeu, l’alignement du zéro et le sens de rotation, puis comparez la lunette à la configuration d’origine de la référence.",
+      "sources": [
+        {
+          "title": "Your Guide to Functional Watch Bezels, From Diver to Tachymeter and Rare Ones",
+          "url": "https://monochrome-watches.com/abcs-of-time-guide-to-all-watch-bezel-functionalities-dive-tachymeter-pulsometer-gmt-24-hour-compass-worldtime-slide-rule/"
+        },
+        {
+          "title": "Taucheruhr",
+          "url": "https://watch-wiki.org/index.php?title=Taucheruhr"
+        }
+      ]
+    },
+    {
+      "id": "lunette-interieure",
+      "term": "Lunette intérieure",
+      "aliases": [
+        "lunette intérieure",
+        "lunette interne",
+        "lunette intérieure brevetée"
+      ],
+      "definition": "Graduation circulaire placée sous le verre, à l’intérieur du boîtier, plutôt qu’à l’extérieur. Sur plusieurs plongeuses, une seconde couronne la fait tourner sans ouvrir la montre.",
+      "sources": [
+        {
+          "title": "Some Of The Best Compressor (Or Compressor-Style) Dive Watches On The Market",
+          "url": "https://monochrome-watches.com/some-of-the-best-compressor-or-compressor-style-dive-watches-on-the-market/"
+        }
+      ]
+    },
+    {
+      "id": "montre-de-plongee",
+      "term": "Montre de plongée",
+      "aliases": [
+        "montre de plongée",
+        "plongeuse",
+        "plongeuses"
+      ],
+      "definition": "Montre conçue pour l’usage sous l’eau, avec une étanchéité adaptée, une bonne lisibilité et généralement une lunette tournante pour suivre le temps de plongée. La présence de ces éléments et leur fonctionnement comptent davantage que le seul style de la montre.",
+      "buyer_tip": "Une ancienne montre de plongée doit être testée en étanchéité avant tout usage aquatique.",
+      "sources": [
+        {
+          "title": "Taucheruhr",
+          "url": "https://watch-wiki.org/index.php?title=Taucheruhr"
+        },
+        {
+          "title": "Your Guide to Functional Watch Bezels, From Diver to Tachymeter and Rare Ones",
+          "url": "https://monochrome-watches.com/abcs-of-time-guide-to-all-watch-bezel-functionalities-dive-tachymeter-pulsometer-gmt-24-hour-compass-worldtime-slide-rule/"
+        }
+      ]
+    },
+    {
+      "id": "etancheite",
+      "term": "Étanchéité",
+      "aliases": [
+        "étanche",
+        "étanchéité"
+      ],
+      "definition": "Capacité du boîtier à résister à la pénétration de l’eau, vérifiée à une pression d’essai indiquée en mètres ou en atmosphères. Les joints vieillissent : un marquage ancien ne prouve donc pas que la montre est encore étanche.",
+      "buyer_tip": "Ne plongez pas avec une montre vintage sans contrôle récent par un horloger équipé pour le test.",
+      "sources": [
+        {
+          "title": "Wasserdicht (étanchéité)",
+          "url": "https://watch-wiki.org/index.php?title=Wasserdicht"
+        }
+      ]
+    },
+    {
+      "id": "cadran",
+      "term": "Cadran",
+      "aliases": [
+        "cadran",
+        "cadrans",
+        "cadran d’origine",
+        "cadran original"
+      ],
+      "definition": "Face de la montre sur laquelle sont disposés les repères, les inscriptions et les éléments d’affichage de l’heure. Les matériaux et les finitions varient selon les époques et les modèles.",
+      "buyer_tip": "Sur une montre ancienne, vérifiez la cohérence du cadran avec la référence et les autres pièces ; une restauration ou un remplacement peut modifier sa valeur.",
+      "sources": [
+        {
+          "title": "Zifferblatt (cadran)",
+          "url": "https://watch-wiki.org/index.php?title=Zifferblatt"
+        }
+      ]
+    },
+    {
+      "id": "bakelite",
+      "term": "Bakélite",
+      "aliases": [
+        "bakélite",
+        "lunette bakélite"
+      ],
+      "definition": "Ancienne matière plastique synthétique, employée sur certaines pièces horlogères, notamment des lunettes. Avec l’âge, elle peut se décolorer, se fissurer ou s’ébrécher.",
+      "buyer_tip": "Observez les éclats et les fissures de près : remplacer une lunette bakélite d’époque peut être difficile.",
+      "sources": [
+        {
+          "title": "The URWERK UR-110 Bakelite, The 10th Anniversary and Farewell Watch",
+          "url": "https://monochrome-watches.com/urwerk-ur-110-bakelite-the-10th-anniversary-and-final-edition-watch/"
+        }
+      ]
+    },
+    {
+      "id": "cadran-panda",
+      "term": "Cadran panda",
+      "aliases": [
+        "panda",
+        "chronograph panda",
+        "reverse panda"
+      ],
+      "definition": "Cadran de chronographe contrasté, généralement clair avec des compteurs noirs. Le terme « reverse panda » désigne l’inverse : fond sombre et compteurs clairs.",
+      "sources": [
+        {
+          "title": "An Ode To The Panda Dial, Through Six Chronograph Watches",
+          "url": "https://monochrome-watches.com/buying-guide-panda-dial-parmigiani-tonda-pf-sport-chronograph-vacheron-constantin-overseas-chronograph-tissot-prx-chronograph-longines-conquest-chronograph-bvlgari-bulgari-aluminium-chronograph-tag-he/"
+        }
+      ]
+    },
+    {
+      "id": "super-compressor",
+      "term": "Super Compressor",
+      "aliases": [
+        "super compressor",
+        "super-compressor",
+        "epsa compressor",
+        "boîtier epsa compressor"
+      ],
+      "definition": "Construction de boîtier de plongeuse développée par EPSA, où un ressort entre le fond et le boîtier augmente la pression de contact du joint à mesure que la pression de l’eau monte. Le style est souvent reconnaissable à sa lunette intérieure et à ses deux couronnes, mais une apparence similaire ne prouve pas que le boîtier possède le mécanisme d’origine.",
+      "buyer_tip": "Pour une ancienne EPSA, demandez une inspection du fond, du ressort et des couronnes : le nom du modèle seul ne garantit pas la construction Compressor authentique.",
+      "sources": [
+        {
+          "title": "Some Of The Best Compressor (Or Compressor-Style) Dive Watches On The Market",
+          "url": "https://monochrome-watches.com/some-of-the-best-compressor-or-compressor-style-dive-watches-on-the-market/"
+        }
+      ]
+    },
+    {
+      "id": "tritium",
+      "term": "Tritium",
+      "aliases": [
+        "tritium",
+        "tritium d’origine"
+      ],
+      "definition": "Isotope radioactif utilisé dans certaines anciennes peintures luminescentes d’index et d’aiguilles. Sur plusieurs cadrans, les mentions « T » ou « T25 » signalent l’emploi de tritium.",
+      "buyer_tip": "Évitez d’ouvrir vous-même une montre ancienne dont la matière luminescente est inconnue ; faites-la examiner par un professionnel.",
+      "sources": [
+        {
+          "title": "Leuchtfarbe (matière luminescente)",
+          "url": "https://watch-wiki.org/index.php?title=Leuchtmasse"
+        }
+      ]
+    },
+    {
+      "id": "fond-de-boite",
+      "term": "Fond de boîte",
+      "aliases": [
+        "fond de boîte",
+        "fond de boîte vissé",
+        "fond vissé"
+      ],
+      "definition": "Pièce qui ferme l’arrière du boîtier et protège le mouvement. Un fond vissé se fixe dans le boîtier par un filetage, contrairement aux fonds clipsés ou maintenus par des vis.",
+      "sources": [
+        {
+          "title": "Schraubboden (fond vissé)",
+          "url": "https://watch-wiki.org/index.php?title=Schraubboden"
+        }
+      ]
+    },
+    {
+      "id": "tourbillon",
+      "term": "Tourbillon",
+      "aliases": [
+        "tourbillon"
+      ],
+      "definition": "Mécanisme qui place le balancier et l’échappement dans une cage tournante. Son mouvement vise à moyenner certaines erreurs de marche liées aux positions de la montre ; c’est une complication complexe, pas une garantie de précision supérieure au quotidien.",
+      "sources": [
+        {
+          "title": "Tourbillon/de",
+          "url": "https://watch-wiki.org/index.php?title=Tourbillon"
+        }
+      ]
+    },
+    {
+      "id": "spiral-breguet",
+      "term": "Spiral Breguet",
+      "aliases": [
+        "spiral à courbe terminale",
+        "spiral breguet"
+      ],
+      "definition": "Spiral de balancier dont l’extrémité extérieure est relevée et recourbée au-dessus du reste du spiral. Cette courbe vise à favoriser un « respir » plus concentrique du spiral.",
+      "sources": [
+        {
+          "title": "Breguetspirale",
+          "url": "https://watch-wiki.org/index.php?title=Breguetspirale"
+        }
+      ]
+    },
+    {
+      "id": "diapason",
+      "term": "Diapason",
+      "aliases": [
+        "diapason",
+        "accutron",
+        "montre à diapason"
+      ],
+      "definition": "Dans une montre électronique à diapason, un oscillateur en forme de diapason est entretenu par des électroaimants ; ses vibrations régulières servent de base au mouvement de la montre.",
+      "sources": [
+        {
+          "title": "Stimmgabelschwinger (oscillateur à diapason)",
+          "url": "https://watch-wiki.org/index.php?title=Stimmgabeluhr"
+        }
+      ]
+    },
+    {
+      "id": "quartz",
+      "term": "Quartz",
+      "aliases": [
+        "quartz",
+        "montre à quartz",
+        "quartz astron"
+      ],
+      "definition": "Dans une montre à quartz, un cristal vibrant fournit le signal de référence temporelle. Un circuit divise ce signal pour commander l’affichage, souvent par un moteur pas à pas dans une montre à aiguilles.",
+      "sources": [
+        {
+          "title": "Quarzuhr (montre à quartz)",
+          "url": "https://watch-wiki.org/index.php?title=Quarzuhr"
+        }
+      ]
+    },
+    {
+      "id": "compte-a-rebours",
+      "term": "Compte à rebours",
+      "aliases": [
+        "compte à rebours",
+        "compte à rebours réglable",
+        "régate"
+      ],
+      "definition": "Affichage du temps restant avant un événement, plutôt que du temps déjà écoulé. Une lunette ou un chronographe de régate peut aider à synchroniser le départ avec les signaux de course.",
+      "sources": [
+        {
+          "title": "Chronographe",
+          "url": "https://fr.wikipedia.org/wiki/Chronographe"
+        },
+        {
+          "title": "Your Guide to Functional Watch Bezels, From Diver to Tachymeter and Rare Ones",
+          "url": "https://monochrome-watches.com/abcs-of-time-guide-to-all-watch-bezel-functionalities-dive-tachymeter-pulsometer-gmt-24-hour-compass-worldtime-slide-rule/"
+        }
+      ]
+    },
+    {
+      "id": "echelle-24-heures",
+      "term": "Échelle 24 heures",
+      "aliases": [
+        "24h",
+        "gmt 24h",
+        "échelle 24 heures"
+      ],
+      "definition": "Graduation qui effectue un tour complet en 24 heures plutôt qu’en 12. Associée à une aiguille dédiée ou à une lunette GMT, elle permet de distinguer le jour de la nuit et de lire une autre heure de référence.",
+      "sources": [
+        {
+          "title": "GMT",
+          "url": "https://watch-wiki.org/index.php?title=GMT"
+        },
+        {
+          "title": "Your Guide to Functional Watch Bezels, From Diver to Tachymeter and Rare Ones",
+          "url": "https://monochrome-watches.com/abcs-of-time-guide-to-all-watch-bezel-functionalities-dive-tachymeter-pulsometer-gmt-24-hour-compass-worldtime-slide-rule/"
+        }
+      ]
+    }
+  ],
+  "single_source": [],
+  "data_issues": []
+}

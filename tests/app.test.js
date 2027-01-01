@@ -4,6 +4,8 @@ const assert = require('node:assert');
 const { mergeBrands } = require('../sync.js');
 const brands = require('../data/brands.json');
 const { searchLinks } = require('../links.js');
+const { termsIn } = require('../savoir.js');
+const savoir = { ...require('../data/calibres.json'), ...require('../data/glossaire.json') };
 
 test('liens de recherche : requête encodée, marque non répétée', () => {
   const { shops, sources } = searchLinks('Yema', 'Superman & Co');
@@ -16,6 +18,18 @@ test('toute histoire de marque est sourcée (2 liens https minimum)', () => {
   for (const b of brands.filter((x) => x.history)) {
     assert.ok(b.sources?.length >= 2, b.id);
     assert.ok(b.sources.every((s) => s.title && s.url.startsWith('https://')), b.id);
+  }
+});
+
+test('base de savoir : termes en mots entiers, calibres et termes sourcés et reliés', () => {
+  const terms = [{ aliases: ['came'] }, { aliases: ['lunette tournante'] }];
+  assert.deepStrictEqual(termsIn('Une caméra et des lunettes tournantes.', terms), []);
+  assert.deepStrictEqual(termsIn('Came, puis lunette tournante.', terms), terms);
+
+  const used = new Set(brands.flatMap((b) => b.watches.map((w) => w.calibre)));
+  for (const c of savoir.calibres) assert.ok(c.match.every((m) => used.has(m)) && c.match.length, c.id);
+  for (const entry of [...savoir.calibres, ...savoir.terms]) {
+    assert.ok(entry.sources.length && entry.sources.every((s) => s.title && s.url.startsWith('https://')), entry.id);
   }
 });
 

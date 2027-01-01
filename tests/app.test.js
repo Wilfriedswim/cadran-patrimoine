@@ -1,7 +1,7 @@
 // Lancer depuis le dossier app : node --test tests/app.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { mergeBrands } = require('../sync.js');
+const { mergeBrands, customBrand } = require('../sync.js');
 const brands = require('../data/brands.json');
 const { searchLinks } = require('../links.js');
 const { termsIn, dailyPick } = require('../savoir.js');
@@ -47,6 +47,19 @@ test('les nouveautés passent en tête sans écraser ordre ni ajouts manuels', (
   const result = mergeBrands(local, remote);
   assert.deepStrictEqual(result.brands.map((x) => x.name), ['C', 'B', 'Perso', 'A corrigé']);
   assert.strictEqual(result.added, 1);
+});
+
+test('marque ajoutée à la main : saisie neutralisée, remplacée par la fiche publiée du même nom', () => {
+  assert.strictEqual(customBrand({ name: ' <> ' }), null);
+  const mine = customBrand({ name: 'Nivada <img src="x">', note: "L'onde" });
+  assert.ok(!/[<>"']/.test(mine.name + mine.summary));
+
+  const local = [{ id: 'a', name: 'A' }, customBrand({ name: 'Doxa Genève' })];
+  const remote = [{ id: 'a', name: 'A' }, { id: 'doxa', name: 'DOXA Geneve' }];
+  const result = mergeBrands(local, remote);
+  assert.deepStrictEqual(result.brands.map((x) => x.id), ['a', 'doxa']);
+  assert.deepStrictEqual(result.replaced, { [local[1].id]: 'doxa' });
+  assert.strictEqual(result.added, 0);
 });
 
 test('brands.json : identifiants uniques et fiches complètes', () => {

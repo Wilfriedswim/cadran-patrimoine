@@ -214,6 +214,8 @@
 
   function renderChips() {
     const cats = ['Tous', 'Chronographes', 'Plongée', 'Aviation & GMT', 'Alarmes & Complications'];
+    if (state.brands.some((b) => b.category === 'Autre')) cats.push('Autre');
+    if (!cats.includes(state.category)) state.category = 'Tous';
     const wrap = document.getElementById('archiveChips');
     wrap.innerHTML = cats.map((c) => `
       <button data-cat="${c}" class="chip px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border ${
@@ -241,7 +243,7 @@
               <button data-open="${b.id}" class="open-arch font-serif text-xl font-bold text-ink truncate">${b.name}</button>
               ${isUnread ? '<span class="w-2 h-2 rounded-full bg-brass shrink-0"></span>' : ''}
             </div>
-            <p class="text-[11px] text-muted truncate">${b.category} · ${b.caseSizes || '36–39 mm'}</p>
+            <p class="text-[11px] text-muted truncate">${b.category} · ${b.custom ? 'Ajout personnel' : b.caseSizes || '36–39 mm'}</p>
             <p class="text-[11px] font-mono text-brassDark truncate mt-0.5">${(b.watches || []).map((w) => w.ref).join(' · ')}</p>
           </div>
           <button data-radar="${b.id}" class="arch-radar px-2.5 py-2 rounded-xl border text-xs ${
@@ -269,7 +271,7 @@
         </div>
         <p class="text-xs text-muted">${b.summary}</p>
         <div class="flex flex-wrap gap-1.5 pt-1">
-          ${(b.watches || []).map((w) => `<span class="px-2 py-0.5 rounded-lg bg-parchment border border-line font-mono text-[11px]">${w.name} · ${w.ref}</span>`).join('')}
+          ${(b.watches || []).map((w) => `<span class="px-2 py-0.5 rounded-lg bg-parchment border border-line font-mono text-[11px]">${[w.name, w.ref].filter(Boolean).join(' · ')}</span>`).join('')}
         </div>
       </article>
     `).join('');
@@ -280,16 +282,16 @@
   function openDetail(id) {
     const b = state.brands.find((x) => x.id === id);
     if (!b) return;
-    document.getElementById('sheetCategory').textContent = `${b.category} · ${b.decade || 'Vintage'}`;
+    document.getElementById('sheetCategory').textContent = `${b.category} · ${b.custom ? 'Ajout personnel' : b.decade || 'Vintage'}`;
     document.getElementById('sheetTitle').textContent = b.name;
     document.getElementById('sheetBody').innerHTML = `
       <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-full h-48 object-cover rounded-2xl bg-shell" />
       ${b.photoCredit ? `<p class="text-[10px] text-muted">${b.photoCredit}</p>` : ''}
-      <p class="text-xs text-muted">${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}</p>
+      <p class="text-xs text-muted">${b.custom ? 'Marque ajoutée par vous, sans fiche vérifiée.' : `${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}`}</p>
       <p class="text-sm text-ink leading-relaxed">${b.summary}</p>
       ${historySection(b)}
       <div class="rounded-2xl bg-parchment border border-line px-3 pt-3">
-        <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">Références emblématiques</div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">${b.custom ? 'Modèle recherché' : 'Références emblématiques'}</div>
         <p class="text-xs text-muted mt-0.5">Touchez un modèle pour le chercher ou vous documenter.</p>
         ${(b.watches || []).map((w) => {
           const links = searchLinks(b.name, w.name);
@@ -324,7 +326,9 @@
       <button id="sheetRadarBtn" class="w-full py-3 rounded-2xl bg-ink text-paper text-xs font-semibold">
         ${state.radar.includes(b.id) ? 'Retirer du Radar' : 'Ajouter au Radar ★'}
       </button>
+      ${b.custom ? '<button id="sheetDeleteBtn" class="w-full py-2 text-xs font-semibold text-muted">Supprimer cette marque</button>' : ''}
     `;
+    document.getElementById('sheetDeleteBtn')?.addEventListener('click', () => removeCustomBrand(b));
     const radarBtn = document.getElementById('sheetRadarBtn');
     radarBtn.onclick = () => {
       toggleRadar(b.id);
@@ -541,6 +545,38 @@
       </div>`;
   }
 
+  function addCustomBrand(event) {
+    event.preventDefault();
+    const form = event.target;
+    const brand = customBrand(Object.fromEntries(new FormData(form)));
+    if (!brand) return toast('Indiquez le nom de la marque');
+    const existing = state.brands.find((b) => nameKey(b.name) === nameKey(brand.name));
+    if (!existing) {
+      state.brands.push({ ...brand, photo: NO_PHOTO });
+      state.seen.push(brand.id);
+      state.radar.push(brand.id);
+      persist();
+      renderAll();
+    }
+    form.reset();
+    document.getElementById('addBrandPanel').open = false;
+    document.activeElement?.blur();
+    toast(existing ? 'Marque déjà référencée' : `${brand.name} ajoutée au Radar ★`);
+    if (existing) openDetail(existing.id);
+  }
+
+  function removeCustomBrand(b) {
+    if (!confirm(`Supprimer ${b.name} de l’application ?`)) return;
+    const others = (id) => id !== b.id;
+    state.brands = state.brands.filter((x) => others(x.id));
+    state.seen = state.seen.filter(others);
+    state.radar = state.radar.filter(others);
+    persist();
+    renderAll();
+    document.getElementById('detailSheet').classList.add('hidden');
+    toast('Marque supprimée');
+  }
+
   function switchTab(tab) {
     state.tab = tab;
     window.scrollTo(0, 0);
@@ -571,10 +607,12 @@
       const response = await fetch(DATA_URL, { cache: 'no-cache' });
       if (!response.ok) throw new Error(response.status);
       const firstLaunch = !state.brands.length;
-      const { brands, added } = mergeBrands(state.brands, await response.json());
+      const { brands, added, replaced } = mergeBrands(state.brands, await response.json());
       const changed = JSON.stringify(brands) !== JSON.stringify(state.brands);
       if (!changed) return;
       state.brands = brands;
+      state.radar = state.radar.map((id) => replaced[id] || id);
+      state.seen = state.seen.map((id) => replaced[id] || id);
       persist();
       renderAll();
       if (added && !firstLaunch) toast(`${added} nouvelle(s) proposition(s)`);
@@ -597,6 +635,7 @@
     state.learnMode = btn.dataset.learn;
     renderLearn();
   }));
+  document.getElementById('addBrandForm').addEventListener('submit', addCustomBrand);
   document.getElementById('learnBackBtn').addEventListener('click', () => switchTab('accueil'));
   document.getElementById('learnSearch').addEventListener('input', (e) => {
     state.learnSearch = e.target.value;

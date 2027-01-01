@@ -165,6 +165,22 @@
           Export JSON
         </button>
       </div>
+      <details id="addBrandPanel" class="rounded-2xl bg-paper border border-line px-4">
+        <summary class="py-3 text-sm font-semibold text-brassDark">+ Ajouter une marque</summary>
+        <form id="addBrandForm" class="pb-4 space-y-2.5">
+          <input name="name" required maxlength="60" autocomplete="off" placeholder="Nom de la marque" aria-label="Nom de la marque" class="w-full rounded-xl bg-paper border border-line px-3 py-2.5 text-base text-ink focus:outline-none focus:border-brass" />
+          <input name="model" maxlength="80" autocomplete="off" placeholder="Modèle recherché (facultatif)" aria-label="Modèle recherché" class="w-full rounded-xl bg-paper border border-line px-3 py-2.5 text-base text-ink focus:outline-none focus:border-brass" />
+          <select name="category" aria-label="Univers" class="w-full rounded-xl bg-paper border border-line px-3 py-2.5 text-base text-ink">
+            <option>Chronographes</option>
+            <option>Plongée</option>
+            <option>Aviation &amp; GMT</option>
+            <option>Alarmes &amp; Complications</option>
+            <option selected>Autre</option>
+          </select>
+          <textarea name="note" rows="2" maxlength="300" placeholder="Note personnelle (facultatif)" aria-label="Note personnelle" class="w-full rounded-xl bg-paper border border-line px-3 py-2.5 text-base text-ink focus:outline-none focus:border-brass"></textarea>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-ink text-paper text-xs font-semibold">Ajouter au Radar ★</button>
+        </form>
+      </details>
       <div id="radarFeed" class="space-y-3"></div>
     </section>
 
@@ -200,13 +216,13 @@
         <span class="text-base leading-none">✦</span>
         <span class="text-[11px] mt-1">Nouveautés</span>
       </button>
-      <button data-tab="archives" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
-        <span class="text-base leading-none">◫</span>
-        <span class="text-[11px] mt-1">Archives</span>
-      </button>
       <button data-tab="radar" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
         <span class="text-base leading-none">★</span>
         <span class="text-[11px] mt-1">Radar (<span id="bottomRadarCount">0</span>)</span>
+      </button>
+      <button data-tab="archives" class="app-nav flex flex-col items-center py-1.5 rounded-xl text-muted font-medium">
+        <span class="text-base leading-none">◫</span>
+        <span class="text-[11px] mt-1">Archives</span>
       </button>
     </div>
   </nav>

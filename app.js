@@ -413,6 +413,7 @@
       <p class="text-xs text-muted">${b.custom ? 'Marque ajoutée par vous, sans fiche vérifiée.' : `${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}`}</p>
       <p class="text-sm text-ink leading-relaxed">${b.summary}</p>
       ${historySection(b)}
+      ${movementSection(b)}
       <div class="rounded-2xl bg-parchment border border-line px-3 pt-3">
         <div class="text-xs font-semibold uppercase tracking-wider text-brassDark">${b.custom ? 'Modèle recherché' : 'Références emblématiques'}</div>
         <p class="text-xs text-muted mt-0.5">Touchez un modèle pour le chercher ou vous documenter.</p>
@@ -460,6 +461,19 @@
     const sheet = document.getElementById('detailSheet');
     sheet.classList.remove('hidden');
     sheet.firstElementChild.scrollTop = 0;
+  }
+
+  function movementSection(b) {
+    const calibre = (b.watches || []).flatMap((w) => calibresFor(w.calibre, state.calibres))[0];
+    if (!calibre) return '';
+    return `
+      <div class="rounded-2xl bg-paper border border-line p-4">
+        <div class="text-xs font-semibold uppercase tracking-wider text-brassDark mb-2">Son mouvement</div>
+        <div class="font-serif text-xl font-bold text-ink">${calibre.name}</div>
+        <p class="text-xs text-brassDark font-semibold">${calibre.type}</p>
+        <p class="text-xs text-muted leading-relaxed mt-1.5">${calibre.text}</p>
+        ${sourceList(calibre.sources)}
+      </div>`;
   }
 
   function sourceList(sources = []) {
@@ -573,8 +587,6 @@
     }
     const fallback = NO_PHOTO.replace(/'/g, '%27');
     const unread = getNewBrands().length;
-    const own = (star.watches || []).flatMap((w) => calibresFor(w.calibre, state.calibres))[0];
-    const calibre = own || dailyPick(state.calibres, today);
     const term = dailyPick(state.terms, today);
     const radar = state.brands.filter((b) => state.radar.includes(b.id));
     const universes = [...new Set(shownBrands().map((b) => b.category))];
@@ -628,19 +640,13 @@
               </button>`).join('')}
           </div>` : '<p class="text-xs text-muted">Touchez ★ sur une maison pour la suivre ici.</p>'}
       </div>
-      ${calibre ? `
-        <div class="rounded-2xl bg-paper border border-line p-4">
-          ${title(own ? 'Son mouvement' : 'Le calibre du jour')}
-          <div class="font-serif text-xl font-bold text-ink">${calibre.name}</div>
-          <p class="text-xs text-brassDark font-semibold">${calibre.type}</p>
-          <p class="text-xs text-muted leading-relaxed mt-1.5">${calibre.text}</p>
-          ${sourceList(calibre.sources)}
-          <button data-library="calibres" class="home-library pt-2 text-xs font-semibold text-brassDark">Tous les calibres →</button>
-        </div>` : ''}
       ${term ? `
         <div>
           ${title('Le mot du jour')}${termItem(term)}
-          <button data-library="terms" class="home-library pt-2 text-xs font-semibold text-brassDark">Tout le glossaire →</button>
+          <div class="flex justify-between">
+            <button data-library="terms" class="home-library pt-2 text-xs font-semibold text-brassDark">Tout le glossaire →</button>
+            <button data-library="calibres" class="home-library pt-2 text-xs font-semibold text-brassDark">Tous les calibres →</button>
+          </div>
         </div>` : ''}
       <div>
         ${title('Explorer par univers')}

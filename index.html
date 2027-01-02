@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#16181D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Cadran" />
-  <title>Cadran &amp; Patrimoine — App Mobile</title>
+  <meta name="apple-mobile-web-app-title" content="WatchMe Up" />
+  <title>WatchMe Up</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-180.png" />
   <script src="vendor/tailwind.js"></script>
@@ -81,7 +81,7 @@
         <img src="icons/icon-192.png" alt="" class="w-10 h-10 rounded-xl border border-white/15" />
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-serif text-xl font-bold tracking-tight">Cadran <span class="italic text-brass">&amp;</span> Patrimoine</span>
+            <span class="font-serif text-xl font-bold tracking-tight">WatchMe <span class="italic text-brass">Up</span></span>
             <span id="unreadBadge" class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-brass text-paper font-semibold">0</span>
           </div>
           <p class="text-[11px] text-white/65">Culture horlogère · Poignet 17,5 cm</p>
@@ -166,9 +166,11 @@
           <h1 class="font-serif text-2xl font-bold text-ink">Mon Radar</h1>
           <p class="text-xs text-muted">Pièces à surveiller et à chercher</p>
         </div>
-        <button id="exportRadarBtn" class="px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-semibold text-ink">
-          Export JSON
-        </button>
+        <div class="flex gap-1.5">
+          <button id="backupBtn" class="px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-semibold text-ink">Sauvegarder</button>
+          <button id="restoreBtn" class="px-3 py-1.5 rounded-xl bg-paper border border-line text-xs font-semibold text-ink">Restaurer</button>
+          <input id="restoreInput" type="file" accept=".json,application/json" class="hidden" />
+        </div>
       </div>
       <details id="addBrandPanel" class="rounded-2xl bg-paper border border-line px-4">
         <summary class="py-3 text-sm font-semibold text-brassDark">+ Ajouter une marque</summary>

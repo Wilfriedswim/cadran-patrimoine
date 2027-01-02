@@ -1,12 +1,26 @@
 // Lancer depuis le dossier app : node --test tests/app.test.js
 const test = require('node:test');
 const assert = require('node:assert');
-const { mergeBrands, customBrand } = require('../sync.js');
+const { mergeBrands, customBrand, buildBackup, restoreBackup } = require('../sync.js');
 const brands = require('../data/brands.json');
 const { searchLinks, dealLinks, buyListText } = require('../links.js');
 const { termsIn, dailyPick } = require('../savoir.js');
 const savoir = { ...require('../data/calibres.json'), ...require('../data/glossaire.json') };
 const { parseFeed, pickNews } = require('../tools/actus.js');
+
+test('sauvegarde : les choix reviennent après réinstallation, fichier étranger refusé', () => {
+  const mine = customBrand({ name: 'Marque Perso', model: 'M1' });
+  const backup = JSON.parse(JSON.stringify(buildBackup({
+    brands: [mine, ...brands], seen: ['lemania'], radar: [mine.id], buy: [{ id: mine.id, model: 'M1' }], hidden: ['enicar']
+  })));
+  const restored = restoreBackup(brands, backup);
+  assert.deepStrictEqual(restored.brands, [mine, ...brands]);
+  assert.deepStrictEqual([restored.radar, restored.buy, restored.seen, restored.hidden],
+    [[mine.id], [{ id: mine.id, model: 'M1' }], ['lemania'], ['enicar']]);
+
+  assert.strictEqual(restoreBackup(brands, [{ id: 'x' }]), null);
+  assert.deepStrictEqual(restoreBackup(brands, { app: 'watchmeup', radar: ['"><img>'] }).radar, []);
+});
 
 test('liens de recherche : requête encodée, marque non répétée', () => {
   const { shops, sources } = searchLinks('Yema', 'Superman & Co');

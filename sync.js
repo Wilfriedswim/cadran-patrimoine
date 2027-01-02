@@ -38,4 +38,42 @@ function mergeBrands(local, remote) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { mergeBrands, customBrand, nameKey };
+// La sauvegarde ne contient que les choix personnels : les fiches publiées reviennent par la mise à jour.
+function buildBackup({ brands, seen, radar, buy, hidden }) {
+  const custom = brands.filter((b) => b.custom);
+  return { app: 'watchmeup', custom, seen, radar, buy, hidden };
+}
+
+// Le fichier vient de l'extérieur : identifiants filtrés et ajouts manuels repassés par customBrand.
+function restoreBackup(brands, data) {
+  if (data?.app !== 'watchmeup') return null;
+  const list = (value) => (Array.isArray(value) ? value : []);
+  const isId = (id) => typeof id === 'string' && /^[\p{L}\p{N}_-]+$/u.test(id);
+  const known = new Map(brands.map((b) => [nameKey(b.name), b.id]));
+  const replaced = {};
+  const added = [];
+  for (const b of list(data.custom)) {
+    const clean = customBrand({
+      name: String(b?.name || ''),
+      category: String(b?.category || 'Autre').replace(/[<>"`]/g, ''),
+      model: String(b?.watches?.[0]?.name || ''),
+      note: String(b?.summary || '')
+    });
+    if (!clean) continue;
+    const existing = known.get(nameKey(clean.name));
+    if (existing) replaced[clean.id] = existing;
+    else added.push(clean);
+  }
+  const ids = (value) => list(value).filter(isId).map((id) => replaced[id] || id);
+  return {
+    brands: [...added, ...brands],
+    seen: ids(data.seen),
+    radar: ids(data.radar),
+    hidden: ids(data.hidden),
+    buy: list(data.buy)
+      .filter((x) => isId(x?.id) && typeof x.model === 'string')
+      .map((x) => ({ id: replaced[x.id] || x.id, model: x.model }))
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { mergeBrands, customBrand, nameKey, buildBackup, restoreBackup };

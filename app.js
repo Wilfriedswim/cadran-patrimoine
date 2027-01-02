@@ -856,9 +856,8 @@
   document.getElementById('installGuideBtn').addEventListener('click', () => document.getElementById('installSheet').classList.remove('hidden'));
   document.getElementById('closeInstallBtn').addEventListener('click', () => document.getElementById('installSheet').classList.add('hidden'));
 
-  document.getElementById('exportRadarBtn').addEventListener('click', async () => {
-    const data = state.brands.filter((b) => state.radar.includes(b.id));
-    const file = new File([JSON.stringify(data, null, 2)], 'cadran-patrimoine-radar.json', { type: 'application/json' });
+  document.getElementById('backupBtn').addEventListener('click', async () => {
+    const file = new File([JSON.stringify(buildBackup(state))], 'watchmeup-sauvegarde.json', { type: 'application/json' });
     // Sur iPhone, le téléchargement direct est peu fiable en mode installé : on passe par la feuille de partage.
     if (navigator.canShare?.({ files: [file] })) {
       try {
@@ -872,7 +871,25 @@
     a.download = file.name;
     a.click();
     URL.revokeObjectURL(url);
-    toast('Radar exporté');
+    toast('Sauvegarde téléchargée');
+  });
+
+  const restoreInput = document.getElementById('restoreInput');
+  document.getElementById('restoreBtn').addEventListener('click', () => restoreInput.click());
+  restoreInput.addEventListener('change', async () => {
+    const file = restoreInput.files[0];
+    if (!file) return;
+    let restored = null;
+    try {
+      restored = restoreBackup(state.brands, JSON.parse(await file.text()));
+    } catch {}
+    restoreInput.value = '';
+    if (!restored) return toast('Fichier non reconnu');
+    if (!confirm('Remplacer votre Radar et vos listes par cette sauvegarde ?')) return;
+    Object.assign(state, restored);
+    persist();
+    renderAll();
+    toast('Sauvegarde restaurée');
   });
 
   document.addEventListener('visibilitychange', () => {

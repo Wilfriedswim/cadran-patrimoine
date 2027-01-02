@@ -602,14 +602,14 @@
     home.innerHTML = `
       <div>
         <p class="text-xs text-muted first-letter:uppercase mb-1">${today.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-        <div dir="rtl" class="home-carousel flex items-start gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar">
+        <div class="home-carousel flex items-start gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar">
           ${news ? `
-            <div dir="ltr" class="w-full shrink-0 snap-start">
-              ${heading('L’actu horlogère', 'Glissez → maison du jour')}
+            <div class="w-full shrink-0 snap-start">
+              ${heading('L’actu horlogère', 'Maison du jour →')}
               ${news}
             </div>` : ''}
-          <div dir="ltr" class="w-full shrink-0 snap-start">
-            ${heading('La maison du jour', news ? '← actus' : '')}
+          <div class="w-full shrink-0 snap-start">
+            ${heading('La maison du jour', news ? '← Actus' : '')}
             <button data-open="${star.id}" class="home-open relative block w-full h-80 rounded-3xl overflow-hidden bg-shell text-left shadow-lg active:scale-[0.99] transition">
               <img src="${star.photo}" alt="${star.name}" onerror="this.onerror=null;this.src='${fallback}'" class="absolute inset-0 w-full h-full object-cover" />
               <span class="absolute inset-0 bg-gradient-to-t from-shell via-shell/55 to-transparent"></span>

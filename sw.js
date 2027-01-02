@@ -15,6 +15,7 @@ const APP_FILES = [
   'data/calibres.json',
   'data/glossaire.json',
   'data/pepites.json',
+  'data/actus.json',
   'manifest.webmanifest',
   'icons/icon-180.png',
   'icons/icon-192.png',

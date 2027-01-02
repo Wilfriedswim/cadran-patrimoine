@@ -540,6 +540,29 @@
     feed.querySelectorAll('.open-learn').forEach((el) => el.addEventListener('click', () => openDetail(el.dataset.open)));
   }
 
+  // Contenu venu de sites tiers : toujours échappé avant affichage.
+  function newsCard() {
+    const esc = (text) => String(text).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const items = (state.news || []).filter((x) => x.url?.startsWith('https://'));
+    const lead = items.find((x) => x.image) || items[0];
+    if (!lead) return '';
+    const meta = (x) => `${esc(x.source)} · ${new Date(x.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}`;
+    const link = (x, classes, body) => `<a href="${esc(x.url)}" target="_blank" rel="noopener" class="${classes}">${body}</a>`;
+    return `
+      <div class="h-80 rounded-3xl overflow-hidden bg-shell text-paper shadow-lg flex flex-col">
+        ${link(lead, 'relative block flex-1 min-h-0', `
+          ${lead.image ? `<img src="${esc(lead.image)}" alt="" onerror="this.remove()" class="absolute inset-0 w-full h-full object-cover" />` : ''}
+          <span class="absolute inset-0 bg-gradient-to-t from-shell via-shell/40 to-transparent"></span>
+          <span class="absolute inset-x-0 bottom-0 block px-4 pb-2">
+            <span class="block text-[10px] font-mono uppercase tracking-wider text-white/75">${meta(lead)}</span>
+            <span class="block font-serif text-2xl font-bold leading-tight line-clamp-2">${esc(lead.title)}</span>
+          </span>`)}
+        ${items.filter((x) => x !== lead).slice(0, 2).map((x) => link(x, 'block px-4 py-2.5 border-t border-white/15', `
+          <span class="block text-xs font-semibold leading-snug line-clamp-2">${esc(x.title)}</span>
+          <span class="block text-[10px] text-brass mt-0.5">${meta(x)} ↗</span>`)).join('')}
+      </div>`;
+  }
+
   function renderHome() {
     const home = document.getElementById('viewAccueil');
     const today = new Date();
@@ -556,23 +579,39 @@
     const radar = state.brands.filter((b) => state.radar.includes(b.id));
     const universes = [...new Set(shownBrands().map((b) => b.category))];
     const title = (text) => `<h2 class="text-xs font-semibold uppercase tracking-wider text-brassDark mb-2">${text}</h2>`;
+    const heading = (text, hint) => `
+      <div class="flex items-end justify-between gap-2 mb-2">
+        <h1 class="font-serif text-2xl font-bold text-ink leading-tight">${text}</h1>
+        ${hint ? `<span class="text-[11px] font-semibold text-brassDark pb-0.5">${hint}</span>` : ''}
+      </div>`;
+    const news = newsCard();
+    const scrolled = home.querySelector('.home-carousel')?.scrollLeft;
 
     home.innerHTML = `
       <div>
-        <p class="text-xs text-muted first-letter:uppercase">${today.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-        <h1 class="font-serif text-2xl font-bold text-ink leading-tight">La maison du jour</h1>
+        <p class="text-xs text-muted first-letter:uppercase mb-1">${today.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+        <div dir="rtl" class="home-carousel flex items-start gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar">
+          ${news ? `
+            <div dir="ltr" class="w-full shrink-0 snap-start">
+              ${heading('L’actu horlogère', 'Glissez → maison du jour')}
+              ${news}
+            </div>` : ''}
+          <div dir="ltr" class="w-full shrink-0 snap-start">
+            ${heading('La maison du jour', news ? '← actus' : '')}
+            <button data-open="${star.id}" class="home-open relative block w-full h-80 rounded-3xl overflow-hidden bg-shell text-left shadow-lg active:scale-[0.99] transition">
+              <img src="${star.photo}" alt="${star.name}" onerror="this.onerror=null;this.src='${fallback}'" class="absolute inset-0 w-full h-full object-cover" />
+              <span class="absolute inset-0 bg-gradient-to-t from-shell via-shell/55 to-transparent"></span>
+              <span class="absolute inset-x-0 bottom-0 block p-4 text-paper">
+                <span class="block text-[10px] font-mono uppercase tracking-wider text-white/75">${star.category} · ${star.decade || 'Vintage'}</span>
+                <span class="block font-serif text-4xl font-bold leading-none mt-1">${star.name}</span>
+                <span class="block text-xs text-white/85 leading-relaxed mt-2 line-clamp-2">${star.summary}</span>
+                <span class="inline-block mt-3 px-3.5 py-2 rounded-xl bg-brass text-xs font-semibold">Lire son histoire →</span>
+              </span>
+            </button>
+            ${star.photoCredit ? `<p class="text-[10px] text-muted mt-1">${star.photoCredit}</p>` : ''}
+          </div>
+        </div>
       </div>
-      <button data-open="${star.id}" class="home-open relative block w-full h-80 rounded-3xl overflow-hidden bg-shell text-left shadow-lg active:scale-[0.99] transition">
-        <img src="${star.photo}" alt="${star.name}" onerror="this.onerror=null;this.src='${fallback}'" class="absolute inset-0 w-full h-full object-cover" />
-        <span class="absolute inset-0 bg-gradient-to-t from-shell via-shell/55 to-transparent"></span>
-        <span class="absolute inset-x-0 bottom-0 block p-4 text-paper">
-          <span class="block text-[10px] font-mono uppercase tracking-wider text-white/75">${star.category} · ${star.decade || 'Vintage'}</span>
-          <span class="block font-serif text-4xl font-bold leading-none mt-1">${star.name}</span>
-          <span class="block text-xs text-white/85 leading-relaxed mt-2 line-clamp-2">${star.summary}</span>
-          <span class="inline-block mt-3 px-3.5 py-2 rounded-xl bg-brass text-xs font-semibold">Lire son histoire →</span>
-        </span>
-      </button>
-      ${star.photoCredit ? `<p class="text-[10px] text-muted">${star.photoCredit}</p>` : ''}
       ${unread ? `
         <button data-go="nouveautes" class="home-go w-full flex items-center justify-between p-4 rounded-2xl bg-ink text-paper text-left">
           <span><strong class="block text-sm">${nText(unread)}</strong><span class="text-xs text-white/65">À classer : Radar ou archives</span></span>
@@ -644,6 +683,17 @@
       state.calibres = calibres;
       state.terms = terms;
       renderLearn();
+      renderHome();
+    } catch {}
+  }
+
+  async function loadNews() {
+    try {
+      const response = await fetch('data/actus.json', { cache: 'no-cache' });
+      if (!response.ok) return;
+      const news = await response.json();
+      if (JSON.stringify(news) === JSON.stringify(state.news)) return;
+      state.news = news;
       renderHome();
     } catch {}
   }
@@ -809,7 +859,10 @@
   });
 
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') syncProposals();
+    if (document.visibilityState === 'visible') {
+      syncProposals();
+      loadNews();
+    }
   });
 
   if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) {
@@ -823,4 +876,5 @@
   syncProposals();
   loadKnowledge();
   loadPepites();
+  loadNews();
 })();

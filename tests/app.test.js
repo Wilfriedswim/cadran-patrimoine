@@ -6,6 +6,7 @@ const brands = require('../data/brands.json');
 const { searchLinks, dealLinks, buyListText } = require('../links.js');
 const { termsIn, dailyPick } = require('../savoir.js');
 const savoir = { ...require('../data/calibres.json'), ...require('../data/glossaire.json') };
+const { parseFeed, pickNews } = require('../tools/actus.js');
 
 test('liens de recherche : requête encodée, marque non répétée', () => {
   const { shops, sources } = searchLinks('Yema', 'Superman & Co');
@@ -77,6 +78,20 @@ test('annonces repérées : modèle existant, lien https, date et réserves rens
     assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/);
     for (const key of ['title', 'price', 'total', 'condition', 'why', 'check']) assert.ok(p[key], `${p.brandId}: ${key}`);
   }
+});
+
+test('actualités : flux lu, liens https seulement, deux par source, plus récentes en tête', () => {
+  const item = (title, link, day, extra = '') => `<item><title>${title}</title><link>${link}</link><pubDate>Fri, ${day} Jan 2027 10:00:00 +0000</pubDate>${extra}</item>`;
+  const xml = [
+    item('<![CDATA[Nomos &#8217;27 &amp; co]]>', 'https://a.fr/1', '01', '<content:encoded><![CDATA[<img src="https://a.fr/1.jpg">]]></content:encoded>'),
+    item('Piège', 'javascript:alert(1)', '01'),
+    item('Programmé', 'https://a.fr/futur', '29')
+  ].join('');
+  const parsed = parseFeed(xml, 'A', new Date('2027-01-02'));
+  assert.deepStrictEqual(parsed, [{ title: 'Nomos ’27 & co', url: 'https://a.fr/1', source: 'A', date: '2027-01-01T10:00:00.000Z', image: 'https://a.fr/1.jpg' }]);
+
+  const at = (title, date) => ({ title, date });
+  assert.deepStrictEqual(pickNews([[at('a1', '1'), at('a3', '3'), at('a4', '4')], [at('b2', '2')]]).map((x) => x.title), ['a4', 'a3', 'b2']);
 });
 
 test('brands.json : identifiants uniques et fiches complètes', () => {

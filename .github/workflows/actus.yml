@@ -1,0 +1,29 @@
+name: Actualités horlogères
+
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: actus
+
+jobs:
+  actus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/actus.js
+      - name: Publier s'il y a du nouveau
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/actus.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'Actualités horlogères'
+          git push -q
+          # Un envoi fait par la tâche ne reconstruit pas le site : on le demande.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

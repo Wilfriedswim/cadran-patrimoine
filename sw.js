@@ -3,6 +3,7 @@
 const APP_CACHE = 'cp-app';
 const MEDIA_CACHE = 'cp-media';
 const MEDIA_LIMIT = 80;
+const NETWORK_TIMEOUT = 3000;
 const APP_FILES = [
   './',
   'index.html',
@@ -30,17 +31,25 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(self.clients.claim());
 });
 
-async function networkFirst(request) {
+// Réseau faible : passé ce délai, la copie locale s'affiche et la nouvelle version arrive en fond.
+let slowUntil = 0;
+
+async function networkFirst(event) {
+  const { request } = event;
   const cache = await caches.open(APP_CACHE);
-  try {
-    const response = await fetch(request.url, { cache: 'no-cache' });
+  const network = fetch(request.url, { cache: 'no-cache' }).then(async (response) => {
     if (response.ok) await cache.put(request, response.clone());
     return response;
-  } catch (error) {
-    const cached = await cache.match(request, { ignoreSearch: true });
-    if (cached) return cached;
-    throw error;
-  }
+  });
+  event.waitUntil(network.catch(() => {}));
+  const cached = await cache.match(request, { ignoreSearch: true });
+  if (!cached) return network;
+  // Un premier délai dépassé suffit : les fichiers suivants n'attendent plus un à un.
+  const wait = Date.now() < slowUntil ? 0 : NETWORK_TIMEOUT;
+  const timeout = new Promise((resolve) => setTimeout(resolve, wait, cached));
+  const first = await Promise.race([network.catch(() => cached), timeout]);
+  if (first === cached && wait) slowUntil = Date.now() + 15000;
+  return first;
 }
 
 async function cacheFirst(request) {
@@ -61,7 +70,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin === self.location.origin) {
-    event.respondWith(networkFirst(request));
+    event.respondWith(networkFirst(event));
   } else if (request.destination === 'image' || request.destination === 'style' || request.destination === 'font') {
     event.respondWith(cacheFirst(request));
   }

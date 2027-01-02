@@ -71,7 +71,7 @@ function restoreBackup(brands, data) {
     radar: ids(data.radar),
     hidden: ids(data.hidden),
     buy: list(data.buy)
-      .filter((x) => isId(x?.id) && typeof x.model === 'string')
+      .filter((x) => isId(x?.id) && typeof x.model === 'string' && !/[<>"`]/.test(x.model))
       .map((x) => ({ id: replaced[x.id] || x.id, model: x.model }))
   };
 }

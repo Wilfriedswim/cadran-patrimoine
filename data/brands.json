@@ -403,7 +403,7 @@
       { "name": "Airman Worldtimer", "ref": "GMT", "calibre": "AS 1700" }
     ] },
   { "id": "heuer", "website": { "url": "https://www.tagheuer.com/fr/fr/", "note": "TAG Heuer, en français" }, "name": "Heuer", "origin": "Saint-Imier, 1860", "category": "Chronographes", "decade": "1960s", "caseSizes": "36–40 mm",
-    "photo": "https://www.tagheuer.com/on/demandware.static/-/Library-Sites-TagHeuer-Shared/default/dwe2a6147e/images/5-vintage/2-Articles/11-tag-heuer-autavia/2-USP/Autavia_Siffert.jpg",
+    "photo": "https://www.tagheuer.com/on/demandware.static/-/Library-Sites-TagHeuer-Shared/default/dwe2a6147e/images/5-vintage/2-Articles/11-tag-heuer-autavia/2-USP/Autavia_Siffert.jpg?impolicy=resize&width=1000",
     "summary": "Référence absolue du chronographe sportif et de la dotation Bundeswehr.",
     "history": [
       "Édouard Heuer fonde sa maison horlogère en 1860 à Saint-Imier, en Suisse. L’entreprise développe des chronographes et des instruments de mesure du temps qui assoient sa réputation auprès des amateurs de sport automobile.",
@@ -461,7 +461,7 @@
       { "name": "Chronograph Vintage", "ref": "Valjoux 7733", "calibre": "Valjoux 7733" }
     ] },
   { "id": "enicar", "name": "Enicar", "origin": "Lengnau, 1913-1914", "category": "Plongée", "decade": "1960s", "caseSizes": "36–40 mm",
-    "photo": "https://images.unsplash.com/photo-1614164185128-e4aa99c4367e?auto=format&fit=crop&w=1000&q=80",
+    "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false,width=1000/wp-content/uploads/2025/01/Sherpa-01-scaled.jpg",
     "summary": "Célèbre pour sa gamme Sherpa (boîtiers EPSA Compressor) et Sherpa Graph.",
     "checkpoints": "Couronnes Sherpa d’origine, joint Compressor, cadran.",
     "history": [
@@ -519,7 +519,7 @@
     ] },
   { "id": "certina", "website": { "url": "https://www.certina.com/fr", "note": "en français" }, "name": "Certina", "origin": "Grenchen, 1888", "category": "Chronographes", "decade": "1960s", "caseSizes": "38,6 mm (Argonaut vintage) ; 42,8 mm (DS PH200M)",
     "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2019/03/Certina-Argonaut-Chronograph-8-of-17.jpg",
-    "summary": "Des chronographes Argonaut à l’héritage des plongeuses DS. Pour votre poignet de 17,5 cm, essayez d’abord l’Argonaut vintage de 38,6 mm ; le DS PH200M moderne est plus imposant.",
+    "summary": "Des chronographes Argonaut à l’héritage des plongeuses DS. Essayez d’abord l’Argonaut vintage de 38,6 mm ; le DS PH200M moderne est plus imposant.",
     "history": [
       "En 1888, les frères Adolf et Alfred Kurth ouvrent à Grenchen un atelier de pièces et de mouvements horlogers. La marque Grana apparaît en 1906 ; le nom Certina est officiellement enregistré en 1939.",
       "En 1959, Certina présente le concept DS (« Double Security »), conçu pour renforcer la résistance aux chocs et à l’eau. La maison documente ensuite la présence de ses montres dans des projets sous-marins comme Sealab II et Tektite.",
@@ -541,7 +541,7 @@
     ] },
   { "id": "longines", "website": { "url": "https://www.longines.com/fr", "note": "en français" }, "name": "Longines", "origin": "Saint-Imier, 1832", "category": "Plongée", "decade": "1960s", "caseSizes": "39 mm (Legend Diver actuelle)",
     "photo": "https://www.fratellowatches.com/cdn-cgi/image/anim=false/wp-content/uploads/2017/01/longines-legend-diver-0006.jpg",
-    "summary": "La Legend Diver relie les plongeuses Longines des années 1950–60 à une réédition contemporaine. Sur votre poignet de 17,5 cm, la version actuelle de 39 mm est un bon point de départ à essayer.",
+    "summary": "La Legend Diver relie les plongeuses Longines des années 1950–60 à une réédition contemporaine. La version actuelle de 39 mm est un bon point de départ à essayer.",
     "history": [
       "Longines est fondée en 1832 à Saint-Imier, en Suisse. La maison développe au fil de son histoire une expertise en horlogerie de précision et en chronométrage sportif.",
       "Les montres de plongée Longines produites de la fin des années 1950 à la fin des années 1960 comprennent notamment les références 7042, 7150, 7494 et 7594. La Legend Diver moderne s’inspire de cette famille ; les modèles d’origine cités par Fratello n’avaient pas de date.",
@@ -561,7 +561,7 @@
     ] },
   { "id": "squale", "website": { "url": "https://www.squale.ch/fr/home", "note": "version française" }, "name": "Squale", "origin": "Neuchâtel, 1959", "category": "Plongée", "decade": "1970s", "caseSizes": "42 mm (1521) ; 44 mm (2002)",
     "photo": "https://eu.squale.ch/live/assets/media/upload/_1521CLPS.png",
-    "summary": "Une maison suisse entièrement tournée vers la plongée, connue pour les familles 1521 et 2002. Pour votre poignet de 17,5 cm, essayez d’abord la 1521 (42 mm, 48 mm de corne à corne) ; la 2002 est plus large.",
+    "summary": "Une maison suisse entièrement tournée vers la plongée, connue pour les familles 1521 et 2002. Essayez d’abord la 1521 (42 mm, 48 mm de corne à corne) ; la 2002 est plus large.",
     "history": [
       "Charles et Helene Von Büren créent la manufacture Von Büren SA à Neuchâtel en 1950, avec un intérêt marqué pour les montres de plongée. La marque Squale est déposée le 10 juillet 1959, année où la société obtient aussi un premier brevet lié aux boîtiers de plongée.",
       "Von Büren fabrique ensuite des boîtiers pour d’autres marques suisses ; le logo du requin à six heures devient un signe distinctif. La chronologie officielle situe le lancement du modèle 2002 en 1968 et l’apparition du 1521 dans les années 1970.",

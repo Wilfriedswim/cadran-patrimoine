@@ -19,7 +19,8 @@ test('sauvegarde : les choix reviennent après réinstallation, fichier étrange
     [[mine.id], [{ id: mine.id, model: 'M1' }], ['lemania'], ['enicar']]);
 
   assert.strictEqual(restoreBackup(brands, [{ id: 'x' }]), null);
-  assert.deepStrictEqual(restoreBackup(brands, { app: 'watchmeup', radar: ['"><img>'] }).radar, []);
+  const forged = restoreBackup(brands, { app: 'watchmeup', radar: ['"><img>'], buy: [{ id: 'lemania', model: '<img src=x onerror=alert(1)>' }] });
+  assert.deepStrictEqual([forged.radar, forged.buy], [[], []]);
 });
 
 test('liens de recherche : requête encodée, marque non répétée', () => {

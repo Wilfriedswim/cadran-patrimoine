@@ -159,7 +159,7 @@
       <article id="swipeCard" class="swipe-card w-full rounded-3xl bg-paper border border-line shadow-lg overflow-hidden flex flex-col justify-between">
         <div>
           <div class="relative h-56 bg-shell">
-            <img src="${top.photo}" alt="${top.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src="${top.photo}" alt="${top.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-full h-full object-cover" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brass text-paper text-[10px] font-semibold uppercase tracking-wider">Nouvelle proposition</span>
             <button id="cardDetailBtn" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-xl bg-shell/85 text-paper text-[11px] font-medium backdrop-blur-xs">Fiche complète</button>
           </div>
@@ -195,6 +195,11 @@
       dx = e.touches[0].clientX - startX;
       card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
     }, { passive: true });
+    card.addEventListener('touchcancel', () => {
+      card.classList.remove('dragging');
+      card.style.transform = '';
+      dx = 0;
+    });
     card.addEventListener('touchend', () => {
       card.classList.remove('dragging');
       if (dx > 90) {
@@ -265,7 +270,7 @@
       const isUnread = !state.seen.includes(b.id);
       return `
         <article class="rounded-2xl bg-paper border border-line overflow-hidden flex gap-3 p-2.5 items-center">
-          <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-shell" />
+          <img loading="lazy" decoding="async" src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${NO_PHOTO.replace(/'/g, '%27')}'" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-shell" />
           <div class="flex-1 min-w-0">
             <div class="flex items-center gap-1.5">
               <button data-open="${b.id}" class="open-arch font-serif text-xl font-bold text-ink truncate">${b.name}</button>
@@ -622,7 +627,7 @@
           <div class="w-full shrink-0 snap-start">
             ${heading('La maison du jour', news ? '← Actus' : '')}
             <button data-open="${star.id}" class="home-open relative block w-full h-80 rounded-3xl overflow-hidden bg-shell text-left shadow-lg active:scale-[0.99] transition">
-              <img src="${star.photo}" alt="${star.name}" onerror="this.onerror=null;this.src='${fallback}'" class="absolute inset-0 w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src="${star.photo}" alt="${star.name}" onerror="this.onerror=null;this.src='${fallback}'" class="absolute inset-0 w-full h-full object-cover" />
               <span class="absolute inset-0 bg-gradient-to-t from-shell via-shell/55 to-transparent"></span>
               <span class="absolute inset-x-0 bottom-0 block p-4 text-paper">
                 <span class="block text-[10px] font-mono uppercase tracking-wider text-white/75">${star.category} · ${star.decade || 'Vintage'}</span>
@@ -646,7 +651,7 @@
           <div class="flex gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4">
             ${radar.map((b) => `
               <button data-open="${b.id}" class="home-open w-32 shrink-0 rounded-2xl bg-paper border border-line overflow-hidden text-left">
-                <img src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-24 object-cover bg-shell" />
+                <img loading="lazy" decoding="async" src="${b.photo}" alt="${b.name}" onerror="this.onerror=null;this.src='${fallback}'" class="w-full h-24 object-cover bg-shell" />
                 <span class="block px-2.5 py-2 font-serif text-base font-bold text-ink truncate">${b.name}</span>
               </button>`).join('')}
           </div>` : '<p class="text-xs text-muted">Touchez ★ sur une maison pour la suivre ici.</p>'}
@@ -826,10 +831,6 @@
   }
 
   // Events
-  // L'iPhone garde l'application en mémoire : on rafraîchit la maison du jour au retour.
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) renderHome();
-  });
   document.querySelectorAll('.app-nav').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
   document.getElementById('archiveSearch').addEventListener('input', (e) => {
     state.search = e.target.value;
@@ -892,8 +893,10 @@
     toast('Sauvegarde restaurée');
   });
 
+  // L'iPhone garde l'application en mémoire : on rafraîchit la maison du jour et les données au retour.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
+      renderHome();
       syncProposals();
       loadNews();
     }

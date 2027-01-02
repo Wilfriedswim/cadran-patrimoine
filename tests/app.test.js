@@ -98,5 +98,6 @@ test('brands.json : identifiants uniques et fiches complètes', () => {
   assert.strictEqual(new Set(brands.map((b) => b.id)).size, brands.length);
   for (const b of brands) {
     for (const key of ['id', 'name', 'category', 'photo', 'summary']) assert.ok(b[key], `${b.id}: ${key}`);
+    if (b.website) assert.ok(b.website.url.startsWith('https://') && b.website.note, `${b.id}: website`);
   }
 });

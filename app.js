@@ -412,6 +412,7 @@
       ${b.photoCredit ? `<p class="text-[10px] text-muted">${b.photoCredit}</p>` : ''}
       <p class="text-xs text-muted">${b.custom ? 'Marque ajoutée par vous, sans fiche vérifiée.' : `${b.origin} · Boîtiers ${b.caseSizes || '36–39 mm'}`}</p>
       <p class="text-sm text-ink leading-relaxed">${b.summary}</p>
+      ${websiteLink(b)}
       ${historySection(b)}
       ${movementSection(b)}
       <div class="rounded-2xl bg-parchment border border-line px-3 pt-3">
@@ -461,6 +462,16 @@
     const sheet = document.getElementById('detailSheet');
     sheet.classList.remove('hidden');
     sheet.firstElementChild.scrollTop = 0;
+  }
+
+  function websiteLink(b) {
+    if (b.custom) return '';
+    if (!b.website) return '<p class="text-xs text-muted">Pas de site officiel identifié pour cette marque.</p>';
+    return `
+      <a href="${b.website.url}" target="_blank" rel="noopener" class="block rounded-2xl bg-paper border border-brass px-4 py-3">
+        <span class="block text-sm font-semibold text-brassDark">Site officiel ↗</span>
+        <span class="block text-xs text-muted">${new URL(b.website.url).hostname.replace(/^www\./, '')} · ${b.website.note}</span>
+      </a>`;
   }
 
   function movementSection(b) {
